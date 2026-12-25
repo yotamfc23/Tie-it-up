@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Give the slower contender a head start and engineer an exact tie at the finish line. 5 absurd real-world speed matchups every day." />
 
   <!-- Inline SVG Terracotta Track & Checkered Finish Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C95233' stroke='%23181715' stroke-width='4'/%3E%3Cline x1='4' y1='32' x2='44' y2='32' stroke='%23FFFDF9' stroke-width='3'/%3E%3Crect x='44' y='4' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='4' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='12' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='12' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='20' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='20' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='28' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='28' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='36' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='36' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='44' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='44' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='52' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='52' width='8' height='8' fill='%23181715'/%3E%3Ccircle cx='24' cy='20' r='7' fill='%231D56B8' stroke='%23181715' stroke-width='2.5'/%3E%3Ccircle cx='30' cy='44' r='7' fill='%23D98218' stroke='%23181715' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C95233' stroke='%23181715' stroke-width='4'/%3E%3Cline x1='4' y1='32' x2='44' y2='32' stroke='%23FFFDF9' stroke-width='3'/%3E%3Crect x='44' y='4' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='4' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='12' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='12' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='20' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='20' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='28' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='28' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='36' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='36' width='8' height='8' fill='%23181715'/%3E%3Crect x='44' y='44' width='8' height='8' fill='%23181715'/%3E%3Crect x='52' y='44' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='44' y='52' width='8' height='8' fill='%23FFFDF9'/%3E%3Crect x='52' y='52' width='8' height='8' fill='%23181715'/%3E%3Ccircle cx='24' cy='20' r='7' fill='%231E56A0' stroke='%23181715' stroke-width='2.5'/%3E%3Ccircle cx='30' cy='44' r='7' fill='%23D98218' stroke='%23181715' stroke-width='2.5'/%3E%3C/svg%3E" />
 
   <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,8 +34,8 @@
       --ink-muted: #5C5852;
       --track: #C95233;
       --track-dark: #AE4125;
-      --grass: #4A7C59;
-      --lane1: #1D56B8;
+      --grass: #3F6E4E;
+      --lane1: #1E56A0;
       --lane1-soft: #EBF2FC;
       --lane2: #D98218;
       --lane2-soft: #FDF3E4;
@@ -47,8 +47,7 @@
       --red-soft: #FDECEB;
       --border: 2px solid #181715;
       --shadow-sm: 2px 2px 0 #181715;
-      --shadow: 3px 3px 0 #181715;
-      --shadow-lg: 4px 4px 0 #181715;
+      --shadow: 4px 4px 0 #181715;
     }
 
     * {
@@ -82,17 +81,9 @@
     }
 
     .wrap {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 12px 14px 36px;
-    }
-
-    /* Editorial Card & Button Primitives */
-    .card {
-      background: var(--card);
-      border: var(--border);
-      border-radius: 10px;
-      box-shadow: var(--shadow);
+      padding: 12px 14px 40px;
     }
 
     .btn {
@@ -102,7 +93,7 @@
       gap: 6px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       padding: 7px 11px;
       border-radius: 7px;
       border: var(--border);
@@ -115,7 +106,7 @@
     }
 
     .btn:hover:not(:disabled) {
-      background: #F9F5EC;
+      background: #F8F3E9;
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 #181715;
     }
@@ -135,15 +126,14 @@
       color: var(--card);
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 21px;
       letter-spacing: 0.06em;
-      padding: 8px 24px;
+      padding: 7px 26px;
       box-shadow: var(--shadow);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: #B84729;
-      box-shadow: var(--shadow-lg);
+      background: #B84628;
     }
 
     .btn-dark {
@@ -152,7 +142,7 @@
     }
 
     .btn-dark:hover:not(:disabled) {
-      background: #2C2A27;
+      background: #2E2C28;
     }
 
     .btn-active {
@@ -160,7 +150,7 @@
       color: var(--card);
     }
 
-    /* Header Bar */
+    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -175,7 +165,8 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .brand-mark {
@@ -194,7 +185,7 @@
     .brand-title {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: 28px;
+      font-size: 29px;
       line-height: 1;
       margin: 0;
       text-transform: uppercase;
@@ -204,7 +195,7 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       border: var(--border);
       background: var(--card);
@@ -230,12 +221,11 @@
       border: var(--border);
       background: var(--card);
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s ease;
     }
 
     .pip.current {
@@ -256,12 +246,7 @@
       flex-wrap: wrap;
     }
 
-    .btn-icon {
-      padding: 6px 9px;
-      font-size: 12px;
-    }
-
-    /* Instruction Strip */
+    /* Instruction Banner */
     .instruction-strip {
       display: flex;
       align-items: center;
@@ -272,7 +257,7 @@
       background: var(--card);
       border: var(--border);
       border-radius: 9px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
     .instruction-text {
@@ -285,7 +270,7 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 5px;
       background: var(--paper);
       border: 1.5px solid var(--ink);
@@ -308,7 +293,6 @@
     }
 
     .contender-card {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -318,34 +302,21 @@
       border-radius: 10px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.12s ease;
+      transition: transform 0.08s ease, background-color 0.12s ease;
     }
 
     .contender-card:hover {
       transform: translateY(-1px);
     }
 
-    .contender-card.lane1 {
-      border-left: 6px solid var(--lane1);
-    }
-
-    .contender-card.lane2 {
-      border-left: 6px solid var(--lane2);
-    }
-
-    .contender-card.active-target.lane1 {
-      background: var(--lane1-soft);
-      box-shadow: 3px 3px 0 var(--lane1);
-    }
-
-    .contender-card.active-target.lane2 {
-      background: var(--lane2-soft);
-      box-shadow: 3px 3px 0 var(--lane2);
-    }
+    .contender-card.lane1 { border-left: 6px solid var(--lane1); }
+    .contender-card.lane2 { border-left: 6px solid var(--lane2); }
+    .contender-card.active-target.lane1 { background: var(--lane1-soft); }
+    .contender-card.active-target.lane2 { background: var(--lane2-soft); }
 
     .contender-svg-box {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: var(--border);
       background: var(--card);
@@ -357,8 +328,8 @@
     }
 
     .contender-svg-box svg {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       display: block;
     }
 
@@ -380,7 +351,6 @@
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.05em;
-      text-transform: uppercase;
     }
 
     .lane1 .lane-label { color: var(--lane1); }
@@ -400,7 +370,7 @@
     .contender-name {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: 21px;
+      font-size: 22px;
       line-height: 1.05;
       margin: 0;
       white-space: nowrap;
@@ -434,12 +404,12 @@
       flex-shrink: 0;
     }
 
-    /* Track Canvas Container */
+    /* Track Canvas Shell */
     .track-shell {
       position: relative;
       border: var(--border);
       border-radius: 10px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow);
       overflow: hidden;
       background: var(--grass);
       margin-bottom: 12px;
@@ -448,7 +418,7 @@
     #trackCanvas {
       display: block;
       width: 100%;
-      height: 256px;
+      height: 260px;
       touch-action: none;
       cursor: grab;
     }
@@ -457,7 +427,6 @@
       cursor: grabbing;
     }
 
-    /* Floating Fair-Start Warning Pill */
     .limit-pill {
       position: absolute;
       top: 10px;
@@ -468,10 +437,10 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 2px solid var(--card);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.16s ease, transform 0.16s ease;
@@ -484,7 +453,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Fine-Tune & Action Bar */
+    /* Fine-Tune Control Bar */
     .control-bar {
       display: flex;
       flex-wrap: wrap;
@@ -506,6 +475,28 @@
       flex-wrap: wrap;
     }
 
+    .lane-switch {
+      display: inline-flex;
+      border: var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .lane-switch button {
+      border: none;
+      background: transparent;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .lane-switch button.active-l1 { background: var(--lane1); color: #FFF; }
+    .lane-switch button.active-l2 { background: var(--lane2); color: #FFF; }
+
     .target-pill {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
@@ -513,14 +504,9 @@
       padding: 5px 9px;
       border-radius: 6px;
       border: var(--border);
-      background: var(--paper);
-      text-transform: uppercase;
-      margin-right: 2px;
+      background: var(--ink);
+      color: var(--card);
     }
-
-    .target-pill.lane1 { background: var(--lane1-soft); color: var(--lane1); border-color: var(--lane1); }
-    .target-pill.lane2 { background: var(--lane2-soft); color: var(--lane2); border-color: var(--lane2); }
-    .target-pill.finish { background: var(--ink); color: var(--card); }
 
     .btn-step {
       font-family: 'IBM Plex Mono', monospace;
@@ -530,12 +516,12 @@
       min-width: 40px;
     }
 
-    /* Post-Race Reveal: Slit-Scan & Judge's Slip */
+    /* Post-Race Reveal */
     .reveal-panel {
       display: none;
       flex-direction: column;
       gap: 12px;
-      animation: slipIn 0.28s ease-out;
+      animation: slipIn 0.25s ease-out;
     }
 
     .reveal-panel.show {
@@ -543,7 +529,7 @@
     }
 
     @keyframes slipIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
@@ -571,14 +557,14 @@
     #photoStripCanvas {
       display: block;
       width: 100%;
-      height: 132px;
+      height: 136px;
     }
 
     .judge-slip {
       background: var(--card);
       border: var(--border);
       border-radius: 10px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow);
       padding: 16px;
     }
 
@@ -609,38 +595,17 @@
       flex-shrink: 0;
     }
 
-    .stamp-badge.mid {
-      border-color: var(--amber);
-      color: var(--amber);
-      background: var(--amber-soft);
-    }
+    .stamp-badge.mid { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .stamp-badge.low { border-color: var(--red);   color: var(--red);   background: var(--red-soft); }
 
-    .stamp-badge.low {
-      border-color: var(--red);
-      color: var(--red);
-      background: var(--red-soft);
-    }
+    .stamp-score { font-size: 34px; }
+    .stamp-verdict { font-size: 13px; letter-spacing: 0.08em; margin-top: 2px; }
 
-    .stamp-score {
-      font-size: 32px;
-    }
-
-    .stamp-verdict {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .slip-headline-box {
-      flex: 1;
-      min-width: 200px;
-    }
-
+    .slip-headline-box { flex: 1; min-width: 200px; }
     .slip-headline {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: 24px;
+      font-size: 25px;
       line-height: 1.1;
       margin: 0 0 4px;
     }
@@ -660,7 +625,7 @@
     }
 
     .stat-box {
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--ink);
       background: var(--paper);
@@ -669,34 +634,10 @@
     .stat-box.lane1 { border-left: 5px solid var(--lane1); }
     .stat-box.lane2 { border-left: 5px solid var(--lane2); }
 
-    .stat-name {
-      font-weight: 700;
-      font-size: 12.5px;
-      margin-bottom: 2px;
-    }
-
-    .stat-speed {
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .stat-time {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .fun-fact {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #F8F3E8;
-      border: 1.5px solid #D5CEC0;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
+    .stat-name { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+    .stat-speed { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 15px; }
+    .stat-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .stat-fact { font-size: 11.5px; color: var(--ink); margin-top: 6px; padding-top: 6px; border-top: 1px dashed #CBC3B5; }
 
     .slip-actions {
       display: flex;
@@ -712,14 +653,12 @@
       background: var(--card);
       border: var(--border);
       border-radius: 10px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow);
       padding: 20px;
-      animation: slipIn 0.28s ease-out;
+      animation: slipIn 0.25s ease-out;
     }
 
-    .final-panel.show {
-      display: block;
-    }
+    .final-panel.show { display: block; }
 
     .final-header {
       text-align: center;
@@ -733,7 +672,6 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-muted);
-      text-transform: uppercase;
     }
 
     .final-score {
@@ -833,9 +771,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
@@ -866,7 +802,7 @@
       text-transform: uppercase;
     }
 
-    /* Archive Calendar Grid */
+    /* Archive Calendar */
     .cal-nav {
       display: flex;
       align-items: center;
@@ -911,48 +847,33 @@
       padding: 2px;
       cursor: pointer;
       font-family: 'IBM Plex Mono', monospace;
-      transition: transform 0.08s ease;
     }
 
-    .cal-day:hover:not(.locked) {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .cal-day.empty {
-      border: none;
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-day.locked {
-      opacity: 0.32;
-      background: var(--paper);
-      cursor: not-allowed;
-    }
-
-    .cal-day.active-day {
-      outline: 2.5px solid var(--track);
-      outline-offset: 1px;
-    }
-
+    .cal-day:hover:not(.locked) { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .cal-day.empty { border: none; background: transparent; cursor: default; }
+    .cal-day.locked { opacity: 0.3; background: var(--paper); cursor: not-allowed; }
+    .cal-day.active-day { outline: 2.5px solid var(--track); outline-offset: 1px; }
     .cal-day.done-high { background: var(--green-soft); border-color: var(--green); }
     .cal-day.done-mid  { background: var(--amber-soft); border-color: var(--amber); }
     .cal-day.done-low  { background: var(--red-soft);   border-color: var(--red); }
     .cal-day.in-prog   { background: var(--lane1-soft); border-color: var(--lane1); }
+    .cal-num { font-size: 13px; font-weight: 700; line-height: 1; }
+    .cal-meta { font-size: 9px; font-weight: 700; margin-top: 2px; color: var(--ink-muted); }
 
-    .cal-num {
-      font-size: 13px;
+    /* Stats Distribution */
+    .dist-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1;
     }
-
-    .cal-meta {
-      font-size: 9px;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--ink-muted);
-    }
+    .dist-lbl { width: 64px; text-align: right; color: var(--ink-muted); }
+    .dist-bar-bg { flex: 1; height: 18px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+    .dist-bar-fill { height: 100%; background: var(--track); min-width: 0; transition: width 0.25s ease; }
+    .dist-cnt { width: 24px; text-align: left; }
 
     /* Toast */
     .toast {
@@ -980,19 +901,15 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Responsive Mobile Adjustments */
     @media (max-width: 640px) {
       .wrap { padding: 10px 10px 28px; }
       .brand-title { font-size: 24px; }
-      .matchup-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
+      .matchup-grid { grid-template-columns: 1fr; gap: 8px; }
       .vs-badge { display: none; }
       .contender-svg-box { width: 44px; height: 44px; }
       .contender-svg-box svg { width: 36px; height: 36px; }
       .contender-name { font-size: 19px; }
-      #trackCanvas { height: 236px; }
+      #trackCanvas { height: 240px; }
       .slip-stats-grid { grid-template-columns: 1fr; }
       .control-bar { justify-content: center; }
       .btn-primary { width: 100%; }
@@ -1001,7 +918,7 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- TOP HEADER BAR -->
+    <!-- TOP EDITORIAL HEADER -->
     <header class="topbar">
       <div class="brand-group">
         <div class="brand-mark" aria-hidden="true">
@@ -1021,29 +938,29 @@
           </svg>
         </div>
         <h1 class="brand-title">TIE IT UP</h1>
-        <button id="issueBadge" class="issue-pill" title="Open Daily Archive">#25 · DEC 25</button>
+        <button id="issueBadge" class="issue-pill" title="Open Daily Archive">ISSUE #25 · DEC 25, 2026</button>
       </div>
 
       <div id="roundPips" class="pips-row" aria-label="Round progress"></div>
 
       <nav class="nav-actions">
-        <button id="btnArchive" class="btn btn-icon">Archive</button>
-        <button id="btnPractice" class="btn btn-icon">Practice</button>
-        <button id="btnUnit" class="btn btn-icon font-mono">km/h</button>
-        <button id="btnSound" class="btn btn-icon" title="Toggle Sound" aria-label="Toggle Sound">SFX: ON</button>
-        <button id="btnHelp" class="btn btn-icon font-mono" title="How to Play" aria-label="How to Play">?</button>
+        <button id="btnArchive" class="btn">Archive</button>
+        <button id="btnPractice" class="btn">Practice</button>
+        <button id="btnStats" class="btn">Stats</button>
+        <button id="btnUnit" class="btn font-mono">km/h</button>
+        <button id="btnSound" class="btn font-mono">SFX: ON</button>
+        <button id="btnHelp" class="btn font-mono" aria-label="How to Play">?</button>
       </nav>
     </header>
 
-    <!-- GAMEPLAY SECTION -->
+    <!-- GAMEPLAY AREA -->
     <main id="gameArea">
-      <!-- Crystal-Clear Instruction Strip -->
       <div class="instruction-strip">
         <p id="instructionText" class="instruction-text">Drag the slower contender forward so both tie at the finish line.</p>
         <span id="roundTag" class="round-tag">ROUND 1 / 5</span>
       </div>
 
-      <!-- Centered Matchup Banner -->
+      <!-- Centered Side-by-Side Matchup Banner -->
       <section class="matchup-grid" aria-label="Current Matchup">
         <div id="cardLane1" class="contender-card lane1 active-target" role="button" tabindex="0">
           <div id="svgLane1" class="contender-svg-box"></div>
@@ -1052,8 +969,8 @@
               <span class="lane-label">LANE 1</span>
               <span id="posLane1" class="pos-badge">0 m</span>
             </div>
-            <h2 id="nameLane1" class="contender-name">Charging Hippo</h2>
-            <div id="subLane1" class="contender-sub">Top land sprint</div>
+            <h2 id="nameLane1" class="contender-name">Contender 1</h2>
+            <div id="subLane1" class="contender-sub">Subtitle</div>
           </div>
         </div>
 
@@ -1066,32 +983,36 @@
               <span class="lane-label">LANE 2</span>
               <span id="posLane2" class="pos-badge">0 m</span>
             </div>
-            <h2 id="nameLane2" class="contender-name">Olympic Swimmer</h2>
-            <div id="subLane2" class="contender-sub">Freestyle sprint</div>
+            <h2 id="nameLane2" class="contender-name">Contender 2</h2>
+            <div id="subLane2" class="contender-sub">Subtitle</div>
           </div>
         </div>
       </section>
 
       <!-- Mondo Terracotta Track Canvas -->
       <section class="track-shell">
-        <div id="limitPill" class="limit-pill">Keep at least one racer behind 50%</div>
+        <div id="limitPill" class="limit-pill">At least one racer must start behind 50%</div>
         <canvas id="trackCanvas"></canvas>
       </section>
 
-      <!-- Fine-Tune & Action Bar -->
+      <!-- Fine-Tune Control Bar -->
       <section id="controlBar" class="control-bar">
         <div class="tuner-group">
-          <span id="targetPill" class="target-pill lane1">LANE 1: HIPPO</span>
+          <div id="laneSwitch" class="lane-switch">
+            <button id="btnSelectL1" type="button" class="active-l1">LANE 1</button>
+            <button id="btnSelectL2" type="button">LANE 2</button>
+          </div>
+          <span id="finishTargetPill" class="target-pill" style="display:none;">FINISH: 50 m</span>
           <button id="btnStepM10" class="btn btn-step">-10</button>
           <button id="btnStepM1" class="btn btn-step">-1</button>
           <button id="btnStepP1" class="btn btn-step">+1</button>
           <button id="btnStepP10" class="btn btn-step">+10</button>
-          <button id="btnReset" class="btn btn-icon">Reset</button>
+          <button id="btnReset" class="btn">Reset</button>
         </div>
         <button id="btnRace" class="btn btn-primary">RACE!</button>
       </section>
 
-      <!-- Post-Race Reveal: Slit-Scan Photo Finish & Judge's Result Slip -->
+      <!-- Post-Race Reveal: Left-to-Right Photo Finish & Judge's Result Slip -->
       <section id="revealPanel" class="reveal-panel">
         <div class="photo-strip-card">
           <div class="photo-strip-header">
@@ -1108,25 +1029,25 @@
               <span id="stampVerdict" class="stamp-verdict">PHOTO FINISH</span>
             </div>
             <div class="slip-headline-box">
-              <h3 id="slipHeadline" class="slip-headline">Hippo edged out Olympic Swimmer!</h3>
-              <div id="slipMargin" class="slip-margin">Gap: 0.42 m · 0.05 s apart · Ideal head start: +72 m</div>
+              <h3 id="slipHeadline" class="slip-headline">Result headline</h3>
+              <div id="slipMargin" class="slip-margin">Margin details</div>
             </div>
           </div>
 
           <div class="slip-stats-grid">
             <div class="stat-box lane1">
-              <div id="statName1" class="stat-name">Charging Hippo</div>
-              <div id="statSpeed1" class="stat-speed">30.0 km/h</div>
-              <div id="statTime1" class="stat-time">Finish time: 12.00 s</div>
+              <div id="statName1" class="stat-name">Lane 1</div>
+              <div id="statSpeed1" class="stat-speed">0 km/h</div>
+              <div id="statTime1" class="stat-time">Finish time: 0.00 s</div>
+              <div id="statFact1" class="stat-fact"></div>
             </div>
             <div class="stat-box lane2">
-              <div id="statName2" class="stat-name">Olympic Swimmer</div>
-              <div id="statSpeed2" class="stat-speed">8.3 km/h</div>
-              <div id="statTime2" class="stat-time">Finish time: 12.05 s</div>
+              <div id="statName2" class="stat-name">Lane 2</div>
+              <div id="statSpeed2" class="stat-speed">0 km/h</div>
+              <div id="statTime2" class="stat-time">Finish time: 0.00 s</div>
+              <div id="statFact2" class="stat-fact"></div>
             </div>
           </div>
-
-          <div id="funFact" class="fun-fact"></div>
 
           <div class="slip-actions">
             <button id="btnReplay" class="btn">Replay Photo Finish</button>
@@ -1162,7 +1083,7 @@
       <div id="summaryList" class="summary-list"></div>
 
       <div class="final-actions">
-        <button id="btnCopyShare" class="btn btn-primary">COPY RESULT</button>
+        <button id="btnCopyShare" class="btn btn-primary">COPY SHARE CARD</button>
         <button id="btnPlayArchive" class="btn">Open Archive</button>
         <button id="btnPlayPractice" class="btn btn-dark">Endless Practice</button>
       </div>
@@ -1174,12 +1095,12 @@
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="archiveTitle" class="modal-title">Daily Archive</h2>
-        <button class="btn btn-icon" data-close="modalArchive">Close</button>
+        <button class="btn" data-close="modalArchive">Close</button>
       </div>
       <div class="cal-nav">
-        <button id="btnCalPrev" class="btn btn-icon">← Prev</button>
+        <button id="btnCalPrev" class="btn">← Prev</button>
         <div id="calMonthLabel" class="cal-month-label">DECEMBER 2026</div>
-        <button id="btnCalNext" class="btn btn-icon">Next →</button>
+        <button id="btnCalNext" class="btn">Next →</button>
       </div>
       <div class="cal-weekdays">
         <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
@@ -1188,25 +1109,57 @@
     </div>
   </div>
 
+  <!-- STATS MODAL -->
+  <div id="modalStats" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="statsTitle" class="modal-title">Your Daily Stats</h2>
+        <button class="btn" data-close="modalStats">Close</button>
+      </div>
+      <div class="streak-bar" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="streak-cell">
+          <div id="mStatPlayed" class="streak-val">0</div>
+          <div class="streak-lbl">Games Played</div>
+        </div>
+        <div class="streak-cell">
+          <div id="mStatAvg" class="streak-val">0</div>
+          <div class="streak-lbl">Avg Score</div>
+        </div>
+        <div class="streak-cell">
+          <div id="mStatStreak" class="streak-val">0</div>
+          <div class="streak-lbl">Current Streak</div>
+        </div>
+        <div class="streak-cell">
+          <div id="mStatMaxStreak" class="streak-val">0</div>
+          <div class="streak-lbl">Max Streak</div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:#5C5852;">
+        SCORE DISTRIBUTION (BEST: <span id="mStatBest">0</span> / 500)
+      </div>
+      <div id="statsDist"></div>
+    </div>
+  </div>
+
   <!-- HOW TO PLAY MODAL -->
   <div id="modalHelp" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="helpTitle" class="modal-title">How to Play</h2>
-        <button class="btn btn-icon" data-close="modalHelp">Close</button>
+        <button class="btn" data-close="modalHelp">Close</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
         <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
           <strong>Rounds 1–4 · Head Start</strong><br />
-          Drag either contender directly on the track to give the slower one a head start so both cross the finish line at the exact same millisecond. At least one racer must stay behind the 50% line.
+          Drag either contender directly on the track to give the slower one a head start so both cross the finish line at the exact same millisecond. Moving one never resets the other—just keep at least one racer behind the 50% Fair-Start Limit.
         </div>
         <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
           <strong>Round 5 · Final Round (Acceleration Duel)</strong><br />
-          Both contenders start at 0m. One launches faster, the other has a higher top speed. Drag the checkered finish line to the exact spot where they tie!
+          Both contenders start at 0m. One launches faster off the line, while the other has a higher top speed. Drag the checkered finish line to the exact distance where they tie!
         </div>
         <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
-          <strong>Controls &amp; Scoring</strong><br />
-          Drag directly on the track, tap a lane, or use the <span class="font-mono">-10 / -1 / +1 / +10</span> buttons (or <span class="font-mono">← →</span> arrow keys, <span class="font-mono">Tab</span> to switch lanes, <span class="font-mono">Space</span> to race). Up to 100 pts per round (500 total).
+          <strong>Controls</strong><br />
+          Drag directly on the clay track, tap a lane, or use <span class="font-mono">-10 / -1 / +1 / +10</span> buttons, <span class="font-mono">← →</span> arrow keys, <span class="font-mono">Tab</span> to switch lanes, and <span class="font-mono">Space</span> to race.
         </div>
       </div>
     </div>
@@ -1219,425 +1172,10 @@
       'use strict';
 
       /* =====================================================================
-         1. 38 BESPOKE MULTI-COLOR FLAT-VECTOR SVG ILLUSTRATIONS (viewBox 64x64)
-            All bold-outlined (#181715), right-facing, immediately recognizable.
+         1. CONSTANTS, STORAGE & DATE HELPERS
          ===================================================================== */
-      const SVG_INNER = {
-        cheetah: `
-          <path d="M12 40 L20 34 L42 32 L50 24 L56 26 L54 32 L46 37 L48 48 L43 48 L40 40 L24 41 L20 49 L15 49 L17 41 Z" fill="#F2B138" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M12 40 Q6 36 8 30" fill="none" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="25" cy="36" r="1.7" fill="#181715"/><circle cx="32" cy="35" r="1.7" fill="#181715"/><circle cx="38" cy="36" r="1.7" fill="#181715"/>
-          <circle cx="51.5" cy="27" r="1.3" fill="#181715"/>`,
-        hippo: `
-          <rect x="12" y="25" width="32" height="20" rx="9" fill="#8C8396" stroke="#181715" stroke-width="2.5"/>
-          <rect x="38" y="24" width="16" height="15" rx="6" fill="#9E95A8" stroke="#181715" stroke-width="2.5"/>
-          <rect x="16" y="42" width="7" height="8" rx="2" fill="#776E80" stroke="#181715" stroke-width="2.5"/>
-          <rect x="33" y="42" width="7" height="8" rx="2" fill="#776E80" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="41" cy="24" r="3" fill="#8C8396" stroke="#181715" stroke-width="2"/>
-          <circle cx="45" cy="29" r="1.5" fill="#181715"/><circle cx="51" cy="33" r="1.3" fill="#181715"/>`,
-        corgi: `
-          <rect x="14" y="30" width="28" height="14" rx="7" fill="#E38B3A" stroke="#181715" stroke-width="2.5"/>
-          <path d="M16 39 H41 V44 H16 Z" fill="#FFFDF9"/>
-          <circle cx="45" cy="29" r="9" fill="#E38B3A" stroke="#181715" stroke-width="2.5"/>
-          <polygon points="39,23 41,13 46,21" fill="#E38B3A" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="46,21 51,13 52,23" fill="#E38B3A" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <ellipse cx="52" cy="31" rx="4" ry="3" fill="#FFFDF9" stroke="#181715" stroke-width="2"/>
-          <circle cx="54.5" cy="30" r="1.5" fill="#181715"/><circle cx="47" cy="27.5" r="1.4" fill="#181715"/>
-          <rect x="18" y="43" width="5" height="6" rx="2" fill="#FFFDF9" stroke="#181715" stroke-width="2.2"/>
-          <rect x="34" y="43" width="5" height="6" rx="2" fill="#FFFDF9" stroke="#181715" stroke-width="2.2"/>`,
-        greyhound: `
-          <path d="M10 38 Q22 26 42 30 L50 22 L57 24 L55 29 L46 33 L49 48 L44 48 L40 37 L23 38 L16 49 L11 49 L16 39 Z" fill="#B59E84" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="52" cy="25" r="1.3" fill="#181715"/>`,
-        grizzly: `
-          <path d="M12 44 V32 Q12 22 26 22 Q36 22 43 26 L52 28 Q56 30 54 35 L48 37 L46 48 H39 V41 H23 V48 H15 Z" fill="#7D4E2D" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="43" cy="23" r="3.5" fill="#7D4E2D" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="48" cy="30" r="1.5" fill="#181715"/><circle cx="53.5" cy="32" r="1.5" fill="#181715"/>`,
-        kangaroo: `
-          <path d="M8 46 Q20 46 28 38 L38 24 L45 20 L50 23 L46 28 L42 36 L44 48 L36 48 L36 42 L26 44 L10 49 Z" fill="#C97C3E" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <line x1="42" y1="20" x2="40" y2="12" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="45" y1="20" x2="46" y2="13" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="46" cy="23" r="1.3" fill="#181715"/>`,
-        ostrich: `
-          <ellipse cx="26" cy="35" rx="13" ry="9" fill="#2B2927" stroke="#181715" stroke-width="2.5"/>
-          <path d="M36 33 Q42 28 42 15 L48 15" fill="none" stroke="#E8B8A2" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M36 33 Q42 28 42 15 L48 15" fill="none" stroke="#181715" stroke-width="2" stroke-linecap="round"/>
-          <polygon points="48,13 55,15 48,17" fill="#E3962E" stroke="#181715" stroke-width="1.8"/>
-          <line x1="25" y1="43" x2="21" y2="54" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="30" y1="43" x2="36" y2="54" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>`,
-        penguin: `
-          <ellipse cx="32" cy="34" rx="13" ry="18" fill="#23272E" stroke="#181715" stroke-width="2.5"/>
-          <ellipse cx="35" cy="37" rx="8" ry="13" fill="#FFFDF9"/>
-          <polygon points="43,23 53,26 43,29" fill="#E68A2E" stroke="#181715" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="38" cy="23" r="1.6" fill="#FFFDF9"/>
-          <path d="M26 52 H38" stroke="#E68A2E" stroke-width="4" stroke-linecap="round"/>`,
-        tortoise: `
-          <path d="M12 41 C12 24 42 24 42 41 Z" fill="#5D8747" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M20 30 L27 28 L34 30 L32 39 L22 39 Z" fill="#466934" stroke="#181715" stroke-width="1.6"/>
-          <path d="M41 36 H51 Q55 36 55 32 Q55 29 50 29 H44" fill="#9BB56D" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="51" cy="32" r="1.3" fill="#181715"/>
-          <rect x="16" y="41" width="7" height="7" rx="2" fill="#9BB56D" stroke="#181715" stroke-width="2.2"/>
-          <rect x="32" y="41" width="7" height="7" rx="2" fill="#9BB56D" stroke="#181715" stroke-width="2.2"/>`,
-        snail: `
-          <path d="M10 46 H48 Q54 46 54 41 Q54 38 48 38 H18 Q10 38 10 46 Z" fill="#D8B37C" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="28" cy="33" r="12" fill="#C46A3D" stroke="#181715" stroke-width="2.5"/>
-          <path d="M28 33 m-6 0 a6 6 0 1 1 12 0 a4 4 0 1 1 -8 0" fill="none" stroke="#181715" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="48" y1="38" x2="52" y2="29" stroke="#181715" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="52" cy="28" r="2" fill="#181715"/>`,
-        dolphin: `
-          <path d="M10 38 Q22 22 44 26 L56 32 L46 35 Q34 39 20 40 L12 45 L15 39 Z" fill="#5A9BD4" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M28 26 L33 17 L37 26" fill="#5A9BD4" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="45" cy="29.5" r="1.4" fill="#181715"/>`,
-        sailfish: `
-          <path d="M10 36 L22 30 H44 L58 34 L44 38 H22 Z" fill="#2A6FBB" stroke="#181715" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M22 30 Q30 14 42 29 Z" fill="#4BA3E3" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="10,36 4,28 14,34 4,44" fill="#2A6FBB" stroke="#181715" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="44" cy="33" r="1.4" fill="#FFFDF9"/>`,
-        falcon: `
-          <path d="M12 24 L32 30 L52 28 L57 32 L51 35 L34 38 L16 44 L24 34 Z" fill="#4F5D6B" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M26 29 L18 14 L38 28 Z" fill="#708090" stroke="#181715" stroke-width="2.3" stroke-linejoin="round"/>
-          <polygon points="52,29 58,32 52,34" fill="#F0B429" stroke="#181715" stroke-width="1.8"/>
-          <circle cx="49" cy="30.5" r="1.3" fill="#181715"/>`,
-        hummingbird: `
-          <ellipse cx="32" cy="35" rx="10" ry="7" fill="#2E9E6B" stroke="#181715" stroke-width="2.5"/>
-          <path d="M28 30 L18 16 L36 28 Z" fill="#52C48A" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <line x1="42" y1="33" x2="57" y2="30" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="38" cy="33" r="1.3" fill="#181715"/>`,
-        sloth: `
-          <line x1="8" y1="22" x2="56" y2="22" stroke="#7A5230" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M20 22 L20 34 Q20 44 32 44 Q44 44 44 34 L44 22" fill="#9E8B76" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="45" cy="35" r="7" fill="#E8DCCB" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="47" cy="34" r="1.5" fill="#181715"/>`,
-        polarbear: `
-          <path d="M12 45 V32 Q12 22 28 22 Q38 22 44 26 L54 28 Q57 30 55 35 L48 37 L46 48 H39 V41 H23 V48 H15 Z" fill="#F3F1EC" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="44" cy="23" r="3" fill="#F3F1EC" stroke="#181715" stroke-width="2"/>
-          <circle cx="49" cy="30" r="1.4" fill="#181715"/><circle cx="54" cy="32" r="1.4" fill="#181715"/>`,
-        horse: `
-          <path d="M14 38 L22 30 H40 L46 18 L54 21 L52 27 L45 31 L48 48 H43 L40 38 H24 L20 48 H15 L18 39 Z" fill="#9C522B" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M14 34 Q8 38 10 46" fill="none" stroke="#181715" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="49" cy="22.5" r="1.3" fill="#181715"/>`,
-        mamba: `
-          <path d="M10 42 Q18 30 26 42 T42 42 Q48 32 54 34" fill="none" stroke="#3E5C45" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M10 42 Q18 30 26 42 T42 42 Q48 32 54 34" fill="none" stroke="#181715" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="53" cy="33" r="1.3" fill="#FFFDF9"/>`,
-        cat: `
-          <rect x="16" y="30" width="24" height="14" rx="6" fill="#E69A3A" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="44" cy="28" r="8" fill="#E69A3A" stroke="#181715" stroke-width="2.5"/>
-          <polygon points="39,22 40,14 45,20" fill="#E69A3A" stroke="#181715" stroke-width="2"/>
-          <polygon points="45,20 50,14 51,22" fill="#E69A3A" stroke="#181715" stroke-width="2"/>
-          <path d="M16 34 Q9 26 14 20" fill="none" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="19" y="43" width="5" height="7" rx="2" fill="#E69A3A" stroke="#181715" stroke-width="2.2"/>
-          <rect x="33" y="43" width="5" height="7" rx="2" fill="#E69A3A" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="47" cy="27" r="1.4" fill="#181715"/>`,
-        elephant: `
-          <rect x="12" y="22" width="32" height="22" rx="9" fill="#8E969E" stroke="#181715" stroke-width="2.5"/>
-          <path d="M42 26 H49 Q54 26 54 38 Q54 44 50 44" fill="none" stroke="#8E969E" stroke-width="6" stroke-linecap="round"/>
-          <path d="M42 26 H49 Q54 26 54 38 Q54 44 50 44" fill="none" stroke="#181715" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="36" cy="30" rx="6" ry="9" fill="#7B848C" stroke="#181715" stroke-width="2.2"/>
-          <rect x="16" y="42" width="7" height="9" rx="2" fill="#8E969E" stroke="#181715" stroke-width="2.2"/>
-          <rect x="32" y="42" width="7" height="9" rx="2" fill="#8E969E" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="45" cy="29" r="1.4" fill="#181715"/>`,
-        sprinter: `
-          <circle cx="42" cy="16" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/>
-          <path d="M38 22 L30 34 L42 38 L48 50" fill="none" stroke="#1D56B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M30 34 L18 44" fill="none" stroke="#181715" stroke-width="4" stroke-linecap="round"/>
-          <path d="M36 25 L48 28 M34 26 L22 24" fill="none" stroke="#F2C29B" stroke-width="3.5" stroke-linecap="round"/>`,
-        swimmer: `
-          <path d="M8 44 Q16 39 24 44 T40 44 T56 44" fill="none" stroke="#2D82C9" stroke-width="4" stroke-linecap="round"/>
-          <ellipse cx="30" cy="34" rx="14" ry="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/>
-          <circle cx="46" cy="32" r="5" fill="#D94B38" stroke="#181715" stroke-width="2.2"/>
-          <path d="M32 32 L46 22" fill="none" stroke="#F2C29B" stroke-width="4" stroke-linecap="round"/>`,
-        marathon: `
-          <circle cx="38" cy="15" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/>
-          <path d="M35 21 L30 35 L42 40 L45 52" fill="none" stroke="#1E7E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M30 35 L20 48" fill="none" stroke="#181715" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M34 25 L45 29" fill="none" stroke="#F2C29B" stroke-width="3.5" stroke-linecap="round"/>`,
-        cyclist: `
-          <circle cx="18" cy="44" r="9" fill="none" stroke="#181715" stroke-width="3"/>
-          <circle cx="46" cy="44" r="9" fill="none" stroke="#181715" stroke-width="3"/>
-          <path d="M18 44 L31 32 H42 L46 44 M31 32 L27 44" fill="none" stroke="#E0A82E" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="38" cy="18" r="4.5" fill="#D94B38" stroke="#181715" stroke-width="2.2"/>
-          <path d="M35 23 L27 32" fill="none" stroke="#1D56B8" stroke-width="4.5" stroke-linecap="round"/>`,
-        skateboarder: `
-          <rect x="14" y="46" width="36" height="4" rx="2" fill="#D94B38" stroke="#181715" stroke-width="2"/>
-          <circle cx="22" cy="52" r="3" fill="#181715"/><circle cx="42" cy="52" r="3" fill="#181715"/>
-          <circle cx="34" cy="17" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.2"/>
-          <path d="M32 23 L30 35 L24 45 M30 35 L38 45" fill="none" stroke="#181715" stroke-width="3.8" stroke-linecap="round"/>`,
-        fastball: `
-          <line x1="6" y1="26" x2="22" y2="26" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="10" y1="32" x2="20" y2="32" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="6" y1="38" x2="22" y2="38" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="40" cy="32" r="14" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/>
-          <path d="M33 21 Q38 32 33 43 M47 21 Q42 32 47 43" fill="none" stroke="#C6362B" stroke-width="2.2"/>`,
-        sneeze: `
-          <circle cx="22" cy="32" r="11" fill="#F2C29B" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="26" cy="29" r="1.5" fill="#181715"/>
-          <path d="M36 28 L54 20 M37 33 L56 33 M36 38 L54 46" fill="none" stroke="#3895D3" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="52" cy="26" r="2.2" fill="#3895D3"/><circle cx="50" cy="39" r="2.2" fill="#3895D3"/>`,
-        bowling: `
-          <line x1="8" y1="30" x2="18" y2="30" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="10" y1="37" x2="18" y2="37" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="38" cy="33" r="15" fill="#2A3B7A" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="42" cy="26" r="2" fill="#FFFDF9"/><circle cx="46" cy="30" r="2" fill="#FFFDF9"/><circle cx="40" cy="32" r="2" fill="#FFFDF9"/>`,
-        f1: `
-          <path d="M8 38 L14 28 H22 L28 32 H44 L56 36 V41 H8 Z" fill="#D93829" stroke="#181715" stroke-width="2.4" stroke-linejoin="round"/>
-          <rect x="8" y="25" width="7" height="5" fill="#181715"/>
-          <circle cx="19" cy="42" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="46" cy="42" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="31" cy="30" r="3.5" fill="#FFFDF9" stroke="#181715" stroke-width="2"/>`,
-        shinkansen: `
-          <path d="M8 26 H40 Q52 26 57 38 V42 H8 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M8 34 H55" stroke="#1D56B8" stroke-width="4"/>
-          <rect x="14" y="29" width="8" height="4" rx="1" fill="#181715"/>
-          <rect x="26" y="29" width="8" height="4" rx="1" fill="#181715"/>
-          <polygon points="38,29 47,29 50,33 38,33" fill="#181715"/>`,
-        jet: `
-          <path d="M8 32 H44 Q55 32 58 37 H14 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="10,32 14,20 22,32" fill="#1D56B8" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="28,35 38,35 32,46 24,46" fill="#CBD5E1" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>`,
-        bus: `
-          <rect x="10" y="22" width="44" height="22" rx="4" fill="#E8A92B" stroke="#181715" stroke-width="2.5"/>
-          <rect x="14" y="26" width="9" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/>
-          <rect x="26" y="26" width="9" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/>
-          <rect x="38" y="26" width="12" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/>
-          <circle cx="20" cy="45" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>
-          <circle cx="44" cy="45" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>`,
-        subway: `
-          <rect x="8" y="23" width="48" height="20" rx="4" fill="#B8C2CC" stroke="#181715" stroke-width="2.5"/>
-          <rect x="8" y="36" width="48" height="4" fill="#C6362B"/>
-          <rect x="13" y="27" width="8" height="7" fill="#181715"/>
-          <rect x="25" y="27" width="8" height="7" fill="#181715"/>
-          <rect x="37" y="27" width="8" height="7" fill="#181715"/>
-          <rect x="48" y="27" width="5" height="7" fill="#CBE4F9" stroke="#181715" stroke-width="1.5"/>`,
-        golfcart: `
-          <path d="M14 42 V32 H46 V42 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/>
-          <line x1="18" y1="32" x2="18" y2="20" stroke="#181715" stroke-width="2.5"/>
-          <line x1="42" y1="32" x2="40" y2="20" stroke="#181715" stroke-width="2.5"/>
-          <line x1="14" y1="20" x2="44" y2="20" stroke="#1E7E4A" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="21" cy="44" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>
-          <circle cx="41" cy="44" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>`,
-        speedboat: `
-          <polygon points="10,36 56,34 48,44 12,44" fill="#FFFDF9" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="22,35 34,27 42,35" fill="#1D56B8" stroke="#181715" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M8 46 Q20 42 32 46 T56 46" fill="none" stroke="#2D82C9" stroke-width="3.5" stroke-linecap="round"/>`,
-        escooter: `
-          <circle cx="18" cy="46" r="5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>
-          <circle cx="46" cy="46" r="5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>
-          <path d="M18 46 H42 L39 18 H46" fill="none" stroke="#181715" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="22" y="42" width="18" height="4" fill="#1E7E4A" stroke="#181715" stroke-width="1.8"/>`,
-        tractor: `
-          <rect x="28" y="28" width="22" height="14" rx="2" fill="#2E8B57" stroke="#181715" stroke-width="2.5"/>
-          <rect x="16" y="18" width="14" height="16" fill="#CBE4F9" stroke="#181715" stroke-width="2.5"/>
-          <line x1="44" y1="28" x2="44" y2="18" stroke="#181715" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="22" cy="42" r="9" fill="#2B2927" stroke="#181715" stroke-width="2.5"/>
-          <circle cx="22" cy="42" r="3.5" fill="#E8A92B"/>
-          <circle cx="46" cy="45" r="5.5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>`,
-        rocket: `
-          <polygon points="10,32 18,27 18,37" fill="#E68A2E" stroke="#181715" stroke-width="2"/>
-          <path d="M18 25 H42 Q52 25 58 32 Q52 39 42 39 H18 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="18,25 12,18 26,25" fill="#C6362B" stroke="#181715" stroke-width="2"/>
-          <polygon points="18,39 12,46 26,39" fill="#C6362B" stroke="#181715" stroke-width="2"/>
-          <circle cx="38" cy="32" r="4" fill="#5A9BD4" stroke="#181715" stroke-width="2"/>`
-      };
-
-      function getContenderSVG(key) {
-        const inner = SVG_INNER[key] || SVG_INNER.cheetah;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${inner}</svg>`;
-      }
-
-      // Pre-render all 38 SVGs to offscreen Image objects for crisp Retina Canvas drawing
-      const svgImageCache = {};
-      function preloadSVGs() {
-        Object.keys(SVG_INNER).forEach((key) => {
-          const img = new Image();
-          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(getContenderSVG(key));
-          img.onload = () => {
-            if (state.phase === 'setup') drawTrack();
-          };
-          svgImageCache[key] = img;
-        });
-      }
-
-      /* =====================================================================
-         2. VERIFIED CONTENDERS, 32 HEAD START MATCHUPS & 12 ACCELERATION DUELS
-            All speeds in m/s.
-         ===================================================================== */
-      const HEAD_START_MATCHUPS = [
-        { id: 'hippo-swimmer', trackLen: 100, a: { name: 'Charging Hippo', short: 'HIPPO', sub: 'Top land sprint', icon: 'hippo', v: 8.33 }, b: { name: 'Olympic Swimmer', short: 'SWIMMER', sub: 'Freestyle sprint', icon: 'swimmer', v: 2.30 }, fact: 'Hippos can sprint at ~30 km/h (19 mph) on land — over 3.5× faster than an Olympic freestyle swimmer.' },
-        { id: 'sneeze-cheetah', trackLen: 100, a: { name: 'Human Sneeze', short: 'SNEEZE', sub: 'Peak droplet blast', icon: 'sneeze', v: 44.4 }, b: { name: 'Sprinting Cheetah', short: 'CHEETAH', sub: 'Full-speed chase', icon: 'cheetah', v: 30.6 }, fact: 'A strong human sneeze shoots droplets at ~160 km/h (100 mph), outrunning a cheetah at full sprint (~110 km/h).' },
-        { id: 'sloth-snail', trackLen: 10, a: { name: 'Three-Toed Sloth', short: 'SLOTH', sub: 'Branch crawl', icon: 'sloth', v: 0.067 }, b: { name: 'Garden Snail', short: 'SNAIL', sub: 'Steady glide', icon: 'snail', v: 0.013 }, fact: 'A three-toed sloth creeps at ~0.24 km/h — still about 5× faster than a determined garden snail.' },
-        { id: 'grizzly-bolt', trackLen: 100, a: { name: 'Grizzly Bear', short: 'GRIZZLY', sub: 'Full charge', icon: 'grizzly', v: 15.6 }, b: { name: 'Usain Bolt', short: 'BOLT', sub: 'Peak sprint speed', icon: 'sprinter', v: 12.42 }, fact: 'A charging grizzly hits ~56 km/h (35 mph) — even Usain Bolt at his 44.7 km/h peak could not outrun one.' },
-        { id: 'falcon-shinkansen', trackLen: 400, a: { name: 'Peregrine Falcon', short: 'FALCON', sub: 'Hunting stoop dive', icon: 'falcon', v: 88.9 }, b: { name: 'Shinkansen Train', short: 'SHINKANSEN', sub: 'Cruising speed', icon: 'shinkansen', v: 75.0 }, fact: 'A diving peregrine falcon reaches ~320 km/h, edging out a Japanese Shinkansen bullet train cruising at 270 km/h.' },
-        { id: 'jet-f1', trackLen: 1000, a: { name: 'Commercial Jet', short: 'JET', sub: 'Cruising altitude', icon: 'jet', v: 250.0 }, b: { name: 'Formula 1 Car', short: 'F1 CAR', sub: 'Monza top speed', icon: 'f1', v: 97.2 }, fact: 'A commercial airliner cruises at ~900 km/h — more than 2.5× faster than a Formula 1 car at full throttle.' },
-        { id: 'subway-greyhound', trackLen: 200, a: { name: 'Subway Train', short: 'SUBWAY', sub: 'Between stations', icon: 'subway', v: 22.2 }, b: { name: 'Racing Greyhound', short: 'GREYHOUND', sub: 'Track sprint', icon: 'greyhound', v: 19.4 }, fact: 'A racing greyhound hits ~70 km/h, keeping shockingly close to an urban subway train cruising at 80 km/h.' },
-        { id: 'ostrich-bus', trackLen: 200, a: { name: 'Sprinting Ostrich', short: 'OSTRICH', sub: 'Full stride', icon: 'ostrich', v: 19.4 }, b: { name: 'City Bus', short: 'CITY BUS', sub: 'Avenue cruise', icon: 'bus', v: 13.9 }, fact: 'Ostriches are the fastest two-legged runners on Earth at ~70 km/h, easily dusting a city bus cruising at 50 km/h.' },
-        { id: 'penguin-marathon', trackLen: 100, a: { name: 'Emperor Penguin', short: 'PENGUIN', sub: 'Underwater burst', icon: 'penguin', v: 9.7 }, b: { name: 'Marathon Runner', short: 'MARATHON', sub: 'World-record pace', icon: 'marathon', v: 5.8 }, fact: 'Penguins torpedo underwater at ~35 km/h — well ahead of the blistering 20.9 km/h marathon world-record pace.' },
-        { id: 'speedboat-dolphin', trackLen: 200, a: { name: 'Speedboat', short: 'SPEEDBOAT', sub: 'Open-water cruise', icon: 'speedboat', v: 22.2 }, b: { name: 'Bottlenose Dolphin', short: 'DOLPHIN', sub: 'Fast swim', icon: 'dolphin', v: 10.0 }, fact: 'Bottlenose dolphins burst up to ~36 km/h, while a recreational speedboat cruises effortlessly at 80 km/h.' },
-        { id: 'sailfish-horse', trackLen: 200, a: { name: 'Sailfish', short: 'SAILFISH', sub: 'Ocean burst', icon: 'sailfish', v: 25.0 }, b: { name: 'Thoroughbred Horse', short: 'HORSE', sub: 'Derby gallop', icon: 'horse', v: 19.4 }, fact: 'Sailfish slice through the ocean at ~90 km/h — faster than a champion thoroughbred racehorse galloping at 70 km/h.' },
-        { id: 'fastball-cheetah', trackLen: 200, a: { name: 'MLB Fastball', short: 'FASTBALL', sub: '95 mph heater', icon: 'fastball', v: 42.5 }, b: { name: 'Sprinting Cheetah', short: 'CHEETAH', sub: 'Full-speed chase', icon: 'cheetah', v: 30.6 }, fact: 'A 153 km/h (95 mph) MLB fastball leaves the pitcher’s hand nearly 40% faster than a sprinting cheetah.' },
-        { id: 'hummingbird-tractor', trackLen: 100, a: { name: 'Hummingbird', short: 'HUMMINGBIRD', sub: 'Straight flight', icon: 'hummingbird', v: 13.9 }, b: { name: 'Farm Tractor', short: 'TRACTOR', sub: 'Road gear', icon: 'tractor', v: 8.33 }, fact: 'A tiny hummingbird zips along at ~50 km/h, easily outpacing a farm tractor rumbling down a country road at 30 km/h.' },
-        { id: 'kangaroo-corgi', trackLen: 100, a: { name: 'Red Kangaroo', short: 'KANGAROO', sub: 'Full hop', icon: 'kangaroo', v: 18.0 }, b: { name: 'Running Corgi', short: 'CORGI', sub: 'Park zoomies', icon: 'corgi', v: 10.5 }, fact: 'Red kangaroos bound across the outback at ~65 km/h, while a determined corgi tops out around 38 km/h.' },
-        { id: 'cat-escooter', trackLen: 100, a: { name: 'House Cat', short: 'HOUSE CAT', sub: '3 AM sprint', icon: 'cat', v: 13.3 }, b: { name: 'Electric Scooter', short: 'E-SCOOTER', sub: 'City limit', icon: 'escooter', v: 6.94 }, fact: 'An ordinary house cat can hit ~48 km/h (30 mph) in short bursts — nearly double a standard 25 km/h commuter e-scooter.' },
-        { id: 'elephant-golfcart', trackLen: 100, a: { name: 'African Elephant', short: 'ELEPHANT', sub: 'Full charge', icon: 'elephant', v: 11.1 }, b: { name: 'Golf Cart', short: 'GOLF CART', sub: 'Fairway max', icon: 'golfcart', v: 6.7 }, fact: 'An African elephant can charge at ~40 km/h — comfortably faster than a golf cart floored at 24 km/h.' },
-        { id: 'cyclist-bowling', trackLen: 100, a: { name: 'Tour de France Cyclist', short: 'CYCLIST', sub: 'Flat sprint', icon: 'cyclist', v: 18.0 }, b: { name: 'Bowling Ball', short: 'BOWLING', sub: 'League roll', icon: 'bowling', v: 7.2 }, fact: 'A Tour de France sprinter hits ~65 km/h on flat roads — 2.5× faster than a standard 26 km/h league bowling ball.' },
-        { id: 'mamba-skateboarder', trackLen: 100, a: { name: 'Skateboarder', short: 'SKATER', sub: 'Fast push', icon: 'skateboarder', v: 6.5 }, b: { name: 'Black Mamba', short: 'MAMBA', sub: 'Slither burst', icon: 'mamba', v: 5.5 }, fact: 'Black mambas are among the fastest snakes on Earth at ~20 km/h, staying right behind a fast-pushing skateboarder.' },
-        { id: 'polarbear-swimmer', trackLen: 50, a: { name: 'Polar Bear', short: 'POLAR BEAR', sub: 'Arctic swim', icon: 'polarbear', v: 2.78 }, b: { name: 'Olympic Swimmer', short: 'SWIMMER', sub: 'Freestyle sprint', icon: 'swimmer', v: 2.30 }, fact: 'Polar bears are powerhouse swimmers reaching ~10 km/h — faster than an Olympic gold-medal swimmer.' },
-        { id: 'rocket-jet', trackLen: 1000, a: { name: 'Space Rocket', short: 'ROCKET', sub: 'Max-Q ascent', icon: 'rocket', v: 450.0 }, b: { name: 'Commercial Jet', short: 'JET', sub: 'Cruising altitude', icon: 'jet', v: 250.0 }, fact: 'Passing Max-Q just a minute after liftoff, a space rocket already flies at ~1,620 km/h — almost double a passenger jet.' },
-        { id: 'horse-bus', trackLen: 200, a: { name: 'Thoroughbred Horse', short: 'HORSE', sub: 'Derby gallop', icon: 'horse', v: 19.4 }, b: { name: 'City Bus', short: 'CITY BUS', sub: 'Avenue cruise', icon: 'bus', v: 13.9 }, fact: 'A racehorse galloping at 70 km/h beats a city bus cruising at 50 km/h by a wide margin.' },
-        { id: 'greyhound-bolt', trackLen: 100, a: { name: 'Racing Greyhound', short: 'GREYHOUND', sub: 'Track sprint', icon: 'greyhound', v: 19.4 }, b: { name: 'Usain Bolt', short: 'BOLT', sub: 'Peak sprint speed', icon: 'sprinter', v: 12.42 }, fact: 'Even at his world-record peak of 44.7 km/h, Usain Bolt is still over 25 km/h slower than a racing greyhound.' },
-        { id: 'f1-fastball', trackLen: 400, a: { name: 'Formula 1 Car', short: 'F1 CAR', sub: 'Monza top speed', icon: 'f1', v: 97.2 }, b: { name: 'MLB Fastball', short: 'FASTBALL', sub: '95 mph heater', icon: 'fastball', v: 42.5 }, fact: 'A Formula 1 car at 350 km/h travels more than twice as fast as a 153 km/h major-league fastball.' },
-        { id: 'shinkansen-cheetah', trackLen: 400, a: { name: 'Shinkansen Train', short: 'SHINKANSEN', sub: 'Cruising speed', icon: 'shinkansen', v: 75.0 }, b: { name: 'Sprinting Cheetah', short: 'CHEETAH', sub: 'Full-speed chase', icon: 'cheetah', v: 30.6 }, fact: 'A Shinkansen bullet train cruising at 270 km/h is nearly 2.5× faster than the fastest land animal on Earth.' },
-        { id: 'tortoise-snail', trackLen: 10, a: { name: 'Giant Tortoise', short: 'TORTOISE', sub: 'Steady lumber', icon: 'tortoise', v: 0.083 }, b: { name: 'Garden Snail', short: 'SNAIL', sub: 'Steady glide', icon: 'snail', v: 0.013 }, fact: 'A Galápagos giant tortoise lumbers at ~0.3 km/h — about 6× faster than a garden snail.' },
-        { id: 'dolphin-hippo', trackLen: 100, a: { name: 'Bottlenose Dolphin', short: 'DOLPHIN', sub: 'Fast swim', icon: 'dolphin', v: 10.0 }, b: { name: 'Charging Hippo', short: 'HIPPO', sub: 'Top land sprint', icon: 'hippo', v: 8.33 }, fact: 'A swimming dolphin (~36 km/h) only narrowly beats a charging hippo (~30 km/h) in a straight-line race.' },
-        { id: 'corgi-golfcart', trackLen: 100, a: { name: 'Running Corgi', short: 'CORGI', sub: 'Park zoomies', icon: 'corgi', v: 10.5 }, b: { name: 'Golf Cart', short: 'GOLF CART', sub: 'Fairway max', icon: 'golfcart', v: 6.7 }, fact: 'Short legs don’t slow them down: a sprinting corgi (~38 km/h) easily outruns a golf cart (~24 km/h).' },
-        { id: 'tractor-marathon', trackLen: 100, a: { name: 'Farm Tractor', short: 'TRACTOR', sub: 'Road gear', icon: 'tractor', v: 8.33 }, b: { name: 'Marathon Runner', short: 'MARATHON', sub: 'World-record pace', icon: 'marathon', v: 5.8 }, fact: 'A farm tractor in road gear (~30 km/h) still pulls away from an elite marathon runner (~20.9 km/h).' },
-        { id: 'grizzly-cat', trackLen: 100, a: { name: 'Grizzly Bear', short: 'GRIZZLY', sub: 'Full charge', icon: 'grizzly', v: 15.6 }, b: { name: 'House Cat', short: 'HOUSE CAT', sub: '3 AM sprint', icon: 'cat', v: 13.3 }, fact: 'A 300 kg grizzly bear (~56 km/h) actually outruns a 4 kg house cat (~48 km/h) in a flat-out sprint.' },
-        { id: 'subway-kangaroo', trackLen: 200, a: { name: 'Subway Train', short: 'SUBWAY', sub: 'Between stations', icon: 'subway', v: 22.2 }, b: { name: 'Red Kangaroo', short: 'KANGAROO', sub: 'Full hop', icon: 'kangaroo', v: 18.0 }, fact: 'A red kangaroo at 65 km/h isn’t far behind an 80 km/h underground subway train.' },
-        { id: 'elephant-escooter', trackLen: 100, a: { name: 'African Elephant', short: 'ELEPHANT', sub: 'Full charge', icon: 'elephant', v: 11.1 }, b: { name: 'Electric Scooter', short: 'E-SCOOTER', sub: 'City limit', icon: 'escooter', v: 6.94 }, fact: 'An African elephant charging at 40 km/h is 1.6× faster than a city-limited 25 km/h electric scooter.' },
-        { id: 'sneeze-speedboat', trackLen: 200, a: { name: 'Human Sneeze', short: 'SNEEZE', sub: 'Peak droplet blast', icon: 'sneeze', v: 44.4 }, b: { name: 'Speedboat', short: 'SPEEDBOAT', sub: 'Open-water cruise', icon: 'speedboat', v: 22.2 }, fact: 'A sneeze blasts air at ~160 km/h — literally double the speed of an 80 km/h speedboat.' }
-      ];
-
-      /* 12 Verified Acceleration Duels (Round 5)
-         Model: v(t) = vMax * (1 - exp(-t / tau))
-                x(t) = vMax * (t - tau * (1 - exp(-t / tau)))
-         Contender A launches faster (vMaxA/tauA > vMaxB/tauB), Contender B has higher vMaxB > vMaxA. */
-      const ACCEL_DUELS = [
-        { id: 'bolt-jet', trackLen: 200, a: { name: 'Usain Bolt', short: 'BOLT', sub: 'Explosive blocks', icon: 'sprinter', vMax: 12.2, tau: 1.4 }, b: { name: 'Commercial Jet', short: 'JET', sub: 'Runway takeoff', icon: 'jet', vMax: 80.0, tau: 30.0 }, fact: 'Usain Bolt explodes off the starting blocks, leading a roaring passenger jet on a runway for over 90 meters!' },
-        { id: 'cheetah-f1', trackLen: 300, a: { name: 'Sprinting Cheetah', short: 'CHEETAH', sub: '0–100 in 3.0s', icon: 'cheetah', vMax: 30.6, tau: 1.8 }, b: { name: 'Formula 1 Car', short: 'F1 CAR', sub: 'Standing launch', icon: 'f1', vMax: 95.0, tau: 7.5 }, fact: 'A cheetah’s clawed traction lets it out-launch an F1 car off the line before the F1 car roars past.' },
-        { id: 'greyhound-bus', trackLen: 250, a: { name: 'Racing Greyhound', short: 'GREYHOUND', sub: '6-stride launch', icon: 'greyhound', vMax: 19.4, tau: 1.6 }, b: { name: 'City Bus', short: 'CITY BUS', sub: 'Heavy pull-away', icon: 'bus', vMax: 28.0, tau: 9.5 }, fact: 'A greyhound hits top speed in just 6 strides, holding the lead over an accelerating city bus for well over 100 meters.' },
-        { id: 'horse-subway', trackLen: 300, a: { name: 'Thoroughbred Horse', short: 'HORSE', sub: 'Gate break', icon: 'horse', vMax: 19.4, tau: 2.2 }, b: { name: 'Subway Train', short: 'SUBWAY', sub: 'Station departure', icon: 'subway', vMax: 26.0, tau: 8.0 }, fact: 'Breaking out of the starting gate, a racehorse stays ahead of a departing subway train until the train’s electric motors reel it in.' },
-        { id: 'escooter-cyclist', trackLen: 150, a: { name: 'Electric Scooter', short: 'E-SCOOTER', sub: 'Instant torque', icon: 'escooter', vMax: 8.5, tau: 1.6 }, b: { name: 'Tour de France Cyclist', short: 'CYCLIST', sub: 'Standing sprint', icon: 'cyclist', vMax: 17.5, tau: 6.5 }, fact: 'Instant electric motor torque gives an e-scooter the early jump before a pro cyclist powers past.' },
-        { id: 'corgi-golfcart', trackLen: 100, a: { name: 'Running Corgi', short: 'CORGI', sub: 'Instant zoomies', icon: 'corgi', vMax: 10.5, tau: 1.0 }, b: { name: 'Golf Cart', short: 'GOLF CART', sub: 'Steady electric', icon: 'golfcart', vMax: 13.5, tau: 4.5 }, fact: 'A corgi hits full speed almost instantly, staying ahead of a modded golf cart for the first half of the dash.' },
-        { id: 'cat-tractor', trackLen: 120, a: { name: 'House Cat', short: 'HOUSE CAT', sub: 'Pounce launch', icon: 'cat', vMax: 13.3, tau: 0.9 }, b: { name: 'Farm Tractor', short: 'TRACTOR', sub: 'Heavy gears', icon: 'tractor', vMax: 16.5, tau: 5.5 }, fact: 'A house cat leaps to full sprint in under a second, comfortably beating a tractor off the line.' },
-        { id: 'ostrich-speedboat', trackLen: 300, a: { name: 'Sprinting Ostrich', short: 'OSTRICH', sub: 'Rapid stride', icon: 'ostrich', vMax: 19.4, tau: 2.0 }, b: { name: 'Speedboat', short: 'SPEEDBOAT', sub: 'Getting on plane', icon: 'speedboat', vMax: 28.0, tau: 8.5 }, fact: 'An ostrich reaches full stride quickly while a speedboat needs several seconds to climb onto plane and overtake.' },
-        { id: 'kangaroo-shinkansen', trackLen: 400, a: { name: 'Red Kangaroo', short: 'KANGAROO', sub: 'Spring launch', icon: 'kangaroo', vMax: 18.0, tau: 1.8 }, b: { name: 'Shinkansen Train', short: 'SHINKANSEN', sub: 'Station rollout', icon: 'shinkansen', vMax: 75.0, tau: 32.0 }, fact: 'A bullet train accelerates smoothly for passenger comfort — letting a red kangaroo lead for well over 100 meters!' },
-        { id: 'hippo-tractor', trackLen: 120, a: { name: 'Charging Hippo', short: 'HIPPO', sub: 'Sudden burst', icon: 'hippo', vMax: 8.33, tau: 1.4 }, b: { name: 'Farm Tractor', short: 'TRACTOR', sub: 'Slow clutch', icon: 'tractor', vMax: 12.5, tau: 6.0 }, fact: 'A startled hippo lunges to 30 km/h far quicker than a heavy tractor can work through its gears.' },
-        { id: 'f1-rocket', trackLen: 500, a: { name: 'Formula 1 Car', short: 'F1 CAR', sub: 'Launch control', icon: 'f1', vMax: 95.0, tau: 5.5 }, b: { name: 'Space Rocket', short: 'ROCKET', sub: 'Pad liftoff', icon: 'rocket', vMax: 400.0, tau: 42.0 }, fact: 'A space rocket lifts off the pad slowly under immense weight, allowing an F1 car to lead the first few hundred meters!' },
-        { id: 'grizzly-bus', trackLen: 200, a: { name: 'Grizzly Bear', short: 'GRIZZLY', sub: 'Explosive charge', icon: 'grizzly', vMax: 15.6, tau: 1.6 }, b: { name: 'City Bus', short: 'CITY BUS', sub: 'Diesel pull-away', icon: 'bus', vMax: 24.0, tau: 8.5 }, fact: 'A charging grizzly bear hits full speed in a couple of bounds, staying ahead of an accelerating city bus for nearly 100 meters.' }
-      ];
-
-      /* =====================================================================
-         3. PHYSICS HELPERS (EXACT ACCELERATION SOLVER + CROSSOVER DISTANCE)
-         ===================================================================== */
-      function accelPos(c, t) {
-        return c.vMax * (t - c.tau * (1 - Math.exp(-t / c.tau)));
-      }
-
-      function accelTimeForDist(c, dist) {
-        if (dist <= 0) return 0;
-        let lo = 0, hi = 1;
-        while (accelPos(c, hi) < dist && hi < 5000) hi *= 2;
-        for (let i = 0; i < 42; i++) {
-          const mid = 0.5 * (lo + hi);
-          if (accelPos(c, mid) < dist) lo = mid;
-          else hi = mid;
-        }
-        return 0.5 * (lo + hi);
-      }
-
-      function accelCrossover(duel) {
-        // Find t > 0 where accelPos(a, t) === accelPos(b, t)
-        let lo = 0.2, hi = 2;
-        while (accelPos(duel.a, hi) > accelPos(duel.b, hi) && hi < 500) hi *= 1.5;
-        for (let i = 0; i < 45; i++) {
-          const mid = 0.5 * (lo + hi);
-          if (accelPos(duel.a, mid) > accelPos(duel.b, mid)) lo = mid;
-          else hi = mid;
-        }
-        const tCross = 0.5 * (lo + hi);
-        return { tCross, dCross: accelPos(duel.a, tCross) };
-      }
-
-      /* =====================================================================
-         4. DAILY SEEDING (EPOCH: DEC 1, 2026 = ISSUE #1) & PERSISTENCE
-         ===================================================================== */
-      const EPOCH_UTC = Date.UTC(2026, 11, 1); // Dec 1, 2026
-      const STORAGE_KEY = 'tie_it_up_v1';
-
-      function mulberry32(seed) {
-        let a = seed >>> 0;
-        return function () {
-          a |= 0; a = (a + 0x6D2B79F5) | 0;
-          let t = Math.imul(a ^ (a >>> 15), 1 | a);
-          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-      }
-
-      function hashDateKey(dateStr) {
-        let h = 2166136261;
-        for (let i = 0; i < dateStr.length; i++) {
-          h ^= dateStr.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return h >>> 0;
-      }
-
-      function formatDateKey(date) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function getTodayKey() {
-        const now = new Date();
-        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-        if (todayUtc < EPOCH_UTC) return '2026-12-01';
-        return formatDateKey(now);
-      }
-
-      function dateKeyToIssue(dateStr) {
-        const [y, m, d] = dateStr.split('-').map(Number);
-        const utc = Date.UTC(y, m - 1, d);
-        return Math.floor((utc - EPOCH_UTC) / 86400000) + 1;
-      }
-
-      function formatIssueShort(dateStr) {
-        const [y, m, d] = dateStr.split('-').map(Number);
-        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        return `#${dateKeyToIssue(dateStr)} · ${months[m - 1]} ${d}`;
-      }
-
-      function generateSet(seed) {
-        const rng = mulberry32(seed);
-        const pool = HEAD_START_MATCHUPS.slice();
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(rng() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        const rounds = [];
-        const usedIcons = new Set();
-        for (const m of pool) {
-          if (rounds.length >= 4) break;
-          if (usedIcons.has(m.a.icon) || usedIcons.has(m.b.icon)) continue;
-          usedIcons.add(m.a.icon);
-          usedIcons.add(m.b.icon);
-          const flip = rng() < 0.5;
-          rounds.push({
-            type: 'headstart',
-            id: m.id,
-            trackLen: m.trackLen,
-            lane1: flip ? { ...m.b } : { ...m.a },
-            lane2: flip ? { ...m.a } : { ...m.b },
-            fact: m.fact
-          });
-        }
-        const duelIdx = Math.floor(rng() * ACCEL_DUELS.length);
-        const d = ACCEL_DUELS[duelIdx];
-        const cross = accelCrossover(d);
-        const flip5 = rng() < 0.5;
-        rounds.push({
-          type: 'accel',
-          id: d.id,
-          trackLen: d.trackLen,
-          lane1: flip5 ? { ...d.b } : { ...d.a },
-          lane2: flip5 ? { ...d.a } : { ...d.b },
-          dCross: cross.dCross,
-          tCross: cross.tCross,
-          fact: d.fact
-        });
-        return rounds;
-      }
+      const EPOCH_UTC = Date.UTC(2026, 11, 1); // Dec 1, 2026 = Issue #1
+      const STORAGE_KEY = 'tie_it_up_v2';
 
       function loadStore() {
         try {
@@ -1648,7 +1186,7 @@
           unit: 'kmh',
           sound: true,
           daily: {},
-          stats: { played: 0, streak: 0, bestStreak: 0, bestScore: 0, lastCompletedDate: null }
+          stats: { played: 0, streak: 0, maxStreak: 0, bestScore: 0, avgScore: 0 }
         };
       }
 
@@ -1660,115 +1198,589 @@
 
       let store = loadStore();
 
+      function formatDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayKey() {
+        const now = new Date();
+        const localUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        if (localUTC < EPOCH_UTC) return '2026-12-01';
+        return formatDateKey(now);
+      }
+
+      function dateKeyToIssue(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        const utc = Date.UTC(y, m - 1, d);
+        return Math.floor((utc - EPOCH_UTC) / 86400000) + 1;
+      }
+
+      function formatIssueLabel(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        return `ISSUE #${dateKeyToIssue(key)} · ${months[m - 1]} ${d}, ${y}`;
+      }
+
+      function formatSpeed(vMs) {
+        if (store.unit === 'mph') {
+          const mph = vMs * 2.23694;
+          return `${mph < 10 ? mph.toFixed(1) : Math.round(mph).toLocaleString()} mph`;
+        }
+        const kmh = vMs * 3.6;
+        return `${kmh < 10 ? kmh.toFixed(1) : Math.round(kmh).toLocaleString()} km/h`;
+      }
+
       /* =====================================================================
-         5. WEB AUDIO API TACTILE SFX
+         2. 56 BESPOKE MULTI-COLOR FLAT-VECTOR SVGS (viewBox 64x64, right-facing)
+         ===================================================================== */
+      const SVG_INNER = {
+        tortoise: `<path d="M12 41 C12 24 42 24 42 41 Z" fill="#5D8747" stroke="#181715" stroke-width="2.5"/><path d="M41 36 H51 Q55 36 55 32 Q55 29 50 29 H44" fill="#9BB56D" stroke="#181715" stroke-width="2.2"/><rect x="16" y="41" width="7" height="7" rx="2" fill="#9BB56D" stroke="#181715" stroke-width="2.2"/><rect x="32" y="41" width="7" height="7" rx="2" fill="#9BB56D" stroke="#181715" stroke-width="2.2"/><circle cx="51" cy="32" r="1.4" fill="#181715"/>`,
+        sloth: `<line x1="8" y1="22" x2="56" y2="22" stroke="#7A5230" stroke-width="4.5" stroke-linecap="round"/><path d="M20 22 V34 Q20 44 32 44 Q44 44 44 34 V22" fill="#9E8B76" stroke="#181715" stroke-width="2.5"/><circle cx="45" cy="35" r="7" fill="#E8DCCB" stroke="#181715" stroke-width="2.2"/><circle cx="47" cy="34" r="1.5" fill="#181715"/>`,
+        roomba: `<ellipse cx="32" cy="38" rx="22" ry="10" fill="#4B5563" stroke="#181715" stroke-width="2.5"/><ellipse cx="32" cy="35" rx="20" ry="8" fill="#6B7280" stroke="#181715" stroke-width="2"/><ellipse cx="32" cy="35" rx="8" ry="3.5" fill="#1E7E4A" stroke="#181715" stroke-width="1.8"/><circle cx="32" cy="35" r="2" fill="#FFFDF9"/>`,
+        walker: `<circle cx="36" cy="15" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/><path d="M35 21 L32 35 L40 48 M32 35 L23 48" fill="none" stroke="#181715" stroke-width="4" stroke-linecap="round"/><path d="M35 21 L32 34" stroke="#D98218" stroke-width="5.5" stroke-linecap="round"/><path d="M34 25 L43 32 M33 25 L24 31" stroke="#F2C29B" stroke-width="3.2" stroke-linecap="round"/>`,
+        swimmer: `<path d="M8 44 Q16 39 24 44 T40 44 T56 44" fill="none" stroke="#2D82C9" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="34" rx="14" ry="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/><circle cx="46" cy="32" r="5" fill="#D94B38" stroke="#181715" stroke-width="2.2"/><path d="M32 32 L46 22" stroke="#F2C29B" stroke-width="4" stroke-linecap="round"/>`,
+        polarbear: `<path d="M12 45 V32 Q12 22 28 22 Q38 22 44 26 L54 28 Q57 30 55 35 L48 37 L46 48 H39 V41 H23 V48 H15 Z" fill="#F3F1EC" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="23" r="3" fill="#F3F1EC" stroke="#181715" stroke-width="2"/><circle cx="49" cy="30" r="1.4" fill="#181715"/><circle cx="54" cy="32" r="1.4" fill="#181715"/>`,
+        kayaker: `<path d="M6 39 Q32 45 58 39 Q46 47 18 47 Z" fill="#E8A92B" stroke="#181715" stroke-width="2.4"/><circle cx="32" cy="24" r="4.5" fill="#F2C29B" stroke="#181715" stroke-width="2.2"/><path d="M32 29 L31 39" stroke="#1E56A0" stroke-width="5" stroke-linecap="round"/><line x1="16" y1="45" x2="46" y2="23" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>`,
+        mamba: `<path d="M10 42 Q18 30 26 42 T42 42 Q48 32 54 34" fill="none" stroke="#3E5C45" stroke-width="6.5" stroke-linecap="round"/><path d="M10 42 Q18 30 26 42 T42 42 Q48 32 54 34" fill="none" stroke="#181715" stroke-width="2" stroke-linecap="round"/><circle cx="53" cy="33" r="1.3" fill="#FFFDF9"/>`,
+        marathon: `<circle cx="38" cy="15" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/><path d="M35 21 L30 35 L42 40 L45 52" fill="none" stroke="#1E7E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 35 L20 48" stroke="#181715" stroke-width="3.8" stroke-linecap="round"/><path d="M34 25 L45 29" stroke="#F2C29B" stroke-width="3.5" stroke-linecap="round"/>`,
+        skateboarder: `<rect x="14" y="46" width="36" height="4" rx="2" fill="#D94B38" stroke="#181715" stroke-width="2"/><circle cx="22" cy="52" r="3" fill="#181715"/><circle cx="42" cy="52" r="3" fill="#181715"/><circle cx="34" cy="17" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.2"/><path d="M32 23 L30 35 L24 45 M30 35 L38 45" fill="none" stroke="#181715" stroke-width="3.8" stroke-linecap="round"/>`,
+        golfcart: `<path d="M14 42 V32 H46 V42 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><line x1="18" y1="32" x2="18" y2="20" stroke="#181715" stroke-width="2.5"/><line x1="42" y1="32" x2="40" y2="20" stroke="#181715" stroke-width="2.5"/><line x1="14" y1="20" x2="44" y2="20" stroke="#1E7E4A" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="44" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/><circle cx="41" cy="44" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>`,
+        escooter: `<circle cx="18" cy="46" r="5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="46" cy="46" r="5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><path d="M18 46 H42 L39 18 H46" fill="none" stroke="#181715" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="42" width="18" height="4" fill="#1E7E4A" stroke="#181715" stroke-width="1.8"/>`,
+        bowling: `<line x1="8" y1="30" x2="18" y2="30" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="37" x2="18" y2="37" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="38" cy="33" r="15" fill="#2A3B7A" stroke="#181715" stroke-width="2.5"/><circle cx="42" cy="26" r="2" fill="#FFFDF9"/><circle cx="46" cy="30" r="2" fill="#FFFDF9"/><circle cx="40" cy="32" r="2" fill="#FFFDF9"/>`,
+        tractor: `<rect x="28" y="28" width="22" height="14" rx="2" fill="#2E8B57" stroke="#181715" stroke-width="2.5"/><rect x="16" y="18" width="14" height="16" fill="#CBE4F9" stroke="#181715" stroke-width="2.5"/><circle cx="22" cy="42" r="9" fill="#2B2927" stroke="#181715" stroke-width="2.5"/><circle cx="22" cy="42" r="3.5" fill="#E8A92B"/><circle cx="46" cy="45" r="5.5" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>`,
+        penguin: `<ellipse cx="32" cy="34" rx="13" ry="18" fill="#23272E" stroke="#181715" stroke-width="2.5"/><ellipse cx="35" cy="37" rx="8" ry="13" fill="#FFFDF9"/><polygon points="43,23 53,26 43,29" fill="#E68A2E" stroke="#181715" stroke-width="2"/><circle cx="38" cy="23" r="1.6" fill="#FFFDF9"/><path d="M26 52 H38" stroke="#E68A2E" stroke-width="4" stroke-linecap="round"/>`,
+        corgi: `<rect x="14" y="30" width="28" height="14" rx="7" fill="#E38B3A" stroke="#181715" stroke-width="2.5"/><path d="M16 39 H41 V44 H16 Z" fill="#FFFDF9"/><circle cx="45" cy="29" r="9" fill="#E38B3A" stroke="#181715" stroke-width="2.5"/><polygon points="39,23 41,13 46,21" fill="#E38B3A" stroke="#181715" stroke-width="2"/><polygon points="46,21 51,13 52,23" fill="#E38B3A" stroke="#181715" stroke-width="2"/><circle cx="52" cy="30" r="1.5" fill="#181715"/><circle cx="47" cy="27.5" r="1.4" fill="#181715"/>`,
+        elephant: `<rect x="12" y="22" width="32" height="22" rx="9" fill="#8E969E" stroke="#181715" stroke-width="2.5"/><path d="M42 26 H49 Q54 26 54 38 Q54 44 50 44" fill="none" stroke="#8E969E" stroke-width="6" stroke-linecap="round"/><path d="M42 26 H49 Q54 26 54 38 Q54 44 50 44" fill="none" stroke="#181715" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="36" cy="30" rx="6" ry="9" fill="#7B848C" stroke="#181715" stroke-width="2.2"/><rect x="16" y="42" width="7" height="9" rx="2" fill="#8E969E" stroke="#181715" stroke-width="2.2"/><rect x="32" y="42" width="7" height="9" rx="2" fill="#8E969E" stroke="#181715" stroke-width="2.2"/>`,
+        husky: `<path d="M10 44 H32 L36 39" fill="none" stroke="#9C522B" stroke-width="3" stroke-linecap="round"/><rect x="12" y="34" width="16" height="8" rx="2" fill="#C6362B" stroke="#181715" stroke-width="2"/><path d="M38 38 L42 32 H51 L55 27 L59 29 L57 34 L53 36 L54 45 H50 L49 39 H42 L40 45 H37 Z" fill="#94A3B8" stroke="#181715" stroke-width="2.2"/>`,
+        trex: `<path d="M8 38 Q18 38 25 30 L36 22 L40 16 H54 V23 L46 24 L52 27 L43 29 L40 37 L35 50 H40 V53 H29 L30 43 H22 L18 50 H14 L18 40 Z" fill="#5D8747" stroke="#181715" stroke-width="2.4" stroke-linejoin="round"/><circle cx="45" cy="19.5" r="1.5" fill="#F0B429" stroke="#181715" stroke-width="1"/>`,
+        sprinter: `<circle cx="42" cy="16" r="5" fill="#F2C29B" stroke="#181715" stroke-width="2.3"/><path d="M38 22 L30 34 L42 38 L48 50" fill="none" stroke="#1E56A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 34 L18 44" stroke="#181715" stroke-width="4" stroke-linecap="round"/><path d="M36 25 L48 28 M34 26 L22 24" stroke="#F2C29B" stroke-width="3.5" stroke-linecap="round"/>`,
+        hippo: `<rect x="12" y="25" width="32" height="20" rx="9" fill="#8C8396" stroke="#181715" stroke-width="2.5"/><rect x="38" y="24" width="16" height="15" rx="6" fill="#9E95A8" stroke="#181715" stroke-width="2.5"/><rect x="16" y="42" width="7" height="8" rx="2" fill="#776E80" stroke="#181715" stroke-width="2.5"/><rect x="33" y="42" width="7" height="8" rx="2" fill="#776E80" stroke="#181715" stroke-width="2.5"/><circle cx="45" cy="29" r="1.5" fill="#181715"/>`,
+        cat: `<rect x="16" y="30" width="24" height="14" rx="6" fill="#E69A3A" stroke="#181715" stroke-width="2.5"/><circle cx="44" cy="28" r="8" fill="#E69A3A" stroke="#181715" stroke-width="2.5"/><polygon points="39,22 40,14 45,20" fill="#E69A3A" stroke="#181715" stroke-width="2"/><polygon points="45,20 50,14 51,22" fill="#E69A3A" stroke="#181715" stroke-width="2"/><path d="M16 34 Q9 26 14 20" fill="none" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="47" cy="27" r="1.4" fill="#181715"/>`,
+        fox: `<path d="M8 38 Q14 32 20 36 L40 33 L48 25 L56 29 L48 34 L46 47 H41 L39 39 H25 L21 47 H16 L18 39 Z" fill="#D95D24" stroke="#181715" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 38 Q4 35 7 31 L14 35 Z" fill="#FFFDF9" stroke="#181715" stroke-width="1.8"/><circle cx="51" cy="28" r="1.3" fill="#181715"/>`,
+        hummingbird: `<ellipse cx="32" cy="35" rx="10" ry="7" fill="#2E9E6B" stroke="#181715" stroke-width="2.5"/><path d="M28 30 L18 16 L36 28 Z" fill="#52C48A" stroke="#181715" stroke-width="2.2"/><line x1="42" y1="33" x2="57" y2="30" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="38" cy="33" r="1.3" fill="#181715"/>`,
+        orca: `<path d="M8 38 L14 33 L10 27 L18 31 Q28 21 46 25 L56 32 Q46 39 24 40 L14 43 Z" fill="#181715" stroke="#181715" stroke-width="2.2"/><path d="M27 25 L31 14 L36 25 Z" fill="#181715"/><ellipse cx="43" cy="29" rx="4.5" ry="2.2" fill="#FFFDF9"/><path d="M24 37 Q38 38 52 33 Q42 39 24 39 Z" fill="#FFFDF9"/>`,
+        grizzly: `<path d="M12 44 V32 Q12 22 26 22 Q36 22 43 26 L52 28 Q56 30 54 35 L48 37 L46 48 H39 V41 H23 V48 H15 Z" fill="#7D4E2D" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><circle cx="43" cy="23" r="3.5" fill="#7D4E2D" stroke="#181715" stroke-width="2.2"/><circle cx="48" cy="30" r="1.5" fill="#181715"/>`,
+        moose: `<path d="M14 38 L20 28 H40 L48 22 L56 25 L54 31 L46 33 L45 49 H40 L39 39 H24 L21 49 H16 L18 39 Z" fill="#6E472B" stroke="#181715" stroke-width="2.4"/><path d="M46 22 L43 13 M44 16 L39 14 M44 16 L49 12 M48 22 L53 14" stroke="#C49A6C" stroke-width="3" stroke-linecap="round"/>`,
+        vespa: `<circle cx="18" cy="45" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="46" cy="45" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><path d="M12 41 Q12 31 24 31 H34 L38 41 L43 24 H48 L46 43 H14 Z" fill="#52C48A" stroke="#181715" stroke-width="2.3"/><rect x="18" y="27" width="14" height="5" rx="2" fill="#7D4E2D" stroke="#181715" stroke-width="1.8"/>`,
+        dolphin: `<path d="M10 38 Q22 22 44 26 L56 32 L46 35 Q34 39 20 40 L12 45 L15 39 Z" fill="#5A9BD4" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 26 L33 17 L37 26" fill="#5A9BD4" stroke="#181715" stroke-width="2.2"/><circle cx="45" cy="29.5" r="1.4" fill="#181715"/>`,
+        bus: `<rect x="10" y="22" width="44" height="22" rx="4" fill="#E8A92B" stroke="#181715" stroke-width="2.5"/><rect x="14" y="26" width="9" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/><rect x="26" y="26" width="9" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/><rect x="38" y="26" width="12" height="8" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/><circle cx="20" cy="45" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/><circle cx="44" cy="45" r="5" fill="#2B2927" stroke="#181715" stroke-width="2"/>`,
+        cyclist: `<circle cx="18" cy="44" r="9" fill="none" stroke="#181715" stroke-width="3"/><circle cx="46" cy="44" r="9" fill="none" stroke="#181715" stroke-width="3"/><path d="M18 44 L31 32 H42 L46 44 M31 32 L27 44" fill="none" stroke="#E0A82E" stroke-width="3"/><circle cx="38" cy="18" r="4.5" fill="#D94B38" stroke="#181715" stroke-width="2.2"/><path d="M35 23 L27 32" stroke="#1E56A0" stroke-width="4.5" stroke-linecap="round"/>`,
+        kangaroo: `<path d="M8 46 Q20 46 28 38 L38 24 L45 20 L50 23 L46 28 L42 36 L44 48 H36 V42 L26 44 L10 49 Z" fill="#C97C3E" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><line x1="42" y1="20" x2="40" y2="12" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><line x1="45" y1="20" x2="46" y2="13" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/>`,
+        subway: `<rect x="8" y="23" width="48" height="20" rx="4" fill="#B8C2CC" stroke="#181715" stroke-width="2.5"/><rect x="8" y="36" width="48" height="4" fill="#C6362B"/><rect x="13" y="27" width="8" height="7" fill="#181715"/><rect x="25" y="27" width="8" height="7" fill="#181715"/><rect x="37" y="27" width="8" height="7" fill="#181715"/><rect x="48" y="27" width="5" height="7" fill="#CBE4F9" stroke="#181715" stroke-width="1.5"/>`,
+        speedboat: `<polygon points="10,36 56,34 48,44 12,44" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><polygon points="22,35 34,27 42,35" fill="#1E56A0" stroke="#181715" stroke-width="2.2"/><path d="M8 46 Q20 42 32 46 T56 46" fill="none" stroke="#2D82C9" stroke-width="3.5" stroke-linecap="round"/>`,
+        ostrich: `<ellipse cx="26" cy="35" rx="13" ry="9" fill="#2B2927" stroke="#181715" stroke-width="2.5"/><path d="M36 33 Q42 28 42 15 H48" fill="none" stroke="#E8B8A2" stroke-width="4.5" stroke-linecap="round"/><path d="M36 33 Q42 28 42 15 H48" fill="none" stroke="#181715" stroke-width="2" stroke-linecap="round"/><polygon points="48,13 55,15 48,17" fill="#E3962E" stroke="#181715" stroke-width="1.8"/><line x1="25" y1="43" x2="21" y2="54" stroke="#181715" stroke-width="2.5"/><line x1="30" y1="43" x2="36" y2="54" stroke="#181715" stroke-width="2.5"/>`,
+        greyhound: `<path d="M10 38 Q22 26 42 30 L50 22 L57 24 L55 29 L46 33 L49 48 H44 L40 37 L23 38 L16 49 H11 L16 39 Z" fill="#B59E84" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><circle cx="52" cy="25" r="1.3" fill="#181715"/>`,
+        horse: `<path d="M14 38 L22 30 H40 L46 18 L54 21 L52 27 L45 31 L48 48 H43 L40 38 H24 L20 48 H15 L18 39 Z" fill="#9C522B" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 34 Q8 38 10 46" fill="none" stroke="#181715" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="22.5" r="1.3" fill="#181715"/>`,
+        antelope: `<path d="M12 37 L20 30 H40 L47 21 L55 24 L53 28 L46 31 L48 48 H44 L41 38 H24 L19 48 H15 L18 39 Z" fill="#D4944C" stroke="#181715" stroke-width="2.3"/><path d="M47 21 L45 12 M46 16 L49 14" stroke="#181715" stroke-width="2.3" stroke-linecap="round"/>`,
+        jetski: `<polygon points="10,38 56,35 49,44 12,44" fill="#E8A92B" stroke="#181715" stroke-width="2.4"/><path d="M24 37 L34 28 H44 L46 36 Z" fill="#1E56A0" stroke="#181715" stroke-width="2.2"/><path d="M8 46 Q20 42 32 46 T56 46" fill="none" stroke="#2D82C9" stroke-width="3.2" stroke-linecap="round"/>`,
+        sailfish: `<path d="M10 36 L22 30 H44 L58 34 L44 38 H22 Z" fill="#2A6FBB" stroke="#181715" stroke-width="2.4"/><path d="M22 30 Q30 14 42 29 Z" fill="#4BA3E3" stroke="#181715" stroke-width="2.2"/><polygon points="10,36 4,28 14,34 4,44" fill="#2A6FBB" stroke="#181715" stroke-width="2"/>`,
+        monstertruck: `<path d="M12 32 V24 H24 L28 17 H44 L48 24 H54 V32 Z" fill="#1E56A0" stroke="#181715" stroke-width="2.4"/><rect x="30" y="19" width="12" height="5" fill="#CBE4F9" stroke="#181715" stroke-width="1.6"/><circle cx="20" cy="41" r="10" fill="#2B2927" stroke="#181715" stroke-width="2.5"/><circle cx="20" cy="41" r="4" fill="#E8A92B"/><circle cx="45" cy="41" r="10" fill="#2B2927" stroke="#181715" stroke-width="2.5"/><circle cx="45" cy="41" r="4" fill="#E8A92B"/>`,
+        cheetah: `<path d="M12 40 L20 34 L42 32 L50 24 L56 26 L54 32 L46 37 L48 48 H43 L40 40 L24 41 L20 49 H15 L17 41 Z" fill="#F2B138" stroke="#181715" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 40 Q6 36 8 30" fill="none" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="25" cy="36" r="1.7" fill="#181715"/><circle cx="32" cy="35" r="1.7" fill="#181715"/><circle cx="38" cy="36" r="1.7" fill="#181715"/>`,
+        snowmobile: `<path d="M10 44 H36 M40 44 H56 Q59 44 59 40" fill="none" stroke="#181715" stroke-width="3.5" stroke-linecap="round"/><path d="M14 40 L24 30 H44 L54 38 L46 42 H14 Z" fill="#C6362B" stroke="#181715" stroke-width="2.4"/><polygon points="36,30 43,23 48,30" fill="#CBE4F9" stroke="#181715" stroke-width="2"/>`,
+        eagle: `<path d="M10 38 L24 31 L16 14 L38 27 H51 L57 31 L50 35 L36 37 L18 45 Z" fill="#7D4E2D" stroke="#181715" stroke-width="2.4"/><polygon points="51,28 58,31 51,34" fill="#F0B429" stroke="#181715" stroke-width="1.8"/><circle cx="48" cy="30" r="1.4" fill="#181715"/>`,
+        skier: `<line x1="10" y1="48" x2="54" y2="54" stroke="#1E56A0" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="18" r="5" fill="#C6362B" stroke="#181715" stroke-width="2.2"/><path d="M36 24 L26 33 L36 40 L34 50" fill="none" stroke="#1E56A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="28" x2="14" y2="36" stroke="#181715" stroke-width="2.2"/>`,
+        sneeze: `<circle cx="22" cy="32" r="11" fill="#F2C29B" stroke="#181715" stroke-width="2.5"/><circle cx="26" cy="29" r="1.5" fill="#181715"/><path d="M36 28 L54 20 M37 33 L56 33 M36 38 L54 46" stroke="#3895D3" stroke-width="3" stroke-linecap="round"/>`,
+        fastball: `<line x1="6" y1="26" x2="22" y2="26" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="32" x2="20" y2="32" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="32" r="14" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><path d="M33 21 Q38 32 33 43 M47 21 Q42 32 47 43" fill="none" stroke="#C6362B" stroke-width="2.2"/>`,
+        hockey: `<line x1="6" y1="29" x2="22" y2="29" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="36" x2="20" y2="36" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="41" cy="36" rx="14" ry="7" fill="#2B2927" stroke="#181715" stroke-width="2.5"/><ellipse cx="41" cy="31" rx="14" ry="6" fill="#4B5563" stroke="#181715" stroke-width="2.2"/>`,
+        tennis: `<line x1="6" y1="26" x2="20" y2="26" stroke="#181715" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="32" r="14" fill="#C4E538" stroke="#181715" stroke-width="2.5"/><path d="M31 22 Q38 32 31 42 M49 22 Q42 32 49 42" fill="none" stroke="#FFFDF9" stroke-width="2.4"/>`,
+        helicopter: `<line x1="14" y1="17" x2="54" y2="17" stroke="#181715" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="17" x2="34" y2="25" stroke="#181715" stroke-width="2.5"/><path d="M10 31 L26 29 Q34 23 46 25 Q54 27 55 34 Q54 39 44 39 H28 L24 34 H10 Z" fill="#1E56A0" stroke="#181715" stroke-width="2.4"/><path d="M39 27 Q50 27 52 33 H39 Z" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/><path d="M26 45 H50 M32 39 V45 M44 39 V45" stroke="#181715" stroke-width="2.4"/>`,
+        golfdrive: `<line x1="6" y1="27" x2="22" y2="27" stroke="#2D82C9" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="32" r="14" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><circle cx="36" cy="27" r="1.4" fill="#94A3B8"/><circle cx="42" cy="26" r="1.4" fill="#94A3B8"/><circle cx="35" cy="34" r="1.4" fill="#94A3B8"/><circle cx="42" cy="33" r="1.4" fill="#94A3B8"/>`,
+        shinkansen: `<path d="M8 26 H40 Q52 26 57 38 V42 H8 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><path d="M8 34 H55" stroke="#1E56A0" stroke-width="4"/><rect x="14" y="29" width="8" height="4" rx="1" fill="#181715"/><rect x="26" y="29" width="8" height="4" rx="1" fill="#181715"/><polygon points="38,29 47,29 50,33 38,33" fill="#181715"/>`,
+        nascar: `<path d="M8 40 V32 L18 24 H38 L48 30 L57 34 V40 Z" fill="#E8A92B" stroke="#181715" stroke-width="2.4"/><polygon points="22,26 36,26 42,31 20,31" fill="#181715"/><circle cx="19" cy="41" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="46" cy="41" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>`,
+        motogp: `<circle cx="17" cy="44" r="7" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="47" cy="44" r="7" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><path d="M16 40 L28 29 H44 L52 35 L44 41 H20 Z" fill="#C6362B" stroke="#181715" stroke-width="2.4"/><circle cx="34" cy="24" r="4.5" fill="#FFFDF9" stroke="#181715" stroke-width="2"/>`,
+        f1: `<path d="M8 38 L14 28 H22 L28 32 H44 L56 36 V41 H8 Z" fill="#D93829" stroke="#181715" stroke-width="2.4"/><rect x="8" y="25" width="7" height="5" fill="#181715"/><circle cx="19" cy="42" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="46" cy="42" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="31" cy="30" r="3.5" fill="#FFFDF9" stroke="#181715" stroke-width="2"/>`,
+        falcon: `<path d="M12 24 L32 30 L52 28 L57 32 L51 35 L34 38 L16 44 L24 34 Z" fill="#4F5D6B" stroke="#181715" stroke-width="2.5"/><path d="M26 29 L18 14 L38 28 Z" fill="#708090" stroke="#181715" stroke-width="2.3"/><polygon points="52,29 58,32 52,34" fill="#F0B429" stroke="#181715" stroke-width="1.8"/>`,
+        bugatti: `<path d="M8 40 L12 31 L24 25 H38 L52 32 L58 36 V40 Z" fill="#1E56A0" stroke="#181715" stroke-width="2.4"/><path d="M24 27 H36 L44 32 H22 Z" fill="#CBE4F9" stroke="#181715" stroke-width="1.6"/><circle cx="19" cy="41" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/><circle cx="46" cy="41" r="6" fill="#2B2927" stroke="#181715" stroke-width="2.2"/>`,
+        maglev: `<path d="M6 27 H38 Q52 27 59 38 V41 H6 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.4"/><path d="M6 34 H57" stroke="#C6362B" stroke-width="3.5"/><rect x="12" y="29" width="20" height="3.5" rx="1" fill="#181715"/><line x1="8" y1="45" x2="56" y2="45" stroke="#1E56A0" stroke-width="2.5" stroke-dasharray="6 4"/>`,
+        spitfire: `<path d="M10 31 L14 22 H19 L18 31 H48 L56 34 L48 37 H14 Z" fill="#5D8747" stroke="#181715" stroke-width="2.3"/><line x1="57" y1="26" x2="57" y2="42" stroke="#181715" stroke-width="2.5"/><ellipse cx="32" cy="30" rx="6" ry="3" fill="#CBE4F9" stroke="#181715" stroke-width="1.8"/>`,
+        jet: `<path d="M8 32 H44 Q55 32 58 37 H14 Z" fill="#FFFDF9" stroke="#181715" stroke-width="2.5"/><polygon points="10,32 14,20 22,32" fill="#1E56A0" stroke="#181715" stroke-width="2.2"/><polygon points="28,35 38,35 32,46 24,46" fill="#CBD5E1" stroke="#181715" stroke-width="2.2"/>`,
+        concorde: `<polygon points="8,34 12,24 18,32 58,35 54,38 10,38" fill="#FFFDF9" stroke="#181715" stroke-width="2.3"/><polygon points="22,35 42,36 28,44 18,44" fill="#E2E8F0" stroke="#181715" stroke-width="2"/>`,
+        fighterjet: `<polygon points="8,36 16,23 22,31 58,34 22,38 14,43" fill="#64748B" stroke="#181715" stroke-width="2.3"/><ellipse cx="39" cy="32" rx="6" ry="2.4" fill="#CBE4F9" stroke="#181715" stroke-width="1.6"/>`
+      };
+
+      function getContenderSVG(key) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${SVG_INNER[key] || SVG_INNER.cheetah}</svg>`;
+      }
+
+      const svgImageCache = {};
+      function preloadSVGs() {
+        Object.keys(SVG_INNER).forEach((key) => {
+          const img = new Image();
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(getContenderSVG(key));
+          img.onload = () => { if (state.phase === 'setup') drawTrack(); };
+          svgImageCache[key] = img;
+        });
+      }
+
+      /* =====================================================================
+         3. 56 UNIQUE VERIFIED CONTENDERS (4 SPEED TIERS, m/s)
+         ===================================================================== */
+      const CONTENDERS = [
+        // Tier 1: Slow
+        { id: 'tortoise',     name: 'Giant Tortoise',       short: 'TORTOISE',    sub: 'Steady island lumber',  icon: 'tortoise',     v: 0.9,   category: 'animal',  tier: 1, fact: 'Galápagos giant tortoises lumber along at about 3.2 km/h when motivated.' },
+        { id: 'sloth',        name: 'Three-Toed Sloth',     short: 'SLOTH',       sub: 'Max tree-branch crawl', icon: 'sloth',        v: 1.1,   category: 'animal',  tier: 1, fact: 'Even at top emergency speed, a three-toed sloth tops out near 4 km/h.' },
+        { id: 'roomba',       name: 'Robot Vacuum',         short: 'ROOMBA',      sub: 'Living room sweep',     icon: 'roomba',       v: 1.2,   category: 'vehicle', tier: 1, fact: 'A typical robot vacuum cruises across floors at roughly 4.3 km/h.' },
+        { id: 'walker',       name: 'Brisk Walker',         short: 'WALKER',      sub: 'Fast sidewalk stride',  icon: 'walker',       v: 1.6,   category: 'athlete', tier: 1, fact: 'A brisk city walk averages around 5.8 km/h (3.6 mph).' },
+        { id: 'swimmer',      name: 'Olympic Swimmer',      short: 'SWIMMER',     sub: '100m freestyle sprint', icon: 'swimmer',      v: 2.2,   category: 'athlete', tier: 1, fact: 'Olympic freestyle sprinters slice through water at ~7.9 km/h.' },
+        { id: 'polarbear',    name: 'Polar Bear',           short: 'POLAR BEAR',  sub: 'Arctic open-water swim',icon: 'polarbear',    v: 2.8,   category: 'animal',  tier: 1, fact: 'Polar bears are powerhouse swimmers reaching ~10 km/h in icy seas.' },
+        { id: 'kayaker',      name: 'Sprint Kayaker',       short: 'KAYAKER',     sub: 'Flatwater paddle',      icon: 'kayaker',      v: 3.5,   category: 'athlete', tier: 1, fact: 'Competitive flatwater kayakers sustain ~12.6 km/h on smooth water.' },
+        { id: 'mamba',        name: 'Black Mamba',          short: 'MAMBA',       sub: 'Slither burst',         icon: 'mamba',        v: 5.5,   category: 'animal',  tier: 1, fact: 'Black mambas are among the fastest snakes on Earth at ~20 km/h.' },
+        { id: 'marathon',     name: 'Marathon Runner',      short: 'MARATHON',    sub: 'World-record pace',     icon: 'marathon',     v: 5.8,   category: 'athlete', tier: 1, fact: 'An elite sub-2-hour marathon pace is a blistering 20.9 km/h.' },
+        { id: 'skateboarder', name: 'Skateboarder',         short: 'SKATER',      sub: 'Fast street push',      icon: 'skateboarder', v: 6.5,   category: 'athlete', tier: 1, fact: 'A fast street skateboarder pushing hard cruises around 23.4 km/h.' },
+        { id: 'golfcart',     name: 'Golf Cart',            short: 'GOLF CART',   sub: 'Fairway pedal down',    icon: 'golfcart',     v: 6.7,   category: 'vehicle', tier: 1, fact: 'A standard electric golf cart tops out at ~24 km/h (15 mph).' },
+        { id: 'escooter',     name: 'Electric Scooter',     short: 'E-SCOOTER',   sub: 'City speed limit',      icon: 'escooter',     v: 7.0,   category: 'vehicle', tier: 1, fact: 'Most shared city electric scooters are electronically capped at 25 km/h.' },
+        { id: 'bowling',      name: 'Bowling Ball',         short: 'BOWLING',     sub: 'League strike roll',    icon: 'bowling',      v: 7.2,   category: 'sport',   tier: 1, fact: 'A typical league bowling ball rolls down the lane at ~26 km/h.' },
+        { id: 'tractor',      name: 'Farm Tractor',         short: 'TRACTOR',     sub: 'Country road gear',     icon: 'tractor',      v: 8.3,   category: 'vehicle', tier: 1, fact: 'A utility farm tractor in top road gear rumbles along at ~30 km/h.' },
+
+        // Tier 2: Medium
+        { id: 'penguin',      name: 'Emperor Penguin',      short: 'PENGUIN',     sub: 'Underwater torpedo',    icon: 'penguin',      v: 9.7,   category: 'animal',  tier: 2, fact: 'Emperor penguins torpedo underwater at ~35 km/h when hunting.' },
+        { id: 'corgi',        name: 'Running Corgi',        short: 'CORGI',       sub: 'Full park zoomies',     icon: 'corgi',        v: 11.0,  category: 'animal',  tier: 2, fact: 'Short legs don’t slow them down: a sprinting corgi hits ~40 km/h.' },
+        { id: 'elephant',     name: 'African Elephant',     short: 'ELEPHANT',    sub: 'Full land charge',      icon: 'elephant',     v: 11.1,  category: 'animal',  tier: 2, fact: 'A six-ton African elephant can charge at ~40 km/h (25 mph).' },
+        { id: 'husky',        name: 'Husky Sled Team',      short: 'HUSKY SLED',  sub: 'Snow trail sprint',     icon: 'husky',        v: 11.5,  category: 'animal',  tier: 2, fact: 'Sprint sled dogs pull a musher across packed snow at ~41 km/h.' },
+        { id: 'trex',         name: 'T-Rex',                short: 'T-REX',       sub: 'Estimated top run',     icon: 'trex',         v: 12.0,  category: 'animal',  tier: 2, fact: 'Biomechanical models estimate T-Rex topped out around 43 km/h.' },
+        { id: 'sprinter',     name: 'Usain Bolt',           short: 'BOLT',        sub: '100m peak sprint',      icon: 'sprinter',     v: 12.4,  category: 'athlete', tier: 2, fact: 'Usain Bolt reached a peak top speed of 44.7 km/h during his 9.58s record.' },
+        { id: 'hippo',        name: 'Charging Hippo',       short: 'HIPPO',       sub: 'Top land sprint',       icon: 'hippo',        v: 13.3,  category: 'animal',  tier: 2, fact: 'Hippos can charge on land at up to ~48 km/h in short bursts.' },
+        { id: 'cat',          name: 'House Cat',            short: 'HOUSE CAT',   sub: '3 AM hallway sprint',   icon: 'cat',          v: 13.4,  category: 'animal',  tier: 2, fact: 'An ordinary domestic cat can hit ~48 km/h (30 mph) in a flat-out dash.' },
+        { id: 'fox',          name: 'Red Fox',              short: 'RED FOX',     sub: 'Meadow chase',          icon: 'fox',          v: 13.9,  category: 'animal',  tier: 2, fact: 'Red foxes sprint across open fields at ~50 km/h.' },
+        { id: 'hummingbird',  name: 'Hummingbird',          short: 'HUMMINGBIRD', sub: 'Straight flight',       icon: 'hummingbird',  v: 14.0,  category: 'animal',  tier: 2, fact: 'Hummingbirds zip forward at ~50 km/h while beating their wings 50×/sec.' },
+        { id: 'orca',         name: 'Orca Whale',           short: 'ORCA',        sub: 'Open-ocean surge',      icon: 'orca',         v: 15.5,  category: 'animal',  tier: 2, fact: 'Orcas are among the fastest marine mammals at ~56 km/h.' },
+        { id: 'grizzly',      name: 'Grizzly Bear',         short: 'GRIZZLY',     sub: 'Full-speed charge',     icon: 'grizzly',      v: 15.6,  category: 'animal',  tier: 2, fact: 'A 300 kg grizzly bear charges at ~56 km/h — faster than any human.' },
+        { id: 'moose',        name: 'Moose',                short: 'MOOSE',       sub: 'Forest gallop',         icon: 'moose',        v: 15.6,  category: 'animal',  tier: 2, fact: 'Despite towering over 2 meters tall, a moose can gallop at ~56 km/h.' },
+        { id: 'vespa',        name: 'Vespa Scooter',        short: 'VESPA',       sub: 'Top city cruise',       icon: 'vespa',        v: 16.5,  category: 'vehicle', tier: 2, fact: 'A classic Vespa cruises city boulevards near 60 km/h.' },
+        { id: 'dolphin',      name: 'Bottlenose Dolphin',   short: 'DOLPHIN',     sub: 'Fast ocean swim',       icon: 'dolphin',      v: 16.7,  category: 'animal',  tier: 2, fact: 'Bottlenose dolphins burst up to ~60 km/h when surfing bow waves.' },
+        { id: 'bus',          name: 'City Bus',             short: 'CITY BUS',    sub: 'Avenue cruise',         icon: 'bus',          v: 17.8,  category: 'vehicle', tier: 2, fact: 'A city bus cruises open avenues around 64 km/h.' },
+        { id: 'cyclist',      name: 'Pro Road Cyclist',     short: 'CYCLIST',     sub: 'Tour flat sprint',      icon: 'cyclist',      v: 18.0,  category: 'athlete', tier: 2, fact: 'Tour de France sprinters hit ~65 km/h in the final 200 meters.' },
+        { id: 'kangaroo',     name: 'Red Kangaroo',         short: 'KANGAROO',    sub: 'Full outback hop',      icon: 'kangaroo',     v: 19.4,  category: 'animal',  tier: 2, fact: 'Red kangaroos bound across the outback at up to 70 km/h.' },
+
+        // Tier 3: Fast
+        { id: 'ostrich',      name: 'Sprinting Ostrich',    short: 'OSTRICH',     sub: 'Two-legged sprint',     icon: 'ostrich',      v: 19.5,  category: 'animal',  tier: 3, fact: 'Ostriches are the fastest two-legged runners on Earth at ~70 km/h.' },
+        { id: 'greyhound',    name: 'Racing Greyhound',     short: 'GREYHOUND',   sub: 'Track sprint burst',    icon: 'greyhound',    v: 20.0,  category: 'animal',  tier: 3, fact: 'Racing greyhounds reach ~72 km/h in just six strides.' },
+        { id: 'horse',        name: 'Thoroughbred Horse',   short: 'HORSE',       sub: 'Derby gallop',          icon: 'horse',        v: 20.5,  category: 'animal',  tier: 3, fact: 'Champion thoroughbreds gallop down the homestretch at ~74 km/h.' },
+        { id: 'subway',       name: 'Subway Train',         short: 'SUBWAY',      sub: 'Express tunnel run',    icon: 'subway',       v: 22.2,  category: 'vehicle', tier: 3, fact: 'Express urban subway trains hit ~80 km/h between stations.' },
+        { id: 'speedboat',    name: 'Speedboat',            short: 'SPEEDBOAT',   sub: 'Open-water plane',      icon: 'speedboat',    v: 24.0,  category: 'vehicle', tier: 3, fact: 'A recreational speedboat skims across open water at ~86 km/h.' },
+        { id: 'antelope',     name: 'Pronghorn Antelope',   short: 'PRONGHORN',   sub: 'Prairie marathon',      icon: 'antelope',     v: 24.5,  category: 'animal',  tier: 3, fact: 'Pronghorns are the second-fastest land animals at ~88 km/h.' },
+        { id: 'jetski',       name: 'Jet Ski',              short: 'JET SKI',     sub: 'Full-throttle wake',    icon: 'jetski',       v: 29.0,  category: 'vehicle', tier: 3, fact: 'Performance personal watercraft blast across lakes at ~104 km/h.' },
+        { id: 'sailfish',     name: 'Sailfish',             short: 'SAILFISH',    sub: 'Ocean attack burst',    icon: 'sailfish',     v: 30.5,  category: 'animal',  tier: 3, fact: 'Sailfish slice through the ocean at ~110 km/h — the fastest fish.' },
+        { id: 'monstertruck', name: 'Monster Truck',        short: 'MONSTER TRK', sub: 'Arena straightaway',    icon: 'monstertruck', v: 31.0,  category: 'vehicle', tier: 3, fact: '1,500-horsepower monster trucks hit ~112 km/h despite weighing 5 tons.' },
+        { id: 'cheetah',      name: 'Sprinting Cheetah',    short: 'CHEETAH',     sub: 'Savannah top speed',    icon: 'cheetah',      v: 31.5,  category: 'animal',  tier: 3, fact: 'Cheetahs are the fastest land animals on Earth at ~113 km/h.' },
+        { id: 'snowmobile',   name: 'Snowmobile',           short: 'SNOWMOBILE',  sub: 'Powder trail blast',    icon: 'snowmobile',   v: 36.0,  category: 'vehicle', tier: 3, fact: 'Trail snowmobiles easily cruise across frozen lakes at ~130 km/h.' },
+        { id: 'eagle',        name: 'Golden Eagle',         short: 'EAGLE',       sub: 'Gliding pursuit',       icon: 'eagle',        v: 36.0,  category: 'animal',  tier: 3, fact: 'Golden eagles cruise and stoop at ~130 km/h in mountain air.' },
+        { id: 'skier',        name: 'Downhill Skier',       short: 'SKIER',       sub: 'Olympic tuck',          icon: 'skier',        v: 38.0,  category: 'athlete', tier: 3, fact: 'World Cup downhill skiers tuck past ~137 km/h on icy slopes.' },
+        { id: 'sneeze',       name: 'Human Sneeze',         short: 'SNEEZE',      sub: 'Peak droplet blast',    icon: 'sneeze',       v: 44.4,  category: 'nature',  tier: 3, fact: 'A strong human sneeze shoots droplets at ~160 km/h (100 mph).' },
+        { id: 'fastball',     name: 'MLB Fastball',         short: 'FASTBALL',    sub: '100 mph heater',        icon: 'fastball',     v: 45.0,  category: 'sport',   tier: 3, fact: 'An elite 100 mph MLB fastball rockets to home plate at ~162 km/h.' },
+        { id: 'hockey',       name: 'Hockey Slapshot',      short: 'SLAPSHOT',    sub: 'Pro blue-line blast',   icon: 'hockey',       v: 48.0,  category: 'sport',   tier: 3, fact: 'NHL slapshots rocket off the stick at ~173 km/h.' },
+        { id: 'tennis',       name: 'Pro Tennis Serve',     short: 'TENNIS SRV',  sub: 'First-serve ace',       icon: 'tennis',       v: 58.0,  category: 'sport',   tier: 3, fact: 'Pro first serves cross the net at ~209 km/h (130 mph).' },
+        { id: 'helicopter',   name: 'Helicopter',           short: 'HELICOPTER',  sub: 'Fast forward cruise',   icon: 'helicopter',   v: 64.0,  category: 'vehicle', tier: 3, fact: 'Modern utility helicopters cruise smoothly at ~230 km/h.' },
+
+        // Tier 4: Extreme
+        { id: 'golfdrive',    name: 'Pro Golf Drive',       short: 'GOLF DRIVE',  sub: 'Off the tour tee',      icon: 'golfdrive',    v: 85.0,  category: 'sport',   tier: 4, fact: 'PGA Tour drives launch off the clubface at ~306 km/h.' },
+        { id: 'shinkansen',   name: 'Shinkansen Train',     short: 'SHINKANSEN',  sub: 'Bullet train cruise',   icon: 'shinkansen',   v: 89.0,  category: 'vehicle', tier: 4, fact: 'Japan’s Shinkansen bullet trains glide at 320 km/h.' },
+        { id: 'nascar',       name: 'NASCAR Stock Car',     short: 'NASCAR',      sub: 'Daytona pack speed',    icon: 'nascar',       v: 90.0,  category: 'vehicle', tier: 4, fact: 'NASCAR stock cars draft bumper-to-bumper at ~324 km/h.' },
+        { id: 'motogp',       name: 'MotoGP Superbike',     short: 'MOTOGP',      sub: 'Main straightaway',     icon: 'motogp',       v: 98.0,  category: 'vehicle', tier: 4, fact: 'MotoGP prototype bikes scream past ~353 km/h on long straights.' },
+        { id: 'f1',           name: 'Formula 1 Car',        short: 'F1 CAR',      sub: 'Monza top speed',       icon: 'f1',           v: 100.0, category: 'vehicle', tier: 4, fact: 'Formula 1 cars reach ~360 km/h with DRS open.' },
+        { id: 'falcon',       name: 'Peregrine Falcon',     short: 'FALCON',      sub: 'Hunting stoop dive',    icon: 'falcon',       v: 108.0, category: 'animal',  tier: 4, fact: 'A diving peregrine falcon is the fastest animal on Earth at ~389 km/h.' },
+        { id: 'bugatti',      name: 'Bugatti Chiron',       short: 'BUGATTI',     sub: 'Hypercar top run',      icon: 'bugatti',      v: 122.0, category: 'vehicle', tier: 4, fact: 'The Bugatti Chiron rockets to ~439 km/h on test tracks.' },
+        { id: 'maglev',       name: 'Maglev Train',         short: 'MAGLEV',      sub: 'Magnetic levitation',   icon: 'maglev',       v: 139.0, category: 'vehicle', tier: 4, fact: 'Commercial magnetic-levitation trains float along at ~500 km/h.' },
+        { id: 'spitfire',     name: 'WWII Spitfire',        short: 'SPITFIRE',    sub: 'Propeller fighter',     icon: 'spitfire',     v: 165.0, category: 'vehicle', tier: 4, fact: 'The iconic WWII Spitfire hit ~594 km/h in level flight.' },
+        { id: 'jet',          name: 'Commercial Jetliner',  short: 'JETLINER',    sub: 'Cruising altitude',     icon: 'jet',          v: 250.0, category: 'vehicle', tier: 4, fact: 'Commercial passenger jets cruise at ~900 km/h (560 mph).' },
+        { id: 'concorde',     name: 'Concorde',             short: 'CONCORDE',    sub: 'Mach 2.0 supersonic',   icon: 'concorde',     v: 605.0, category: 'vehicle', tier: 4, fact: 'Concorde crossed the Atlantic at Mach 2.0 — ~2,178 km/h!' },
+        { id: 'fighterjet',   name: 'F-22 Fighter Jet',     short: 'F-22 JET',    sub: 'Afterburner sprint',    icon: 'fighterjet',   v: 670.0, category: 'vehicle', tier: 4, fact: 'An F-22 Raptor slices the sky at over Mach 2.2 (~2,412 km/h).' }
+      ];
+
+      const CONTENDER_MAP = Object.fromEntries(CONTENDERS.map(c => [c.id, c]));
+
+      /* =====================================================================
+         4. PHYSICS HELPERS & 32 UNIQUE ROUND 5 ACCELERATION DUELS
+         ===================================================================== */
+      function accelPos(c, t) {
+        return c.vMax * (t - c.tau * (1 - Math.exp(-t / c.tau)));
+      }
+
+      function accelTimeForDist(c, dist) {
+        if (dist <= 0) return 0;
+        let lo = 0, hi = 1;
+        while (accelPos(c, hi) < dist && hi < 5000) hi *= 2;
+        for (let i = 0; i < 44; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (accelPos(c, mid) < dist) lo = mid;
+          else hi = mid;
+        }
+        return 0.5 * (lo + hi);
+      }
+
+      function accelCrossover(duel) {
+        let lo = 0.2, hi = 2;
+        while (accelPos(duel.a, hi) > accelPos(duel.b, hi) && hi < 500) hi *= 1.5;
+        for (let i = 0; i < 46; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (accelPos(duel.a, mid) > accelPos(duel.b, mid)) lo = mid;
+          else hi = mid;
+        }
+        const tCross = 0.5 * (lo + hi);
+        return { tCross, dCross: accelPos(duel.a, tCross) };
+      }
+
+      function niceTrackLenForCrossover(dCross) {
+        const steps = [50, 80, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000, 3000, 5000];
+        for (const s of steps) {
+          if (dCross >= s * 0.30 && dCross <= s * 0.78) return s;
+        }
+        return Math.max(50, Math.round((dCross * 1.8) / 50) * 50);
+      }
+
+      const RAW_ACCEL_DUELS = [
+        { aId: 'sprinter',     bId: 'cheetah',    tauA: 1.2, tauB: 3.4 },
+        { aId: 'f1',           bId: 'jet',        tauA: 2.8, tauB: 16.0 },
+        { aId: 'kangaroo',     bId: 'horse',      tauA: 1.4, tauB: 3.2 },
+        { aId: 'cheetah',      bId: 'f1',         tauA: 1.6, tauB: 7.2 },
+        { aId: 'escooter',     bId: 'bus',        tauA: 1.4, tauB: 7.8 },
+        { aId: 'cat',          bId: 'greyhound',  tauA: 0.9, tauB: 2.8 },
+        { aId: 'corgi',        bId: 'elephant',   tauA: 0.9, tauB: 3.2 },
+        { aId: 'motogp',       bId: 'shinkansen', tauA: 3.0, tauB: 26.0 },
+        { aId: 'skier',        bId: 'snowmobile', tauA: 1.8, tauB: 4.5 },
+        { aId: 'grizzly',      bId: 'ostrich',    tauA: 1.3, tauB: 3.6 },
+        { aId: 'swimmer',      bId: 'dolphin',    tauA: 0.8, tauB: 7.5 },
+        { aId: 'cyclist',      bId: 'subway',     tauA: 2.2, tauB: 7.5 },
+        { aId: 'motogp',       bId: 'fighterjet', tauA: 3.2, tauB: 22.0 },
+        { aId: 'hippo',        bId: 'horse',      tauA: 1.5, tauB: 4.2 },
+        { aId: 'skateboarder', bId: 'escooter',   tauA: 1.0, tauB: 2.6 },
+        { aId: 'fox',          bId: 'antelope',   tauA: 1.1, tauB: 3.6 },
+        { aId: 'bugatti',      bId: 'maglev',     tauA: 3.8, tauB: 18.0 },
+        { aId: 'golfcart',     bId: 'bus',        tauA: 1.6, tauB: 8.5 },
+        { aId: 'greyhound',    bId: 'cheetah',    tauA: 1.4, tauB: 3.6 },
+        { aId: 'orca',         bId: 'sailfish',   tauA: 1.8, tauB: 5.2 },
+        { aId: 'sprinter',     bId: 'cyclist',    tauA: 1.2, tauB: 4.2 },
+        { aId: 'f1',           bId: 'bugatti',    tauA: 2.4, tauB: 5.2 },
+        { aId: 'kangaroo',     bId: 'ostrich',    tauA: 1.2, tauB: 2.8 },
+        { aId: 'f1',           bId: 'fighterjet', tauA: 2.6, tauB: 24.0 },
+        { aId: 'cat',          bId: 'fox',        tauA: 0.8, tauB: 2.2 },
+        { aId: 'husky',        bId: 'snowmobile', tauA: 1.4, tauB: 6.5 },
+        { aId: 'sprinter',     bId: 'horse',      tauA: 1.2, tauB: 3.8 },
+        { aId: 'jetski',       bId: 'speedboat',  tauA: 1.8, tauB: 5.5 },
+        { aId: 'eagle',        bId: 'helicopter', tauA: 2.0, tauB: 6.8 },
+        { aId: 'nascar',       bId: 'shinkansen', tauA: 4.2, tauB: 22.0 },
+        { aId: 'polarbear',    bId: 'orca',       tauA: 1.1, tauB: 7.2 },
+        { aId: 'jet',          bId: 'concorde',   tauA: 14.0,tauB: 45.0 }
+      ];
+
+      const ACCEL_DUELS = RAW_ACCEL_DUELS.map((d) => {
+        const cA = CONTENDER_MAP[d.aId];
+        const cB = CONTENDER_MAP[d.bId];
+        const vMaxA = cA.v;
+        const vMaxB = Math.max(cB.v, cA.v * 1.18);
+        const duelObj = {
+          id: `${d.aId}-vs-${d.bId}`,
+          a: { ...cA, vMax: vMaxA, tau: d.tauA },
+          b: { ...cB, vMax: vMaxB, tau: d.tauB }
+        };
+        const cross = accelCrossover(duelObj);
+        duelObj.dCross = cross.dCross;
+        duelObj.tCross = cross.tCross;
+        duelObj.trackLen = niceTrackLenForCrossover(cross.dCross);
+        return duelObj;
+      });
+
+      /* =====================================================================
+         5. ZERO-OVERLAP SEQUENTIAL DAILY SCHEDULER & PRACTICE GENERATOR
+         ===================================================================== */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const ALL_VALID_PAIRS = [];
+      for (let i = 0; i < CONTENDERS.length; i++) {
+        for (let j = i + 1; j < CONTENDERS.length; j++) {
+          const a = CONTENDERS[i];
+          const b = CONTENDERS[j];
+          const ratio = Math.max(a.v, b.v) / Math.min(a.v, b.v);
+          if (ratio >= 1.24 && ratio <= 3.60) {
+            ALL_VALID_PAIRS.push({
+              pairKey: `${a.id}|${b.id}`,
+              a, b, ratio,
+              maxTier: Math.max(a.tier, b.tier),
+              minTier: Math.min(a.tier, b.tier),
+              crossCat: a.category !== b.category
+            });
+          }
+        }
+      }
+
+      function trackLenForHeadStart(a, b) {
+        const hi = Math.max(a.v, b.v);
+        if (hi < 4) return 20;
+        if (hi < 12) return 50;
+        if (hi < 40) return 100;
+        if (hi < 120) return 200;
+        if (hi < 300) return 500;
+        return 1000;
+      }
+
+      const accelCycleCache = {};
+      function getAccelDuelForDay(dayNum) {
+        const cycle = Math.floor((dayNum - 1) / ACCEL_DUELS.length);
+        const idxInCycle = (dayNum - 1) % ACCEL_DUELS.length;
+        if (!accelCycleCache[cycle]) {
+          const order = ACCEL_DUELS.map((_, i) => i);
+          const rng = mulberry32(0x5A1700 + cycle * 7919);
+          for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+          }
+          accelCycleCache[cycle] = order;
+        }
+        return ACCEL_DUELS[accelCycleCache[cycle][idxInCycle]];
+      }
+
+      const dailyScheduleCache = {};
+      const globalUsedPairs = new Set();
+      const lastUsedDay = {};
+      let maxScheduledDay = 0;
+
+      function getDailyMatchups(dayNum) {
+        const targetDay = Math.max(1, dayNum);
+        if (dailyScheduleCache[targetDay]) return dailyScheduleCache[targetDay];
+
+        for (let d = maxScheduledDay + 1; d <= targetDay; d++) {
+          const rng = mulberry32(0x1337BEEF + d * 104729);
+          const duel5 = getAccelDuelForDay(d);
+          const dayUsedIds = new Set([duel5.a.id, duel5.b.id]);
+
+          const slotPredicates = [
+            (p) => p.maxTier <= 2,
+            (p) => p.crossCat && p.minTier >= 2 && p.maxTier <= 3,
+            (p) => p.maxTier >= 3 && p.minTier >= 2,
+            (p) => p.ratio <= 1.85
+          ];
+
+          const pickedRounds = [];
+          for (let slot = 0; slot < 4; slot++) {
+            const pred = slotPredicates[slot];
+            let chosen = null;
+
+            for (const cooldown of [5, 3, 2, 1, 0]) {
+              const candidates = ALL_VALID_PAIRS.filter((p) => {
+                if (globalUsedPairs.has(p.pairKey)) return false;
+                if (dayUsedIds.has(p.a.id) || dayUsedIds.has(p.b.id)) return false;
+                if (cooldown > 0) {
+                  const la = lastUsedDay[p.a.id] || -999;
+                  const lb = lastUsedDay[p.b.id] || -999;
+                  if (d - la < cooldown || d - lb < cooldown) return false;
+                }
+                return pred(p);
+              });
+              if (candidates.length > 0) {
+                chosen = candidates[Math.floor(rng() * candidates.length)];
+                break;
+              }
+            }
+
+            if (!chosen) {
+              const fallback = ALL_VALID_PAIRS.filter(
+                (p) => !globalUsedPairs.has(p.pairKey) && !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id)
+              );
+              if (fallback.length > 0) {
+                chosen = fallback[Math.floor(rng() * fallback.length)];
+              } else {
+                globalUsedPairs.clear();
+                const fresh = ALL_VALID_PAIRS.filter((p) => !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id));
+                chosen = fresh[Math.floor(rng() * fresh.length)];
+              }
+            }
+
+            globalUsedPairs.add(chosen.pairKey);
+            dayUsedIds.add(chosen.a.id);
+            dayUsedIds.add(chosen.b.id);
+            lastUsedDay[chosen.a.id] = d;
+            lastUsedDay[chosen.b.id] = d;
+
+            const flip = rng() < 0.5;
+            pickedRounds.push({
+              type: 'headstart',
+              id: chosen.pairKey,
+              trackLen: trackLenForHeadStart(chosen.a, chosen.b),
+              lane1: flip ? { ...chosen.b } : { ...chosen.a },
+              lane2: flip ? { ...chosen.a } : { ...chosen.b }
+            });
+          }
+
+          lastUsedDay[duel5.a.id] = d;
+          lastUsedDay[duel5.b.id] = d;
+          const flip5 = rng() < 0.5;
+          pickedRounds.push({
+            type: 'accel',
+            id: duel5.id,
+            trackLen: duel5.trackLen,
+            lane1: flip5 ? { ...duel5.b } : { ...duel5.a },
+            lane2: flip5 ? { ...duel5.a } : { ...duel5.b },
+            dCross: duel5.dCross,
+            tCross: duel5.tCross
+          });
+
+          dailyScheduleCache[d] = pickedRounds;
+          maxScheduledDay = d;
+        }
+        return dailyScheduleCache[targetDay];
+      }
+
+      let practicePairQueue = [];
+      let practiceAccelQueue = [];
+      function getPracticeSet() {
+        const rounds = [];
+        const usedIds = new Set();
+        if (practiceAccelQueue.length === 0) {
+          practiceAccelQueue = ACCEL_DUELS.slice().sort(() => Math.random() - 0.5);
+        }
+        const duel5 = practiceAccelQueue.pop();
+        usedIds.add(duel5.a.id);
+        usedIds.add(duel5.b.id);
+
+        for (let i = 0; i < 4; i++) {
+          if (practicePairQueue.length < 10) {
+            practicePairQueue = ALL_VALID_PAIRS.slice().sort(() => Math.random() - 0.5);
+          }
+          const idx = practicePairQueue.findIndex((p) => !usedIds.has(p.a.id) && !usedIds.has(p.b.id));
+          const chosen = idx >= 0 ? practicePairQueue.splice(idx, 1)[0] : practicePairQueue.pop();
+          usedIds.add(chosen.a.id);
+          usedIds.add(chosen.b.id);
+          const flip = Math.random() < 0.5;
+          rounds.push({
+            type: 'headstart',
+            id: chosen.pairKey,
+            trackLen: trackLenForHeadStart(chosen.a, chosen.b),
+            lane1: flip ? { ...chosen.b } : { ...chosen.a },
+            lane2: flip ? { ...chosen.a } : { ...chosen.b }
+          });
+        }
+
+        const flip5 = Math.random() < 0.5;
+        rounds.push({
+          type: 'accel',
+          id: duel5.id,
+          trackLen: duel5.trackLen,
+          lane1: flip5 ? { ...duel5.b } : { ...duel5.a },
+          lane2: flip5 ? { ...duel5.a } : { ...duel5.b },
+          dCross: duel5.dCross,
+          tCross: duel5.tCross
+        });
+        return rounds;
+      }
+
+      /* =====================================================================
+         6. WEB AUDIO API SYNTHESIZED SFX
          ===================================================================== */
       let audioCtx = null;
+      let lastTickMs = 0;
+
       function ensureAudio() {
         if (!store.sound) return null;
         if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
         }
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         return audioCtx;
       }
 
       function playTick() {
+        const nowMs = performance.now();
+        if (nowMs - lastTickMs < 28) return;
+        lastTickMs = nowMs;
         const ctx = ensureAudio();
         if (!ctx) return;
+        const t = ctx.currentTime;
         const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const g = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(680, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.02);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.022);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.025);
+        osc.frequency.setValueAtTime(720, t);
+        osc.frequency.exponentialRampToValueAtTime(340, t + 0.022);
+        g.gain.setValueAtTime(0.05, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.025);
       }
 
       function playBump() {
         const ctx = ensureAudio();
         if (!ctx) return;
+        const t = ctx.currentTime;
         const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const g = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(140, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.09);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.11);
+        osc.frequency.setValueAtTime(160, t);
+        osc.frequency.exponentialRampToValueAtTime(65, t + 0.09);
+        g.gain.setValueAtTime(0.15, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.1);
       }
 
       function playPistol() {
         const ctx = ensureAudio();
         if (!ctx) return;
-        const bufferSize = Math.floor(ctx.sampleRate * 0.14);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
-        }
+        const t = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.16);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
         const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.26, ctx.currentTime);
-        src.connect(gain); gain.connect(ctx.destination);
-        src.start();
+        src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass'; flt.frequency.value = 1150;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.3, t);
+        src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+        src.start(t);
       }
 
       function playShutter() {
         const ctx = ensureAudio();
         if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(1200, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.04);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.05);
+        const t = ctx.currentTime;
+        [0, 0.05].forEach((d, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(idx === 0 ? 1200 : 860, t + d);
+          g.gain.setValueAtTime(0.07, t + d);
+          g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.03);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t + d); osc.stop(t + d + 0.035);
+        });
       }
 
-      function playStamp(highScore) {
+      function playStamp(good) {
         const ctx = ensureAudio();
         if (!ctx) return;
+        const t = ctx.currentTime;
         const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(130, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.11);
-        gain.gain.setValueAtTime(0.22, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.13);
-
-        if (highScore) {
-          [523.25, 659.25, 783.99].forEach((freq, idx) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = 'triangle';
-            o.frequency.setValueAtTime(freq, ctx.currentTime + 0.08 + idx * 0.07);
-            g.gain.setValueAtTime(0.09, ctx.currentTime + 0.08 + idx * 0.07);
-            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34 + idx * 0.07);
-            o.connect(g); g.connect(ctx.destination);
-            o.start(ctx.currentTime + 0.08 + idx * 0.07);
-            o.stop(ctx.currentTime + 0.36 + idx * 0.07);
-          });
-        }
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(good ? 290 : 170, t);
+        osc.frequency.exponentialRampToValueAtTime(65, t + 0.14);
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.15);
       }
 
       /* =====================================================================
-         6. GAME STATE & DOM REFERENCES
+         7. DOM REFERENCES & GAME STATE
          ===================================================================== */
       const el = {
         issueBadge: document.getElementById('issueBadge'),
         roundPips: document.getElementById('roundPips'),
         btnArchive: document.getElementById('btnArchive'),
         btnPractice: document.getElementById('btnPractice'),
+        btnStats: document.getElementById('btnStats'),
         btnUnit: document.getElementById('btnUnit'),
         btnSound: document.getElementById('btnSound'),
         btnHelp: document.getElementById('btnHelp'),
@@ -1788,7 +1800,10 @@
         limitPill: document.getElementById('limitPill'),
         trackCanvas: document.getElementById('trackCanvas'),
         controlBar: document.getElementById('controlBar'),
-        targetPill: document.getElementById('targetPill'),
+        laneSwitch: document.getElementById('laneSwitch'),
+        btnSelectL1: document.getElementById('btnSelectL1'),
+        btnSelectL2: document.getElementById('btnSelectL2'),
+        finishTargetPill: document.getElementById('finishTargetPill'),
         btnStepM10: document.getElementById('btnStepM10'),
         btnStepM1: document.getElementById('btnStepM1'),
         btnStepP1: document.getElementById('btnStepP1'),
@@ -1807,10 +1822,11 @@
         statName1: document.getElementById('statName1'),
         statSpeed1: document.getElementById('statSpeed1'),
         statTime1: document.getElementById('statTime1'),
+        statFact1: document.getElementById('statFact1'),
         statName2: document.getElementById('statName2'),
         statSpeed2: document.getElementById('statSpeed2'),
         statTime2: document.getElementById('statTime2'),
-        funFact: document.getElementById('funFact'),
+        statFact2: document.getElementById('statFact2'),
         btnReplay: document.getElementById('btnReplay'),
         btnNext: document.getElementById('btnNext'),
         finalPanel: document.getElementById('finalPanel'),
@@ -1825,82 +1841,70 @@
         btnPlayArchive: document.getElementById('btnPlayArchive'),
         btnPlayPractice: document.getElementById('btnPlayPractice'),
         modalArchive: document.getElementById('modalArchive'),
-        calMonthLabel: document.getElementById('calMonthLabel'),
-        calGrid: document.getElementById('calGrid'),
         btnCalPrev: document.getElementById('btnCalPrev'),
         btnCalNext: document.getElementById('btnCalNext'),
+        calMonthLabel: document.getElementById('calMonthLabel'),
+        calGrid: document.getElementById('calGrid'),
+        modalStats: document.getElementById('modalStats'),
+        mStatPlayed: document.getElementById('mStatPlayed'),
+        mStatAvg: document.getElementById('mStatAvg'),
+        mStatStreak: document.getElementById('mStatStreak'),
+        mStatMaxStreak: document.getElementById('mStatMaxStreak'),
+        mStatBest: document.getElementById('mStatBest'),
+        statsDist: document.getElementById('statsDist'),
         modalHelp: document.getElementById('modalHelp'),
         toast: document.getElementById('toast')
       };
 
       const state = {
-        mode: 'daily', // 'daily' | 'practice'
+        mode: 'daily',
         dateKey: getTodayKey(),
         rounds: [],
         roundIdx: 0,
-        results: [], // array of round result objects
+        results: [],
         phase: 'setup', // 'setup' | 'countdown' | 'racing' | 'reveal' | 'final'
         activeTarget: 'lane1', // 'lane1' | 'lane2' | 'finish'
         start1: 0,
         start2: 0,
-        finishDist: 100,
-        // Live animation state
         pos1: 0,
         pos2: 0,
-        simTime: 0,
+        finishDist: 100,
+        dragging: null,
+        lastTickStep: null,
+        rafId: null,
         countdownText: '',
         shutterAlpha: 0,
         laserAlpha: 0,
         limitPulse: 0,
-        dragging: null, // 'lane1' | 'lane2' | 'finish' | null
-        lastTickStep: null,
-        rafId: null,
+        limitTimer: null,
+        toastTimer: null,
         calYear: 2026,
-        calMonth: 11 // 0-indexed (11 = Dec)
+        calMonth: 11
       };
 
-      let limitPillTimer = null;
-      function showLimitWarning() {
-        playBump();
-        state.limitPulse = 1.0;
-        el.limitPill.classList.add('show');
-        clearTimeout(limitPillTimer);
-        limitPillTimer = setTimeout(() => el.limitPill.classList.remove('show'), 1800);
-        if (state.phase === 'setup') drawTrack();
-      }
-
-      let toastTimer = null;
       function showToast(msg) {
         el.toast.textContent = msg;
         el.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1800);
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+      }
+
+      function showLimitWarning() {
+        playBump();
+        state.limitPulse = 1;
+        el.limitPill.classList.add('show');
+        clearTimeout(state.limitTimer);
+        state.limitTimer = setTimeout(() => el.limitPill.classList.remove('show'), 1800);
       }
 
       /* =====================================================================
-         7. UNIT FORMATTING
-         ===================================================================== */
-      function formatSpeed(ms) {
-        if (store.unit === 'mph') {
-          const mph = ms * 2.236936;
-          return (mph < 2 ? mph.toFixed(2) : mph.toFixed(1)) + ' mph';
-        }
-        const kmh = ms * 3.6;
-        return (kmh < 2 ? kmh.toFixed(2) : kmh.toFixed(1)) + ' km/h';
-      }
-
-      function formatDist(m) {
-        return Math.round(m) + ' m';
-      }
-
-      /* =====================================================================
-         8. LOAD SESSION (DAILY OR PRACTICE) & ROUND SETUP
+         8. SESSION LOADING, ROUND SETUP & UI UPDATES
          ===================================================================== */
       function loadDaily(dateKey) {
         cancelAnimationFrame(state.rafId);
         state.mode = 'daily';
         state.dateKey = dateKey;
-        state.rounds = generateSet(hashDateKey(dateKey));
+        state.rounds = getDailyMatchups(dateKeyToIssue(dateKey));
         const saved = store.daily[dateKey];
         if (saved && saved.completed) {
           state.results = saved.results || [];
@@ -1921,7 +1925,7 @@
       function startPractice() {
         cancelAnimationFrame(state.rafId);
         state.mode = 'practice';
-        state.rounds = generateSet((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+        state.rounds = getPracticeSet();
         state.results = [];
         state.roundIdx = 0;
         setupRound(0);
@@ -1952,18 +1956,20 @@
         el.controlBar.style.display = 'flex';
         el.btnRace.disabled = false;
 
-        // Instruction & Round Tag
         if (r.type === 'accel') {
           el.instructionText.textContent = 'FINAL ROUND: Both start at 0m. Drag the finish line to where they tie.';
           el.roundTag.textContent = 'FINAL ROUND · 5 / 5';
           el.roundTag.classList.add('final');
+          el.laneSwitch.style.display = 'none';
+          el.finishTargetPill.style.display = 'inline-block';
         } else {
           el.instructionText.textContent = 'Drag the slower contender forward so both tie at the finish line.';
           el.roundTag.textContent = `ROUND ${idx + 1} / 5`;
           el.roundTag.classList.remove('final');
+          el.laneSwitch.style.display = 'inline-flex';
+          el.finishTargetPill.style.display = 'none';
         }
 
-        // Matchup Banner
         el.svgLane1.innerHTML = getContenderSVG(r.lane1.icon);
         el.svgLane2.innerHTML = getContenderSVG(r.lane2.icon);
         el.nameLane1.textContent = r.lane1.name;
@@ -1973,23 +1979,22 @@
 
         updateSelectionUI();
         updateHeaderUI();
-        resizeCanvases();
-        drawTrack();
+        resizeTrackCanvas(true);
       }
 
       function updateHeaderUI() {
         if (state.mode === 'daily') {
-          el.issueBadge.textContent = formatIssueShort(state.dateKey);
+          el.issueBadge.textContent = formatIssueLabel(state.dateKey);
+          el.btnPractice.textContent = 'Practice';
           el.btnPractice.classList.remove('btn-active');
         } else {
-          el.issueBadge.textContent = 'PRACTICE';
+          el.issueBadge.textContent = 'PRACTICE MODE';
+          el.btnPractice.textContent = 'Today';
           el.btnPractice.classList.add('btn-active');
         }
-
         el.btnUnit.textContent = store.unit === 'mph' ? 'mph' : 'km/h';
         el.btnSound.textContent = store.sound ? 'SFX: ON' : 'SFX: OFF';
 
-        // 5-Pip Progress
         el.roundPips.innerHTML = '';
         for (let i = 0; i < 5; i++) {
           const pip = document.createElement('div');
@@ -2011,21 +2016,13 @@
       function updateSelectionUI() {
         const r = state.rounds[state.roundIdx];
         if (!r) return;
-
         el.posLane1.textContent = state.start1 > 0 ? `+${Math.round(state.start1)} m` : '0 m';
         el.posLane2.textContent = state.start2 > 0 ? `+${Math.round(state.start2)} m` : '0 m';
-
         el.cardLane1.classList.toggle('active-target', state.activeTarget === 'lane1');
         el.cardLane2.classList.toggle('active-target', state.activeTarget === 'lane2');
-
-        el.targetPill.className = 'target-pill ' + state.activeTarget;
-        if (state.activeTarget === 'lane1') {
-          el.targetPill.textContent = `LANE 1: ${r.lane1.short}`;
-        } else if (state.activeTarget === 'lane2') {
-          el.targetPill.textContent = `LANE 2: ${r.lane2.short}`;
-        } else {
-          el.targetPill.textContent = `FINISH LINE: ${Math.round(state.finishDist)} m`;
-        }
+        el.btnSelectL1.className = state.activeTarget === 'lane1' ? 'active-l1' : '';
+        el.btnSelectL2.className = state.activeTarget === 'lane2' ? 'active-l2' : '';
+        el.finishTargetPill.textContent = `FINISH: ${Math.round(state.finishDist)} m`;
       }
 
       /* =====================================================================
@@ -2051,7 +2048,6 @@
           return;
         }
 
-        // Head Start Mode: independent persistence + 50% Fair-Start Limit
         const maxPos = Math.round(r.trackLen * 0.94);
         const halfPos = Math.floor(r.trackLen * 0.5);
         let next = Math.max(0, Math.min(maxPos, Math.round(rawMeters)));
@@ -2089,12 +2085,12 @@
       }
 
       /* =====================================================================
-         10. MONDO TERRACOTTA TRACK CANVAS RENDERING
+         10. CANVAS SIZING & MONDO TERRACOTTA TRACK RENDERER
          ===================================================================== */
       function getTrackMetrics() {
         const rect = el.trackCanvas.getBoundingClientRect();
         const w = rect.width || 760;
-        const h = rect.height || 256;
+        const h = rect.height || 260;
         const padL = 44;
         const padR = 34;
         const trackW = Math.max(100, w - padL - padR);
@@ -2102,9 +2098,7 @@
         const trackTop = grassH + 6;
         const trackBot = h - grassH - 6;
         const laneH = (trackBot - trackTop) / 2;
-        const y1 = trackTop + laneH * 0.5;
-        const y2 = trackTop + laneH * 1.5;
-        return { w, h, padL, padR, trackW, grassH, trackTop, trackBot, laneH, y1, y2 };
+        return { w, h, padL, padR, trackW, grassH, trackTop, trackBot, laneH, y1: trackTop + laneH * 0.5, y2: trackTop + laneH * 1.5 };
       }
 
       function resizeTrackCanvas(forceRedraw = false) {
@@ -2120,9 +2114,7 @@
           cvs.height = targetH;
           changed = true;
         }
-        if (changed || forceRedraw) {
-          drawTrack();
-        }
+        if (changed || forceRedraw) drawTrack();
         return changed;
       }
 
@@ -2145,15 +2137,6 @@
         return changed;
       }
 
-      function resizeAllCanvases(forceRedraw = false) {
-        resizeTrackCanvas(forceRedraw);
-        resizePhotoCanvas(forceRedraw);
-      }
-
-      function resizeCanvases() {
-        resizeAllCanvases(false);
-      }
-
       function drawCheckeredBar(ctx, x, yTop, yBot, width) {
         const sq = width / 2;
         let row = 0;
@@ -2169,16 +2152,15 @@
         ctx.lineWidth = 1.5;
         ctx.strokeRect(x - sq, yTop, width, yBot - yTop);
       }
+
       function drawMedallion(ctx, x, y, color, iconKey, labelText, isDragging, isSelected, canvasWidth) {
         const r = 23;
         ctx.save();
-        // Lifted shadow when dragging
         ctx.beginPath();
         ctx.arc(x + (isDragging ? 4 : 2), y + (isDragging ? 5 : 2), r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(24,23,21,0.32)';
         ctx.fill();
 
-        // Outer colored ring
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fillStyle = color;
@@ -2187,25 +2169,22 @@
         ctx.strokeStyle = '#181715';
         ctx.stroke();
 
-        // Inner cream disc
         ctx.beginPath();
         ctx.arc(x, y, r - 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#FFFDF9';
         ctx.fill();
 
-        // Vector illustration
         const img = svgImageCache[iconKey];
         if (img && img.complete && img.naturalWidth > 0) {
           ctx.drawImage(img, x - 16, y - 16, 32, 32);
         }
 
-        // Moving on-track nameplate pill (clamped strictly inside canvas bounds)
+        // Clamped moving nameplate pill
         ctx.font = '700 10px "IBM Plex Mono", monospace';
         const tw = ctx.measureText(labelText).width;
         const pw = tw + 12;
         const ph = 16;
-        const maxPx = (canvasWidth || 760) - pw - 8;
-        const px = Math.max(8, Math.min(maxPx, x - pw / 2));
+        const px = Math.max(8, Math.min(canvasWidth - pw - 8, x - pw / 2));
         const py = y + r + 5;
         ctx.fillStyle = '#181715';
         ctx.beginPath();
@@ -2215,7 +2194,6 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(labelText, px + pw / 2, py + ph / 2 + 0.5);
-
         ctx.restore();
       }
 
@@ -2228,16 +2206,14 @@
         const ctx = cvs.getContext('2d');
         const dpr = cvs.width / rect.width;
         const m = getTrackMetrics();
-        if (!Number.isFinite(dpr) || dpr <= 0 || m.w <= 0 || m.h <= 0) return;
+        if (!Number.isFinite(dpr) || dpr <= 0) return;
 
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // 1. Infield grass top & bottom
-        ctx.fillStyle = '#4A7C59';
+        // Infield grass & white curbs
+        ctx.fillStyle = '#3F6E4E';
         ctx.fillRect(0, 0, m.w, m.h);
-
-        // 2. White concrete curbs
         ctx.fillStyle = '#FFFDF9';
         ctx.fillRect(0, m.trackTop - 5, m.w, 5);
         ctx.fillRect(0, m.trackBot, m.w, 5);
@@ -2245,15 +2221,13 @@
         ctx.fillRect(0, m.trackTop - 6, m.w, 1.5);
         ctx.fillRect(0, m.trackBot + 5, m.w, 1.5);
 
-        // 3. Mondo terracotta clay surface
+        // Mondo terracotta clay
         ctx.fillStyle = '#C95233';
         ctx.fillRect(0, m.trackTop, m.w, m.trackBot - m.trackTop);
-
-        // Subtle clay lane shading
         ctx.fillStyle = 'rgba(0,0,0,0.06)';
         ctx.fillRect(0, m.trackTop + m.laneH, m.w, m.laneH);
 
-        // 4. Crisp white lane divider & start line
+        // Lane divider & start line
         ctx.strokeStyle = 'rgba(255,253,249,0.88)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -2261,7 +2235,6 @@
         ctx.lineTo(m.w, m.trackTop + m.laneH);
         ctx.stroke();
 
-        // Start line at 0m
         ctx.strokeStyle = '#FFFDF9';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -2277,19 +2250,16 @@
         ctx.fillText('1', m.padL - 22, m.y1);
         ctx.fillText('2', m.padL - 22, m.y2);
 
-        // 5. Calibrated distance ticks along top grass curb
-        const ticks = [0, 0.25, 0.5, 0.75, 1];
+        // Distance ruler ticks
         ctx.font = '700 10px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ticks.forEach((frac) => {
+        [0, 0.25, 0.5, 0.75, 1].forEach((frac) => {
           const tx = m.padL + frac * m.trackW;
           ctx.fillStyle = '#FFFDF9';
           ctx.fillRect(tx - 1, m.trackTop - 10, 2, 5);
           ctx.fillText(`${Math.round(frac * r.trackLen)}m`, tx, 11);
         });
 
-        // 6. 50% Fair-Start Limit hairline (Rounds 1–4)
+        // 50% Fair-Start Limit hairline (hidden caption during reveal)
         if (r.type === 'headstart') {
           const halfX = m.padL + 0.5 * m.trackW;
           ctx.save();
@@ -2304,25 +2274,24 @@
 
           if (state.phase === 'setup') {
             ctx.font = '700 9.5px "IBM Plex Mono", monospace';
-            ctx.fillStyle = 'rgba(255,253,249,0.85)';
+            ctx.fillStyle = 'rgba(255,253,249,0.88)';
             ctx.textAlign = 'center';
             ctx.fillText('50% FAIR-START LIMIT', halfX, m.h - 11);
           }
         } else if (state.phase === 'setup') {
           ctx.font = '700 9.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = 'rgba(255,253,249,0.85)';
+          ctx.fillStyle = 'rgba(255,253,249,0.88)';
           ctx.textAlign = 'center';
           ctx.fillText('DRAG THE CHECKERED FINISH LINE', m.padL + 0.5 * m.trackW, m.h - 11);
         }
 
-        // 7. Checkered Finish Gate
+        // Checkered Finish Gate
         const finishX = m.padL + (state.finishDist / r.trackLen) * m.trackW;
         drawCheckeredBar(ctx, finishX, m.trackTop - 4, m.trackBot + 4, 10);
 
-        // Round 5 Finish Line Handle Pill
         if (r.type === 'accel') {
           ctx.save();
-          const pillW = 64, pillH = 20;
+          const pillW = 66, pillH = 20;
           const handleX = Math.max(8, Math.min(m.w - pillW - 8, finishX - pillW / 2));
           ctx.fillStyle = '#181715';
           ctx.beginPath();
@@ -2336,7 +2305,7 @@
           ctx.restore();
         }
 
-        // 8. Post-race Ideal Dead-Heat Marker (clamped & lane-highlighted)
+        // Post-Race Ideal Marker
         if (state.phase === 'reveal') {
           const res = state.results[state.roundIdx];
           if (res && res.idealMarkerDist != null) {
@@ -2351,30 +2320,23 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Highlight pointer in the slower contender's lane for Head Start rounds
             if (r.type === 'headstart' && res.slowerLane) {
-              const targetY = res.slowerLane === 1 ? m.y1 - 4 : m.y2 - 4;
+              const ty = res.slowerLane === 1 ? m.y1 - 4 : m.y2 - 4;
               ctx.beginPath();
-              ctx.arc(ix, targetY, 8, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(30, 126, 74, 0.28)';
+              ctx.arc(ix, ty, 9, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(30,126,74,0.28)';
               ctx.fill();
               ctx.lineWidth = 2;
               ctx.strokeStyle = '#1E7E4A';
               ctx.stroke();
-
-              ctx.beginPath();
-              ctx.arc(ix, targetY, 3.5, 0, Math.PI * 2);
-              ctx.fillStyle = '#FFFDF9';
-              ctx.fill();
             }
 
-            const idealText = r.type === 'headstart' && res.slowerShort
+            const idealText = r.type === 'headstart'
               ? `IDEAL: ${res.slowerShort} +${Math.round(res.idealMarkerDist)}m`
-              : `IDEAL FINISH: ${Math.round(res.idealMarkerDist)}m`;
+              : `IDEAL: ${Math.round(res.idealMarkerDist)}m`;
             ctx.font = '700 9.5px "IBM Plex Mono", monospace';
             const pillW = ctx.measureText(idealText).width + 16;
             const pillX = Math.max(8, Math.min(m.w - pillW - 8, ix - pillW / 2));
-
             ctx.fillStyle = '#1E7E4A';
             ctx.beginPath();
             ctx.roundRect(pillX, m.trackBot + 7, pillW, 17, 4);
@@ -2387,7 +2349,7 @@
           }
         }
 
-        // 9. Motion streaks during racing
+        // Racer positions & motion trails
         const x1 = m.padL + (Math.min(state.pos1, r.trackLen) / r.trackLen) * m.trackW;
         const x2 = m.padL + (Math.min(state.pos2, r.trackLen) / r.trackLen) * m.trackW;
 
@@ -2395,7 +2357,7 @@
           ctx.save();
           ctx.strokeStyle = 'rgba(255,253,249,0.55)';
           ctx.lineWidth = 2;
-          [ [x1, m.y1], [x2, m.y2] ].forEach(([rx, ry]) => {
+          [[x1, m.y1], [x2, m.y2]].forEach(([rx, ry]) => {
             ctx.beginPath();
             ctx.moveTo(rx - 26, ry - 6); ctx.lineTo(rx - 44, ry - 6);
             ctx.moveTo(rx - 28, ry + 5); ctx.lineTo(rx - 52, ry + 5);
@@ -2404,7 +2366,6 @@
           ctx.restore();
         }
 
-        // 10. Dragging vertical alignment hairline
         if (state.dragging === 'lane1' || state.dragging === 'lane2') {
           const dx = state.dragging === 'lane1' ? x1 : x2;
           ctx.save();
@@ -2418,16 +2379,12 @@
           ctx.restore();
         }
 
-        // 11. Draw Racer Medallions + Moving Nameplates
-        const lbl1 = `${r.lane1.short} · ${Math.round(state.pos1)}m`;
-        const lbl2 = `${r.lane2.short} · ${Math.round(state.pos2)}m`;
-        drawMedallion(ctx, x1, m.y1 - 4, '#1D56B8', r.lane1.icon, lbl1, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w);
-        drawMedallion(ctx, x2, m.y2 - 4, '#D98218', r.lane2.icon, lbl2, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w);
+        drawMedallion(ctx, x1, m.y1 - 4, '#1E56A0', r.lane1.icon, `${r.lane1.short} · ${Math.round(state.pos1)}m`, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w);
+        drawMedallion(ctx, x2, m.y2 - 4, '#D98218', r.lane2.icon, `${r.lane2.short} · ${Math.round(state.pos2)}m`, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w);
 
-        // 12. Red Photo-Finish Laser Wire
         if (state.laserAlpha > 0) {
           ctx.save();
-          ctx.strokeStyle = `rgba(217, 45, 32, ${state.laserAlpha})`;
+          ctx.strokeStyle = `rgba(217,45,32,${state.laserAlpha})`;
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(finishX, m.trackTop - 6);
@@ -2436,7 +2393,6 @@
           ctx.restore();
         }
 
-        // 13. Starting Gun SET / GO! Stamp
         if (state.countdownText) {
           ctx.save();
           ctx.fillStyle = '#181715';
@@ -2454,9 +2410,8 @@
           ctx.restore();
         }
 
-        // 14. Camera Shutter Flash
         if (state.shutterAlpha > 0) {
-          ctx.fillStyle = `rgba(255, 253, 249, ${state.shutterAlpha})`;
+          ctx.fillStyle = `rgba(255,253,249,${state.shutterAlpha})`;
           ctx.fillRect(0, 0, m.w, m.h);
         }
 
@@ -2464,9 +2419,7 @@
 
         if (state.limitPulse > 0) {
           state.limitPulse = Math.max(0, state.limitPulse - 0.08);
-          if (state.limitPulse > 0 && state.phase === 'setup') {
-            requestAnimationFrame(drawTrack);
-          }
+          if (state.limitPulse > 0 && state.phase === 'setup') requestAnimationFrame(drawTrack);
         }
       }
 
@@ -2477,8 +2430,7 @@
         const rect = el.trackCanvas.getBoundingClientRect();
         const m = getTrackMetrics();
         const r = state.rounds[state.roundIdx];
-        const x = clientX - rect.left;
-        return ((x - m.padL) / m.trackW) * r.trackLen;
+        return ((clientX - rect.left - m.padL) / m.trackW) * r.trackLen;
       }
 
       el.trackCanvas.addEventListener('pointerdown', (e) => {
@@ -2493,8 +2445,7 @@
           state.dragging = 'finish';
           state.activeTarget = 'finish';
         } else {
-          const midY = m.trackTop + m.laneH;
-          state.dragging = y < midY ? 'lane1' : 'lane2';
+          state.dragging = y < (m.trackTop + m.laneH) ? 'lane1' : 'lane2';
           state.activeTarget = state.dragging;
         }
         state.lastTickStep = null;
@@ -2515,12 +2466,11 @@
         try { el.trackCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
         drawTrack();
       }
-
       el.trackCanvas.addEventListener('pointerup', endDrag);
       el.trackCanvas.addEventListener('pointercancel', endDrag);
 
       /* =====================================================================
-         12. RACE SIMULATION, SLOW-MO PHOTO FINISH & CHEAT-PROOF SCORING
+         12. RACE SIMULATION & CHEAT-PROOF SCORING
          ===================================================================== */
       function computeRoundResult() {
         const r = state.rounds[state.roundIdx];
@@ -2532,8 +2482,6 @@
           t2 = (L - state.start2) / r.lane2.v;
           const tRef = L / Math.max(r.lane1.v, r.lane2.v);
           err = Math.abs(t1 - t2) / tRef;
-
-          // Ideal head start for the slower contender if faster starts at 0
           const fasterV = Math.max(r.lane1.v, r.lane2.v);
           const slowerV = Math.min(r.lane1.v, r.lane2.v);
           slowerLane = r.lane1.v <= r.lane2.v ? 1 : 2;
@@ -2553,7 +2501,6 @@
         const tWin = Math.min(t1, t2);
         const tDiff = Math.abs(t1 - t2);
 
-        // Position of loser when winner crosses
         let loserPosAtWin;
         if (r.type === 'headstart') {
           loserPosAtWin = t1 < t2 ? state.start2 + r.lane2.v * tWin : state.start1 + r.lane1.v * tWin;
@@ -2562,25 +2509,13 @@
         }
         const finishTarget = r.type === 'accel' ? state.finishDist : r.trackLen;
         const gapMeters = Math.max(0, finishTarget - loserPosAtWin);
-
-        // Share card flag offset (-2 to +2)
         const signedErr = (t1 - t2) / Math.max(t1, t2, 0.001);
 
         return {
-          score,
-          t1,
-          t2,
-          tWin,
-          tDiff,
-          gapMeters,
+          score, t1, t2, tWin, tDiff, gapMeters,
           winner: Math.abs(t1 - t2) < 0.004 ? 'tie' : (t1 < t2 ? 'lane1' : 'lane2'),
-          idealMarkerDist,
-          idealLabel,
-          slowerLane,
-          slowerShort,
-          signedErr,
-          lane1Name: r.lane1.name,
-          lane2Name: r.lane2.name
+          idealMarkerDist, idealLabel, slowerLane, slowerShort, signedErr,
+          lane1Name: r.lane1.name, lane2Name: r.lane2.name
         };
       }
 
@@ -2592,10 +2527,7 @@
         if (!isReplay) {
           state.results[state.roundIdx] = res;
           if (state.mode === 'daily') {
-            store.daily[state.dateKey] = {
-              completed: false,
-              results: state.results.slice()
-            };
+            store.daily[state.dateKey] = { completed: false, results: state.results.slice() };
             saveStore();
           }
         }
@@ -2606,7 +2538,6 @@
         state.pos2 = state.start2;
         state.shutterAlpha = 0;
         state.laserAlpha = 0;
-
         state.countdownText = 'SET';
         drawTrack();
 
@@ -2623,8 +2554,7 @@
 
             const tEnd = Math.max(res.t1, res.t2);
             const tTotalSim = Math.min(tEnd, res.tWin * 1.18 + 0.02);
-            const baseDurationMs = 2400;
-            const simSpeed = tTotalSim / (baseDurationMs / 1000);
+            const simSpeed = tTotalSim / 2.4;
             let simT = 0;
             let lastNow = performance.now();
             let shutterFired = false;
@@ -2632,11 +2562,8 @@
             function step(now) {
               const dtReal = Math.min(0.05, (now - lastNow) / 1000);
               lastNow = now;
-
-              // Slow-mo 0.22x as lead racer nears finish
               const nearFinish = simT >= res.tWin * 0.84 && simT <= res.tWin * 1.06;
-              const timeScale = nearFinish ? 0.22 : 1.0;
-              simT += dtReal * simSpeed * timeScale;
+              simT += dtReal * simSpeed * (nearFinish ? 0.22 : 1.0);
 
               if (r.type === 'headstart') {
                 state.pos1 = Math.min(r.trackLen, state.start1 + r.lane1.v * simT);
@@ -2652,7 +2579,6 @@
                 state.laserAlpha = 1.0;
                 playShutter();
               }
-
               if (state.shutterAlpha > 0) state.shutterAlpha = Math.max(0, state.shutterAlpha - dtReal * 2.4);
 
               drawTrack();
@@ -2670,11 +2596,11 @@
 
             state.rafId = requestAnimationFrame(step);
           }, 260);
-        }, 320);
+        }, 300);
       }
 
       /* =====================================================================
-         13. SLIT-SCAN PHOTO-FINISH STRIP & JUDGE'S RESULT SLIP
+         13. LEFT-TO-RIGHT PHOTO FINISH STRIP & JUDGE'S RESULT SLIP
          ===================================================================== */
       function drawPhotoStrip(res) {
         if (!res) return;
@@ -2698,31 +2624,26 @@
         const y1 = rulerH + rowH * 0.5;
         const y2 = rulerH + rowH * 1.5;
 
-        // Finish wire on the right (~82% width) to match Left-to-Right track direction
-        const wireX = Math.min(w - 92, Math.max(w * 0.72, w * 0.82));
+        const wireX = Math.min(w - 94, Math.max(w * 0.72, w * 0.80));
         const leftPad = 34;
         const usableW = Math.max(80, wireX - leftPad);
 
-        // Adaptive auto-zoom span based on time gap
         const dt = res.tDiff;
         const isDeadHeat = dt < 0.02;
         const niceSpans = [0.2, 0.4, 0.5, 1, 2, 4, 5, 8, 10, 15, 20, 30, 60, 120, 300, 600];
         let spanSec = niceSpans.find(s => s >= dt * 1.22);
         if (!spanSec) spanSec = Math.ceil((dt * 1.22) / 100) * 100;
 
-        // 1. Warm film paper background & subtle lane tints (Lane 1 top, Lane 2 bottom)
+        // Lane backgrounds
         ctx.fillStyle = '#F7F3EA';
         ctx.fillRect(0, rulerH, w, bodyH);
-        ctx.fillStyle = 'rgba(29,86,184,0.08)';
+        ctx.fillStyle = 'rgba(30,86,160,0.08)';
         ctx.fillRect(0, rulerH, w, rowH);
         ctx.fillStyle = 'rgba(217,130,24,0.09)';
         ctx.fillRect(0, rulerH + rowH, w, rowH);
-
-        // Subtle run-off zone tint to the right of the finish wire
         ctx.fillStyle = 'rgba(24,23,21,0.04)';
         ctx.fillRect(wireX, rulerH, w - wireX, bodyH);
 
-        // Lane divider line
         ctx.strokeStyle = 'rgba(24,23,21,0.18)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -2730,25 +2651,19 @@
         ctx.lineTo(w, rulerH + rowH);
         ctx.stroke();
 
-        // 2. Top dark time ruler leading Left-to-Right into FINISH (0.00s)
+        // Top negative time ruler
         ctx.fillStyle = '#181715';
         ctx.fillRect(0, 0, w, rulerH);
-
-        const tickCount = 4;
         ctx.font = '600 9.5px "IBM Plex Mono", monospace';
         ctx.textBaseline = 'middle';
-
-        // Far-left direction cue
         ctx.fillStyle = 'rgba(255,253,249,0.65)';
         ctx.textAlign = 'left';
         ctx.fillText('← BEHIND', 8, rulerH / 2 + 0.5);
 
-        // Grid ticks from -spanSec up to 0.00s at wireX
-        for (let i = 1; i < tickCount; i++) {
-          const frac = i / tickCount; // 0.25, 0.5, 0.75 of spanSec behind wire
+        for (let i = 1; i < 4; i++) {
+          const frac = i / 4;
           const tVal = frac * spanSec;
           const gx = wireX - frac * usableW;
-
           ctx.strokeStyle = 'rgba(24,23,21,0.12)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -2764,12 +2679,11 @@
           }
         }
 
-        // Finish wire ruler label
         ctx.fillStyle = '#FFFDF9';
         ctx.textAlign = 'center';
         ctx.fillText('FINISH (0.00s)', Math.min(w - 46, wireX), rulerH / 2 + 0.5);
 
-        // 3. Checkered Finish Band + Bright Red Laser Wire at wireX
+        // Checkered finish band + red laser wire
         drawCheckeredBar(ctx, wireX, rulerH, h, 8);
         ctx.strokeStyle = '#D92D20';
         ctx.lineWidth = 2.5;
@@ -2778,16 +2692,14 @@
         ctx.lineTo(wireX, h);
         ctx.stroke();
 
-        // 4. Compute Left-to-Right X positions (winner ON wireX, trailer TO THE LEFT)
         const lagPx = isDeadHeat ? 0 : Math.min(usableW - 10, (dt / spanSec) * usableW);
         const x1 = (res.winner === 'lane1' || res.winner === 'tie') ? wireX : wireX - lagPx;
         const x2 = (res.winner === 'lane2' || res.winner === 'tie') ? wireX : wireX - lagPx;
 
-        // 5. Dashed measurement bracket & gap pill in the trailing contender's row
+        // Gap bracket in trailing row
         if (!isDeadHeat) {
           const trailX = res.winner === 'lane1' ? x2 : x1;
           const trailY = res.winner === 'lane1' ? y2 : y1;
-
           if (wireX - trailX > 26) {
             ctx.save();
             ctx.setLineDash([4, 3]);
@@ -2798,7 +2710,6 @@
             ctx.lineTo(wireX - 6, trailY);
             ctx.stroke();
             ctx.setLineDash([]);
-            // Small arrowhead pointing to finish wire
             ctx.fillStyle = '#181715';
             ctx.beginPath();
             ctx.moveTo(wireX - 5, trailY);
@@ -2815,46 +2726,39 @@
           ctx.save();
           ctx.font = '700 10px "IBM Plex Mono", monospace';
           const gW = ctx.measureText(gapText).width + 14;
-          const gH = 17;
           const midX = (trailX + wireX) / 2;
           const gX = Math.max(8, Math.min(wireX - gW - 6, midX - gW / 2));
-          const gY = trailY - 22;
           ctx.fillStyle = '#181715';
           ctx.beginPath();
-          ctx.roundRect(gX, gY, gW, gH, 4);
+          ctx.roundRect(gX, trailY - 22, gW, 17, 4);
           ctx.fill();
           ctx.fillStyle = '#FFFDF9';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(gapText, gX + gW / 2, gY + gH / 2 + 0.5);
+          ctx.fillText(gapText, gX + gW / 2, trailY - 13);
           ctx.restore();
         } else {
-          // Dead heat centered pill
           ctx.save();
           const tieText = 'EXACT TIE · 0.00s';
           ctx.font = '700 10px "IBM Plex Mono", monospace';
           const tW = ctx.measureText(tieText).width + 14;
           const tX = Math.max(8, wireX - tW - 24);
-          const tY = rulerH + rowH - 9;
           ctx.fillStyle = '#1E7E4A';
           ctx.beginPath();
-          ctx.roundRect(tX, tY, tW, 18, 4);
+          ctx.roundRect(tX, rulerH + rowH - 9, tW, 18, 4);
           ctx.fill();
           ctx.fillStyle = '#FFFDF9';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(tieText, tX + tW / 2, tY + 9.5);
+          ctx.fillText(tieText, tX + tW / 2, rulerH + rowH + 0.5);
           ctx.restore();
         }
 
-        // 6. Draw both medallions + leftward motion streaks + non-overlapping labels
-        const racers = [
-          { px: x1, py: y1, col: '#1D56B8', icon: r.lane1.icon, label: r.lane1.short, isWin: res.winner === 'lane1' || res.winner === 'tie' },
+        // Racers + leftward motion streaks
+        [
+          { px: x1, py: y1, col: '#1E56A0', icon: r.lane1.icon, label: r.lane1.short, isWin: res.winner === 'lane1' || res.winner === 'tie' },
           { px: x2, py: y2, col: '#D98218', icon: r.lane2.icon, label: r.lane2.short, isWin: res.winner === 'lane2' || res.winner === 'tie' }
-        ];
-
-        racers.forEach((rc) => {
-          // Leftward motion streaks
+        ].forEach((rc) => {
           ctx.save();
           ctx.strokeStyle = 'rgba(24,23,21,0.22)';
           ctx.lineWidth = 1.8;
@@ -2864,7 +2768,6 @@
           ctx.stroke();
           ctx.restore();
 
-          // Medallion
           ctx.beginPath();
           ctx.arc(rc.px, rc.py, 16, 0, Math.PI * 2);
           ctx.fillStyle = rc.col;
@@ -2879,21 +2782,18 @@
           const img = svgImageCache[rc.icon];
           if (img && img.complete) ctx.drawImage(img, rc.px - 11, rc.py - 11, 22, 22);
 
-          // Label placement: Winner in right-side run-off zone; trailer neatly below medallion
           ctx.font = '700 10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#181715';
+          ctx.textBaseline = 'middle';
           if (rc.isWin) {
             const tag = isDeadHeat ? `TIE · ${rc.label}` : `1ST · ${rc.label}`;
-            ctx.fillStyle = '#181715';
             ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
             const tx = Math.min(w - ctx.measureText(tag).width - 6, rc.px + 20);
             ctx.fillText(tag, tx, rc.py + 0.5);
           } else {
             const tw = ctx.measureText(rc.label).width;
-            const lx = Math.max(8, Math.min(wireX - tw - 8, rc.px - tw / 2));
-            ctx.fillStyle = '#181715';
             ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
+            const lx = Math.max(8, Math.min(wireX - tw - 8, rc.px - tw / 2));
             ctx.fillText(rc.label, lx, rc.py + 22);
           }
         });
@@ -2905,13 +2805,13 @@
         const r = state.rounds[state.roundIdx];
         el.controlBar.style.display = 'none';
         el.revealPanel.classList.add('show');
-        resizeAllCanvases(true);
+        resizeTrackCanvas(true);
+        resizePhotoCanvas(true);
 
         el.stripTitleLabel.textContent = res.tDiff < 0.02 ? 'PHOTO FINISH · DEAD HEAT!' : 'PHOTO FINISH · AT THE WIRE';
         el.stripClockLabel.textContent = `WINNING TIME · ${res.tWin.toFixed(2)} s`;
         drawPhotoStrip(res);
 
-        // Rubber-stamp score & verdict badge
         el.stampScore.textContent = res.score;
         if (res.score >= 95) {
           el.stampVerdict.textContent = 'DEAD HEAT';
@@ -2927,7 +2827,6 @@
           el.stampBadge.className = 'stamp-badge low';
         }
 
-        // Headline & margin telemetry
         if (res.winner === 'tie' || res.tDiff < 0.02) {
           el.slipHeadline.textContent = `Exact tie between ${r.lane1.name} & ${r.lane2.name}!`;
         } else {
@@ -2940,51 +2839,49 @@
         const gapStr = res.gapMeters >= 0.05 ? `${res.gapMeters.toFixed(1)} m` : '0.0 m';
         el.slipMargin.textContent = `Gap: ${gapStr} · ${res.tDiff.toFixed(2)} s apart · ${res.idealLabel}`;
 
-        // Verified speeds & finish times
         el.statName1.textContent = r.lane1.name;
         el.statName2.textContent = r.lane2.name;
-        el.statSpeed1.textContent = r.type === 'accel' ? `Top: ${formatSpeed(r.lane1.vMax)}` : formatSpeed(r.lane1.v);
-        el.statSpeed2.textContent = r.type === 'accel' ? `Top: ${formatSpeed(r.lane2.vMax)}` : formatSpeed(r.lane2.v);
+        el.statSpeed1.textContent = r.type === 'accel' ? `Top: ${formatSpeed(r.lane1.vMax)} (τ=${r.lane1.tau}s)` : formatSpeed(r.lane1.v);
+        el.statSpeed2.textContent = r.type === 'accel' ? `Top: ${formatSpeed(r.lane2.vMax)} (τ=${r.lane2.tau}s)` : formatSpeed(r.lane2.v);
         el.statTime1.textContent = `Finish time: ${res.t1.toFixed(2)} s`;
         el.statTime2.textContent = `Finish time: ${res.t2.toFixed(2)} s`;
+        el.statFact1.textContent = r.lane1.fact;
+        el.statFact2.textContent = r.lane2.fact;
 
-        el.funFact.textContent = r.fact;
-        el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT ROUND →' : 'VIEW SCORECARD →';
+        el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT ROUND →' : 'VIEW FINAL SCORECARD →';
 
         if (playSfx) playStamp(res.score >= 85);
         updateHeaderUI();
 
-        // Double-frame redraw guard against Chrome layout/GPU backing-store invalidation
+        // Double-frame redraw guard against browser layout/GPU invalidation
         requestAnimationFrame(() => {
-          resizeAllCanvases(true);
-          drawTrack();
-          if (state.phase === 'reveal' && state.results[state.roundIdx]) {
-            drawPhotoStrip(state.results[state.roundIdx]);
-          }
+          resizeTrackCanvas(true);
+          resizePhotoCanvas(true);
           requestAnimationFrame(() => {
             drawTrack();
-            if (state.phase === 'reveal' && state.results[state.roundIdx]) {
-              drawPhotoStrip(state.results[state.roundIdx]);
-            }
+            if (state.phase === 'reveal' && state.results[state.roundIdx]) drawPhotoStrip(state.results[state.roundIdx]);
           });
         });
       }
 
       /* =====================================================================
-         14. FINAL SCORECARD, DAILY STATS & SPOILER-FREE SHARE CARD
+         14. FINAL SCORECARD, STATS & SHARE CARD
          ===================================================================== */
       function recomputeDailyStats() {
         const completedKeys = Object.keys(store.daily).filter((k) => store.daily[k] && store.daily[k].completed);
         const played = completedKeys.length;
         let bestScore = 0;
-        const issueSet = new Set();
+        let sumScore = 0;
+        const issueNums = [];
 
         completedKeys.forEach((k) => {
           const tot = store.daily[k].total || 0;
+          sumScore += tot;
           if (tot > bestScore) bestScore = tot;
-          issueSet.add(dateKeyToIssue(k));
+          issueNums.push(dateKeyToIssue(k));
         });
 
+        const issueSet = new Set(issueNums);
         const todayIssue = dateKeyToIssue(getTodayKey());
         let cursor = issueSet.has(todayIssue) ? todayIssue : todayIssue - 1;
         let streak = 0;
@@ -2993,12 +2890,21 @@
           cursor--;
         }
 
+        // Compute max streak across all completed issues
+        const sorted = Array.from(issueSet).sort((a, b) => a - b);
+        let maxStreak = 0, run = 0, prev = -999;
+        sorted.forEach((n) => {
+          run = (n === prev + 1) ? run + 1 : 1;
+          if (run > maxStreak) maxStreak = run;
+          prev = n;
+        });
+
         store.stats = {
           played,
           streak,
-          bestStreak: Math.max(store.stats?.bestStreak || 0, streak),
+          maxStreak: Math.max(store.stats?.maxStreak || 0, maxStreak),
           bestScore,
-          lastCompletedDate: state.dateKey
+          avgScore: played > 0 ? Math.round(sumScore / played) : 0
         };
       }
 
@@ -3008,26 +2914,18 @@
         el.gameArea.style.display = 'none';
         el.finalPanel.classList.add('show');
 
-        const total = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
+        const total = state.results.reduce((s, item) => s + (item ? item.score : 0), 0);
 
         if (state.mode === 'daily') {
-          store.daily[state.dateKey] = {
-            completed: true,
-            total,
-            results: state.results.slice()
-          };
+          store.daily[state.dateKey] = { completed: true, total, results: state.results.slice() };
           recomputeDailyStats();
           saveStore();
-
-          const [y, m, d] = state.dateKey.split('-').map(Number);
-          const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-          el.finalIssue.textContent = `TIE IT UP #${dateKeyToIssue(state.dateKey)} · ${months[m - 1]} ${d}, ${y}`;
+          el.finalIssue.textContent = `TIE IT UP · ${formatIssueLabel(state.dateKey)}`;
         } else {
           el.finalIssue.textContent = 'TIE IT UP · ENDLESS PRACTICE';
         }
 
         el.finalScore.textContent = `${total} / 500`;
-
         let rank = 'ROOKIE TIMER';
         if (total >= 475) rank = 'OLYMPIC PHOTO JUDGE';
         else if (total >= 430) rank = 'CHIEF STEWARD';
@@ -3035,20 +2933,20 @@
         else if (total >= 280) rank = 'PACER';
         el.finalRank.textContent = rank;
 
-        el.statPlayed.textContent = store.stats?.played || 0;
-        el.statStreak.textContent = store.stats?.streak || 0;
-        el.statBest.textContent = store.stats?.bestScore || total;
+        el.statPlayed.textContent = store.stats.played || 0;
+        el.statStreak.textContent = store.stats.streak || 0;
+        el.statBest.textContent = store.stats.bestScore || total;
 
         el.summaryList.innerHTML = '';
         state.results.forEach((res, idx) => {
           const row = document.createElement('div');
           row.className = 'summary-row';
-          const badge = res.score >= 85 ? '🟩' : (res.score >= 60 ? '🟨' : '🟥');
+          const sq = res.score >= 85 ? '🟩' : (res.score >= 60 ? '🟨' : '🟥');
           const rLabel = idx === 4 ? 'FINAL' : `R${idx + 1}`;
           row.innerHTML = `
             <div style="display:flex; align-items:center; gap:8px; min-width:0;">
               <span class="font-mono" style="font-size:11px; font-weight:700; color:#5C5852;">${rLabel}</span>
-              <span>${badge}</span>
+              <span>${sq}</span>
               <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${res.lane1Name} vs ${res.lane2Name}</span>
             </div>
             <span class="summary-score">${res.score}</span>
@@ -3060,14 +2958,13 @@
       }
 
       function buildShareText() {
-        const total = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
+        const total = state.results.reduce((s, item) => s + (item ? item.score : 0), 0);
         const header = state.mode === 'daily'
           ? `TIE IT UP #${dateKeyToIssue(state.dateKey)} — ${total}/500`
           : `TIE IT UP (Practice) — ${total}/500`;
 
         const lines = state.results.map((res, idx) => {
           const sq = res.score >= 85 ? '🟩' : (res.score >= 60 ? '🟨' : '🟥');
-          // Map signed timing error onto a 5-slot mini track strip
           const slot = res.score >= 95
             ? 2
             : Math.max(0, Math.min(4, Math.round(2 + Math.max(-1, Math.min(1, res.signedErr || 0)) * 2)));
@@ -3075,47 +2972,52 @@
           for (let s = 0; s < 5; s++) strip += s === slot ? '🏁' : '━';
           return `${idx + 1}. ${sq}${strip}  ${String(res.score).padStart(3, ' ')}`;
         });
-
         return `${header}\n${lines.join('\n')}`;
       }
 
       function copyShareText() {
         const text = buildShareText();
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          showToast(ok ? 'Share card copied!' : 'Copy failed');
+        };
 
-        let copied = false;
-        try {
-          copied = document.execCommand('copy');
-        } catch (e) {
-          copied = false;
-        }
-        document.body.removeChild(ta);
-
-        if (copied) {
-          showToast('Result copied to clipboard!');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Share card copied!')).catch(fallbackCopy);
         } else {
-          showToast('Could not copy automatically.');
+          fallbackCopy();
         }
       }
 
       /* =====================================================================
-         15. DAILY ARCHIVE CALENDAR MODAL (DEC 1, 2026 → TODAY)
+         15. MODALS (ARCHIVE CALENDAR, STATS, HELP)
          ===================================================================== */
-      function renderArchiveCalendar() {
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+      }
+
+      function renderArchive() {
         const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
         el.calMonthLabel.textContent = `${months[state.calMonth]} ${state.calYear}`;
 
         const todayKey = getTodayKey();
         const todayIssue = dateKeyToIssue(todayKey);
-
         const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
         const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
 
@@ -3132,8 +3034,7 @@
           const btn = document.createElement('button');
           btn.className = 'cal-day';
 
-          const unlocked = issue >= 1 && issue <= todayIssue;
-          if (!unlocked) {
+          if (issue < 1 || issue > todayIssue) {
             btn.classList.add('locked');
             btn.disabled = true;
             btn.innerHTML = `<span class="cal-num">${d}</span>`;
@@ -3152,79 +3053,91 @@
             }
             btn.innerHTML = `<span class="cal-num">${d}</span><span class="cal-meta">${meta}</span>`;
             btn.addEventListener('click', () => {
-              el.modalArchive.classList.remove('open');
+              closeModal('modalArchive');
               loadDaily(key);
             });
           }
           el.calGrid.appendChild(btn);
         }
 
-        // Prev/Next month bounds
-        const isMinMonth = state.calYear === 2026 && state.calMonth === 11;
+        const isMin = state.calYear === 2026 && state.calMonth === 11;
         const [ty, tm] = todayKey.split('-').map(Number);
-        const isMaxMonth = state.calYear === ty && state.calMonth === (tm - 1);
-        el.btnCalPrev.disabled = isMinMonth;
-        el.btnCalNext.disabled = isMaxMonth;
+        const isMax = state.calYear === ty && state.calMonth === (tm - 1);
+        el.btnCalPrev.disabled = isMin;
+        el.btnCalNext.disabled = isMax;
+      }
+
+      function renderStatsModal() {
+        recomputeDailyStats();
+        el.mStatPlayed.textContent = store.stats.played || 0;
+        el.mStatAvg.textContent = store.stats.avgScore || 0;
+        el.mStatStreak.textContent = store.stats.streak || 0;
+        el.mStatMaxStreak.textContent = store.stats.maxStreak || 0;
+        el.mStatBest.textContent = store.stats.bestScore || 0;
+
+        const buckets = [
+          { lbl: '450–500', min: 450, max: 500, cnt: 0 },
+          { lbl: '400–449', min: 400, max: 449, cnt: 0 },
+          { lbl: '300–399', min: 300, max: 399, cnt: 0 },
+          { lbl: '200–299', min: 200, max: 299, cnt: 0 },
+          { lbl: '0–199',   min: 0,   max: 199, cnt: 0 }
+        ];
+        Object.values(store.daily).forEach((rec) => {
+          if (!rec || !rec.completed) return;
+          const b = buckets.find((x) => rec.total >= x.min && rec.total <= x.max);
+          if (b) b.cnt++;
+        });
+        const maxCnt = Math.max(1, ...buckets.map((b) => b.cnt));
+        el.statsDist.innerHTML = buckets.map((b) => `
+          <div class="dist-row">
+            <span class="dist-lbl">${b.lbl}</span>
+            <div class="dist-bar-bg"><div class="dist-bar-fill" style="width:${(b.cnt / maxCnt) * 100}%"></div></div>
+            <span class="dist-cnt">${b.cnt}</span>
+          </div>
+        `).join('');
       }
 
       /* =====================================================================
-         16. EVENT LISTENERS & KEYBOARD SHORTCUTS
+         16. EVENT LISTENERS, KEYBOARD SHORTCUTS & BOOT
          ===================================================================== */
       function nudge(delta) {
         if (state.phase !== 'setup') return;
         const r = state.rounds[state.roundIdx];
         if (!r) return;
-        if (r.type === 'accel') {
-          setPosition('finish', state.finishDist + delta, true);
-        } else if (state.activeTarget === 'lane1') {
-          setPosition('lane1', state.start1 + delta, true);
-        } else {
-          setPosition('lane2', state.start2 + delta, true);
-        }
+        if (r.type === 'accel') setPosition('finish', state.finishDist + delta, true);
+        else if (state.activeTarget === 'lane1') setPosition('lane1', state.start1 + delta, true);
+        else setPosition('lane2', state.start2 + delta, true);
       }
 
-      el.cardLane1.addEventListener('click', () => {
-        if (state.rounds[state.roundIdx]?.type === 'headstart') {
-          state.activeTarget = 'lane1';
-          updateSelectionUI();
-          drawTrack();
-        }
-      });
+      function selectLane(lane) {
+        if (state.rounds[state.roundIdx]?.type !== 'headstart') return;
+        state.activeTarget = lane;
+        updateSelectionUI();
+        drawTrack();
+      }
 
-      el.cardLane2.addEventListener('click', () => {
-        if (state.rounds[state.roundIdx]?.type === 'headstart') {
-          state.activeTarget = 'lane2';
-          updateSelectionUI();
-          drawTrack();
-        }
-      });
+      el.cardLane1.addEventListener('click', () => selectLane('lane1'));
+      el.cardLane2.addEventListener('click', () => selectLane('lane2'));
+      el.btnSelectL1.addEventListener('click', () => selectLane('lane1'));
+      el.btnSelectL2.addEventListener('click', () => selectLane('lane2'));
 
       el.btnStepM10.addEventListener('click', () => nudge(-10));
       el.btnStepM1.addEventListener('click', () => nudge(-1));
       el.btnStepP1.addEventListener('click', () => nudge(1));
       el.btnStepP10.addEventListener('click', () => nudge(10));
+
       el.btnReset.addEventListener('click', () => {
         if (state.phase !== 'setup') return;
         const r = state.rounds[state.roundIdx];
-        if (r.type === 'accel') {
-          state.finishDist = Math.round(r.trackLen * 0.5);
-        } else {
-          state.start1 = 0; state.start2 = 0;
-          state.pos1 = 0; state.pos2 = 0;
-        }
+        if (r.type === 'accel') state.finishDist = Math.round(r.trackLen * 0.5);
+        else { state.start1 = 0; state.start2 = 0; state.pos1 = 0; state.pos2 = 0; }
         playTick();
         updateSelectionUI();
         drawTrack();
       });
 
-      el.btnRace.addEventListener('click', () => {
-        if (state.phase === 'setup') runRaceAnimation(false);
-      });
-
-      el.btnReplay.addEventListener('click', () => {
-        if (state.phase === 'reveal') runRaceAnimation(true);
-      });
-
+      el.btnRace.addEventListener('click', () => { if (state.phase === 'setup') runRaceAnimation(false); });
+      el.btnReplay.addEventListener('click', () => { if (state.phase === 'reveal') runRaceAnimation(true); });
       el.btnNext.addEventListener('click', () => {
         if (state.phase !== 'reveal') return;
         if (state.roundIdx < 4) setupRound(state.roundIdx + 1);
@@ -3234,32 +3147,39 @@
       el.btnCopyShare.addEventListener('click', copyShareText);
       el.btnPlayPractice.addEventListener('click', startPractice);
       el.btnPractice.addEventListener('click', () => {
-        if (state.mode === 'practice') loadDaily(state.dateKey);
+        if (state.mode === 'practice') loadDaily(getTodayKey());
         else startPractice();
       });
 
-      function openArchive() {
+      function openArchiveModal() {
         const [y, m] = state.dateKey.split('-').map(Number);
         state.calYear = y;
         state.calMonth = m - 1;
-        renderArchiveCalendar();
-        el.modalArchive.classList.add('open');
+        renderArchive();
+        openModal('modalArchive');
       }
 
-      el.btnArchive.addEventListener('click', openArchive);
-      el.issueBadge.addEventListener('click', openArchive);
-      el.btnPlayArchive.addEventListener('click', openArchive);
+      el.btnArchive.addEventListener('click', openArchiveModal);
+      el.issueBadge.addEventListener('click', openArchiveModal);
+      el.btnPlayArchive.addEventListener('click', openArchiveModal);
+
+      el.btnStats.addEventListener('click', () => {
+        renderStatsModal();
+        openModal('modalStats');
+      });
+
+      el.btnHelp.addEventListener('click', () => openModal('modalHelp'));
 
       el.btnCalPrev.addEventListener('click', () => {
         state.calMonth -= 1;
         if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
-        renderArchiveCalendar();
+        renderArchive();
       });
 
       el.btnCalNext.addEventListener('click', () => {
         state.calMonth += 1;
         if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; }
-        renderArchiveCalendar();
+        renderArchive();
       });
 
       el.btnUnit.addEventListener('click', () => {
@@ -3276,25 +3196,20 @@
         if (store.sound) playTick();
       });
 
-      el.btnHelp.addEventListener('click', () => el.modalHelp.classList.add('open'));
-
       document.querySelectorAll('[data-close]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.getElementById(btn.getAttribute('data-close')).classList.remove('open');
-        });
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
       });
 
-      [el.modalArchive, el.modalHelp].forEach((modal) => {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) modal.classList.remove('open');
-        });
+      [el.modalArchive, el.modalStats, el.modalHelp].forEach((m) => {
+        m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
       });
 
       window.addEventListener('keydown', (e) => {
-        if (el.modalArchive.classList.contains('open') || el.modalHelp.classList.contains('open')) {
+        if (document.querySelector('.modal-backdrop.open')) {
           if (e.key === 'Escape') {
-            el.modalArchive.classList.remove('open');
-            el.modalHelp.classList.remove('open');
+            closeModal('modalArchive');
+            closeModal('modalStats');
+            closeModal('modalHelp');
           }
           return;
         }
@@ -3303,9 +3218,7 @@
           else if (e.key === 'ArrowRight') { e.preventDefault(); nudge(e.shiftKey ? 10 : 1); }
           else if (e.key === 'Tab' && state.rounds[state.roundIdx]?.type === 'headstart') {
             e.preventDefault();
-            state.activeTarget = state.activeTarget === 'lane1' ? 'lane2' : 'lane1';
-            updateSelectionUI();
-            drawTrack();
+            selectLane(state.activeTarget === 'lane1' ? 'lane2' : 'lane1');
           } else if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             runRaceAnimation(false);
@@ -3318,23 +3231,25 @@
       });
 
       window.addEventListener('resize', () => {
-        resizeAllCanvases(true);
+        resizeTrackCanvas(true);
+        resizePhotoCanvas(true);
       });
 
       if (typeof ResizeObserver !== 'undefined') {
-        const trackObserver = new ResizeObserver(() => {
-          resizeAllCanvases(true);
+        const ro = new ResizeObserver(() => {
+          resizeTrackCanvas(true);
+          resizePhotoCanvas(true);
         });
-        trackObserver.observe(el.trackCanvas);
+        ro.observe(el.trackCanvas);
       }
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
-          resizeAllCanvases(true);
+          resizeTrackCanvas(true);
+          resizePhotoCanvas(true);
         }
       });
 
-      // Boot
       window.addEventListener('load', () => {
         preloadSVGs();
         loadDaily(getTodayKey());
