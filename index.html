@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJKXDLHT8S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PJKXDLHT8S');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJKXDLHT8S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PJKXDLHT8S');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TIE IT UP — Daily Speed-Matching Racing Game</title>
@@ -2439,7 +2439,7 @@
         const x1 = m.padL + (Math.min(state.pos1, r.trackLen) / r.trackLen) * m.trackW;
         const x2 = m.padL + (Math.min(state.pos2, r.trackLen) / r.trackLen) * m.trackW;
 
-        if (state.phase === 'racing') {
+        if (state.phase === 'racing' && state.laserAlpha === 0) {
           ctx.save();
           ctx.strokeStyle = 'rgba(255,253,249,0.55)';
           ctx.lineWidth = 2;
@@ -2467,8 +2467,9 @@
         }
 
         // 11. Contender Medallions
-        const lbl1 = `${r.lane1.short} · ${Math.round(state.pos1)}m`;
-        const lbl2 = `${r.lane2.short} · ${Math.round(state.pos2)}m`;
+        const fmtPos = (p) => (state.phase === 'reveal' && Math.abs(p - Math.round(p)) >= 0.05) ? p.toFixed(1) : String(Math.round(p));
+        const lbl1 = `${r.lane1.short} · ${fmtPos(state.pos1)}m`;
+        const lbl2 = `${r.lane2.short} · ${fmtPos(state.pos2)}m`;
         drawMedallion(ctx, x1, m.y1 - 4, '#1D4ED8', r.lane1.icon, lbl1, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w, r.type === 'catchup');
         drawMedallion(ctx, x2, m.y2 - 4, '#D97706', r.lane2.icon, lbl2, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w, r.type === 'catchup');
 
@@ -2692,39 +2693,47 @@
             state.countdownText = '';
             state.phase = 'racing';
 
-            const tEnd = Math.max(res.t1, res.t2);
-            const tTotalSim = Math.min(tEnd, res.tWin * 1.18 + 0.02);
-            const baseDurationMs = 2300;
-            const simSpeed = tTotalSim / (baseDurationMs / 1000);
+            const finishTarget = r.type === 'catchup' ? state.finishDist : r.trackLen;
+            const tWinSafe = Math.max(res.tWin, 0.001);
+            const baseDurationMs = 2150;
+            const simSpeed = tWinSafe / (baseDurationMs / 1000);
             let simT = 0;
             let lastNow = performance.now();
             let shutterFired = false;
+            let freezeElapsed = 0;
 
             function step(now) {
               const dtReal = Math.min(0.05, (now - lastNow) / 1000);
               lastNow = now;
 
-              const nearFinish = simT >= res.tWin * 0.84 && simT <= res.tWin * 1.06;
-              const timeScale = nearFinish ? 0.22 : 1.0;
-              simT += dtReal * simSpeed * timeScale;
+              if (!shutterFired) {
+                const nearFinish = simT >= res.tWin * 0.84;
+                const timeScale = nearFinish ? 0.22 : 1.0;
+                simT += dtReal * simSpeed * timeScale;
 
-              state.pos1 = Math.min(r.trackLen, state.start1 + r.lane1.v * simT);
-              state.pos2 = Math.min(r.trackLen, state.start2 + r.lane2.v * simT);
+                if (simT >= res.tWin) {
+                  simT = res.tWin;
+                  shutterFired = true;
+                  state.shutterAlpha = 0.85;
+                  state.laserAlpha = 1.0;
+                  playShutter();
+                }
 
-              if (!shutterFired && simT >= res.tWin) {
-                shutterFired = true;
-                state.shutterAlpha = 0.85;
-                state.laserAlpha = 1.0;
-                playShutter();
+                state.pos1 = Math.min(finishTarget, state.start1 + r.lane1.v * simT);
+                state.pos2 = Math.min(finishTarget, state.start2 + r.lane2.v * simT);
+              } else {
+                // Hold exact photo-finish freeze-frame while camera flash fades
+                freezeElapsed += dtReal;
+                if (state.shutterAlpha > 0) state.shutterAlpha = Math.max(0, state.shutterAlpha - dtReal * 2.6);
               }
-
-              if (state.shutterAlpha > 0) state.shutterAlpha = Math.max(0, state.shutterAlpha - dtReal * 2.4);
 
               drawTrack();
 
-              if (simT < tTotalSim) {
+              if (!shutterFired || freezeElapsed < 0.34) {
                 state.rafId = requestAnimationFrame(step);
               } else {
+                state.pos1 = Math.min(finishTarget, state.start1 + r.lane1.v * res.tWin);
+                state.pos2 = Math.min(finishTarget, state.start2 + r.lane2.v * res.tWin);
                 state.phase = 'reveal';
                 state.shutterAlpha = 0;
                 state.laserAlpha = 0.85;
