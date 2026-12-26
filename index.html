@@ -2464,7 +2464,7 @@
 
             // Clean inline tier labels tucked near the top curb of each visible slice
             const drawSliceLabel = (xStart, xEnd, text, color) => {
-              if (xEnd - xStart < 24) return;
+              if (xEnd - xStart < 20) return;
               ctx.font = '700 9px "IBM Plex Mono", monospace';
               ctx.fillStyle = color;
               ctx.textAlign = 'center';
@@ -2870,12 +2870,11 @@
       el.trackCanvas.addEventListener('pointercancel', endDrag);
 
       /* =====================================================================
-         9. 100% SYMMETRIC SCORING & 32-STEP BINARY SEARCH RARITY ZONES
+         9. TRACK-NORMALIZED SYMMETRIC SCORING & 32-STEP RARITY ZONES
          ===================================================================== */
       function scoreFromError(rErr, exactIntMatch) {
-        if (exactIntMatch || rErr <= 0.006) return 100;
-        const rAdj = rErr / (1 + 0.4 * rErr);
-        return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-3.4 * Math.pow(rAdj, 1.45)))));
+        if (exactIntMatch || rErr <= 0.005) return 100;
+        return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-5.2 * Math.pow(rErr, 1.30)))));
       }
 
       function computeScoreZones(r, s1, s2, res) {
@@ -2892,8 +2891,8 @@
 
           wrongFastMove = (sFastRaw > 0 && sSlowRaw === 0) || (sFastRaw > halfPos);
           const sFastRef = wrongFastMove ? 0 : sFastRaw;
-          const tIdeal = Math.max(0, (L - sFastRef) / vFast);
-          idealX = L - (L - sFastRef) * (vSlow / vFast);
+          const effectiveLen = Math.max(1, L - sFastRef);
+          idealX = L - effectiveLen * (vSlow / vFast);
           zoneUserMark = sSlowRaw;
           minPlay = 0;
           maxPlay = Math.round(L * 0.94);
@@ -2901,15 +2900,11 @@
           maxX = L;
 
           evalAt = (x) => {
-            const tSlow = Math.max(0, (L - x) / vSlow);
-            const rErr = Math.abs(tSlow - tIdeal) / Math.max(tIdeal, 0.0001);
+            const rErr = Math.abs(x - idealX) / effectiveLen;
             return scoreFromError(rErr, Math.abs(x - idealX) <= 0.55);
           };
         } else {
-          const vFast = Math.max(r.lane1.v, r.lane2.v);
-          const vSlow = Math.min(r.lane1.v, r.lane2.v);
           idealX = r.idealFinish;
-          const tIdeal = idealX / vFast;
           zoneUserMark = res.userMark;
           minPlay = Math.min(L - 2, Math.round(r.headStart + L * 0.05));
           maxPlay = L;
@@ -2917,9 +2912,7 @@
           maxX = L;
 
           evalAt = (x) => {
-            const tFast = Math.max(0, x / vFast);
-            const tSlow = Math.max(0, (x - r.headStart) / vSlow);
-            const rErr = Math.max(Math.abs(tFast - tSlow) / Math.max(tIdeal, 0.0001), Math.abs(x - idealX) / L);
+            const rErr = Math.abs(x - idealX) / L;
             return scoreFromError(rErr, Math.abs(x - idealX) <= 0.55);
           };
         }
@@ -3056,29 +3049,28 @@
           slowerLane = fastIs1 ? 2 : 1;
           slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
 
-          let tIdeal;
+          const effectiveLen = Math.max(1, L - sFast);
+          const idealForActualFast = L - effectiveLen * (vSlow / vFast);
+
           if ((sFast > 0 && sSlow === 0) || sFast > halfPos) {
             wrongFastMove = true;
             userMark = sSlow === 0 ? sFast : sSlow;
             userMarkLane = sSlow === 0 ? (fastIs1 ? 1 : 2) : slowerLane;
             idealMark = L * (1 - vSlow / vFast);
-            tIdeal = L / vFast;
           } else {
             userMark = sSlow;
             userMarkLane = slowerLane;
-            idealMark = L - (L - sFast) * (vSlow / vFast);
-            tIdeal = (L - sFast) / vFast;
+            idealMark = idealForActualFast;
           }
 
-          rErr = Math.abs(t1 - t2) / Math.max(tIdeal, 0.0001);
+          rErr = Math.abs(sSlow - idealForActualFast) / effectiveLen;
           idealLabel = `Ideal (${slowerShort}): +${Math.round(idealMark)} m`;
         } else {
           userMark = state.finishDist;
           idealMark = r.idealFinish;
           slowerLane = r.slowerLane;
           slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
-          const tIdeal = r.idealFinish / Math.max(r.lane1.v, r.lane2.v);
-          rErr = Math.max(Math.abs(t1 - t2) / Math.max(tIdeal, 0.0001), Math.abs(state.finishDist - r.idealFinish) / L);
+          rErr = Math.abs(state.finishDist - r.idealFinish) / L;
           idealLabel = `Ideal finish: ${Math.round(idealMark)} m`;
         }
 
