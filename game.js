@@ -585,6 +585,26 @@
     return                 { key: 'miss',   cls: 'tier-miss',   fill: '#57534E', ink: '#FFFDF9', label: 'WAY OFF',      emoji: '⬛' };
   }
 
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', eventName, params);
+    } catch (e) {}
+  }
+
+  function getAnalyticsMode() {
+    if (state.mode === 'practice') return 'practice';
+    return state.dateKey === getTodayKey() ? 'daily' : 'archive';
+  }
+
+  function getRankLabel(total) {
+    if (total >= 475) return 'OLYMPIC PHOTO JUDGE';
+    if (total >= 435) return 'CHIEF STEWARD';
+    if (total >= 375) return 'TRACK VETERAN';
+    if (total >= 290) return 'PACER';
+    return 'ROOKIE TIMER';
+  }
+
   function formatSpeed(vMs) {
     if (store.unit === 'mph') {
       const mph = vMs * 2.23694;
@@ -1692,6 +1712,7 @@
     const res = isReplay ? state.results[state.roundIdx] : computeRoundResult();
 
     if (!isReplay && !(state.shared && state.shared.active)) {
+      const hadResultAlready = Boolean(state.results[state.roundIdx]);
       state.results[state.roundIdx] = res;
       if (state.mode === 'daily') {
         store.daily[state.dateKey] = {
@@ -1699,6 +1720,30 @@
           results: state.results.slice()
         };
         saveStore();
+      }
+      if (!hadResultAlready) {
+        const gMode = getAnalyticsMode();
+        const issueParam = state.mode === 'daily' ? { issue_number: dateKeyToIssue(state.dateKey) } : {};
+        if (state.roundIdx === 0) {
+          trackEvent('game_started', { game_mode: gMode, ...issueParam });
+        }
+        trackEvent('race_played', {
+          game_mode: gMode,
+          round_number: state.roundIdx + 1,
+          round_type: r.type,
+          score: res.score,
+          tier: getTierMeta(res.score).key,
+          ...issueParam
+        });
+        if (state.roundIdx === 4) {
+          const totalScore = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
+          trackEvent('game_completed', {
+            game_mode: gMode,
+            score: totalScore,
+            rank: getRankLabel(totalScore),
+            ...issueParam
+          });
+        }
       }
     }
 
@@ -2136,12 +2181,7 @@
 
     el.finalScore.textContent = `${total} / 500`;
 
-    let rank = 'ROOKIE TIMER';
-    if (total >= 475) rank = 'OLYMPIC PHOTO JUDGE';
-    else if (total >= 435) rank = 'CHIEF STEWARD';
-    else if (total >= 375) rank = 'TRACK VETERAN';
-    else if (total >= 290) rank = 'PACER';
-    el.finalRank.textContent = rank;
+    el.finalRank.textContent = getRankLabel(total);
 
     el.statPlayed.textContent = store.stats?.played || 0;
     el.statStreak.textContent = store.stats?.streak || 0;
@@ -2193,6 +2233,11 @@
 
   function copyShareText() {
     const text = buildShareText();
+    trackEvent('share', {
+      method: 'copy_text',
+      content_type: getAnalyticsMode(),
+      item_id: state.mode === 'daily' ? String(dateKeyToIssue(state.dateKey)) : 'practice'
+    });
     const fallbackCopy = () => {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2262,6 +2307,10 @@
         btn.innerHTML = `<span class="cal-num">${d}</span><span class="cal-meta">${meta}</span>`;
         btn.addEventListener('click', () => {
           el.modalArchive.classList.remove('open');
+          trackEvent('mode_selected', {
+            game_mode: key === todayKey ? 'daily' : 'archive',
+            issue_number: issue
+          });
           loadDaily(key);
         });
       }
@@ -2393,9 +2442,13 @@
       copyShareText();
     }
   });
-  el.btnPlayPractice.addEventListener('click', startPractice);
+  el.btnPlayPractice.addEventListener('click', () => {
+    trackEvent('mode_selected', { game_mode: 'practice', source: 'scorecard' });
+    startPractice();
+  });
   el.btnArchiveToPractice.addEventListener('click', () => {
     el.modalArchive.classList.remove('open');
+    trackEvent('mode_selected', { game_mode: 'practice', source: 'archive_modal' });
     startPractice();
   });
 
@@ -2510,6 +2563,8 @@
     getTierMeta,
     getContenderSVG,
     showToast,
+    trackEvent,
+    getAnalyticsMode,
     computeRoundResultFrom,
     loadDaily,
     startPractice,

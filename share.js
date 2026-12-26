@@ -18,6 +18,8 @@
     getTierMeta,
     getContenderSVG,
     showToast,
+    trackEvent,
+    getAnalyticsMode,
     computeRoundResultFrom,
     loadDaily,
     startCustomPractice,
@@ -428,6 +430,13 @@
       return;
     }
     copyToClipboard(buildShareUrl(code), 'Link copied!');
+    if (trackEvent) {
+      trackEvent('share', {
+        method: 'copy_link',
+        content_type: getAnalyticsMode ? getAnalyticsMode() : state.mode,
+        item_id: state.mode === 'daily' ? String(dateKeyToIssue(state.dateKey)) : 'practice'
+      });
+    }
   }
 
   function cleanShareParamFromURL() {
@@ -800,6 +809,12 @@
       viewerCompletedPractice: pendingSharedChallenge?.code === shared.code ? pendingSharedChallenge.viewerCompletedPractice : false,
       viewerPracticeTotal: pendingSharedChallenge?.code === shared.code ? pendingSharedChallenge.viewerPracticeTotal : undefined
     };
+    if (trackEvent) {
+      trackEvent('shared_challenge_started', {
+        game_mode: shared.mode,
+        ...(shared.issueNum ? { issue_number: shared.issueNum } : {})
+      });
+    }
     const { mode, dateKey, rounds } = shared;
     exitSharedMode(true);
     if (mode === 'daily' && dateKey) {
@@ -879,6 +894,13 @@
       spoilerHidden: false,
       sig: roundsSignature(decoded.rounds)
     };
+    if (trackEvent) {
+      trackEvent('shared_link_opened', {
+        game_mode: decoded.mode,
+        spoiler_hidden: !alreadyPlayedDaily,
+        ...(decoded.issueNum ? { issue_number: decoded.issueNum } : {})
+      });
+    }
     showSharedScorecard();
     return true;
   }
@@ -893,6 +915,13 @@
     el.btnCopySharedLink.addEventListener('click', () => {
       if (!state.shared || !state.shared.active) return;
       copyToClipboard(buildShareUrl(state.shared.code), 'Link copied!');
+      if (trackEvent) {
+        trackEvent('share', {
+          method: 'copy_link',
+          content_type: 'shared_run',
+          item_id: state.shared.issueNum ? String(state.shared.issueNum) : 'practice'
+        });
+      }
     });
   }
   if (el.btnReplayToCard) {
