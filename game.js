@@ -8,7 +8,7 @@
   const RAW_CONTENDERS = window.RAW_CONTENDERS || [];
 
   if (!RAW_CONTENDERS.length) {
-    document.body.innerHTML = '<div style="max-width:520px;margin:48px auto;padding:20px;background:#FFFDF9;border:2px solid #181715;border-radius:10px;font-family:sans-serif;box-shadow:4px 4px 0 #181715;"><h2 style="margin-top:0;">Ready for GitHub (needs contenders.js)</h2><p>This is the full production <code>index.html</code>. Upload it into the exact same GitHub folder as <code>contenders.js</code> and refresh your live site!</p></div>';
+    document.body.innerHTML = '<div style="max-width:520px;margin:48px auto;padding:20px;background:#FFFDF9;border:2px solid #181715;border-radius:10px;font-family:sans-serif;box-shadow:4px 4px 0 #181715;"><h2 style="margin-top:0;">Ready for GitHub (needs contenders.js)</h2><p>Make sure <code>contenders.js</code> is uploaded into the exact same GitHub folder as <code>index.html</code> and <code>game.js</code>, then refresh your live site!</p></div>';
     return;
   }
 
@@ -32,7 +32,8 @@
   const CONTENDERS = RAW_CONTENDERS.map((c) => ({
     ...c,
     icon: c.id,
-    v: c.kmh / 3.6
+    v: c.kmh / 3.6,
+    minIssue: c.minIssue || 1
   }));
 
   /* =====================================================================
@@ -120,7 +121,8 @@
           ratio,
           maxTier: Math.max(a.tier, b.tier),
           minTier: Math.min(a.tier, b.tier),
-          crossCat: a.cat !== b.cat
+          crossCat: a.cat !== b.cat,
+          minIssue: Math.max(a.minIssue, b.minIssue)
         });
       }
     }
@@ -224,6 +226,7 @@
 
         for (const cooldown of [7, 5, 3, 1, 0]) {
           const candidates = ALL_VALID_PAIRS.filter((p) => {
+            if (p.minIssue > d) return false;
             if (globalUsedPairs.has(p.pairKey)) return false;
             if (dayUsedIds.has(p.a.id) || dayUsedIds.has(p.b.id)) return false;
             if (cooldown > 0) {
@@ -241,13 +244,13 @@
 
         if (!chosen) {
           const fallback = ALL_VALID_PAIRS.filter(
-            (p) => !globalUsedPairs.has(p.pairKey) && !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id)
+            (p) => p.minIssue <= d && !globalUsedPairs.has(p.pairKey) && !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id)
           );
           if (fallback.length > 0) {
             chosen = fallback[Math.floor(rng() * fallback.length)];
           } else {
             globalUsedPairs.clear();
-            const fresh = ALL_VALID_PAIRS.filter((p) => !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id));
+            const fresh = ALL_VALID_PAIRS.filter((p) => p.minIssue <= d && !dayUsedIds.has(p.a.id) && !dayUsedIds.has(p.b.id));
             chosen = fresh[Math.floor(rng() * fresh.length)];
           }
         }
