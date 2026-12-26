@@ -79,6 +79,14 @@
     return Math.floor((utc - EPOCH_UTC) / 86400000) + 1;
   }
 
+  function issueToDateKey(issueNum) {
+    const dt = new Date(EPOCH_UTC + (issueNum - 1) * 86400000);
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
   function formatIssueShort(dateKey) {
     const [y, m, d] = dateKey.split('-').map(Number);
     const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -519,7 +527,21 @@
     mStatBest: document.getElementById('mStatBest'),
     statsDistWrap: document.getElementById('statsDistWrap'),
     modalHelp: document.getElementById('modalHelp'),
-    toast: document.getElementById('toast')
+    toast: document.getElementById('toast'),
+    replayBanner: document.getElementById('replayBanner'),
+    replayBannerText: document.getElementById('replayBannerText'),
+    btnReplayToCard: document.getElementById('btnReplayToCard'),
+    btnReplayPlayOwn: document.getElementById('btnReplayPlayOwn'),
+    btnSlipBackToCard: document.getElementById('btnSlipBackToCard'),
+    sharedRunBadge: document.getElementById('sharedRunBadge'),
+    streakBar: document.getElementById('streakBar'),
+    sharedCompareBar: document.getElementById('sharedCompareBar'),
+    finalActionsNormal: document.getElementById('finalActionsNormal'),
+    finalActionsShared: document.getElementById('finalActionsShared'),
+    btnSharedPlayOwn: document.getElementById('btnSharedPlayOwn'),
+    btnWatchReplay: document.getElementById('btnWatchReplay'),
+    btnCopySharedLink: document.getElementById('btnCopySharedLink'),
+    replaySpoilerNote: document.getElementById('replaySpoilerNote')
   };
 
   const state = {
@@ -545,7 +567,9 @@
     limitTimer: null,
     toastTimer: null,
     calYear: 2026,
-    calMonth: 11
+    calMonth: 11,
+    raceToken: 0,
+    shared: null
   };
 
   function getTierMeta(score) {
@@ -585,7 +609,11 @@
      5. SESSION LOADING & ROUND SETUP
      ===================================================================== */
   function loadDaily(dateKey) {
+    if (state.shared && state.shared.active && window.TieItUpShare) {
+      window.TieItUpShare.exitSharedMode(true);
+    }
     cancelAnimationFrame(state.rafId);
+    state.raceToken++;
     state.mode = 'daily';
     state.dateKey = dateKey;
     state.rounds = getDailyMatchups(dateKeyToIssue(dateKey));
@@ -607,9 +635,31 @@
   }
 
   function startPractice() {
+    if (state.shared && state.shared.active && window.TieItUpShare) {
+      window.TieItUpShare.exitSharedMode(true);
+    }
     cancelAnimationFrame(state.rafId);
+    state.raceToken++;
     state.mode = 'practice';
     state.rounds = getPracticeSet();
+    state.results = [];
+    state.roundIdx = 0;
+    setupRound(0);
+    updateHeaderUI();
+  }
+
+  function startCustomPractice(customRounds) {
+    if (state.shared && state.shared.active && window.TieItUpShare) {
+      window.TieItUpShare.exitSharedMode(true);
+    }
+    cancelAnimationFrame(state.rafId);
+    state.raceToken++;
+    state.mode = 'practice';
+    state.rounds = customRounds.map((r) => ({
+      ...r,
+      lane1: { ...r.lane1 },
+      lane2: { ...r.lane2 }
+    }));
     state.results = [];
     state.roundIdx = 0;
     setupRound(0);
@@ -677,7 +727,14 @@
   }
 
   function updateHeaderUI() {
-    el.issueBadge.textContent = state.mode === 'daily' ? formatIssueShort(state.dateKey) : 'PRACTICE MODE';
+    const isShared = Boolean(state.shared && state.shared.active);
+    if (isShared) {
+      el.issueBadge.textContent = state.shared.mode === 'daily'
+        ? `SHARED · ${formatIssueShort(state.shared.dateKey)}`
+        : 'SHARED · PRACTICE';
+    } else {
+      el.issueBadge.textContent = state.mode === 'daily' ? formatIssueShort(state.dateKey) : 'PRACTICE MODE';
+    }
     el.btnUnit.textContent = store.unit === 'mph' ? 'mph' : 'km/h';
     el.btnSound.textContent = store.sound ? 'SFX: ON' : 'SFX: OFF';
 
@@ -692,6 +749,14 @@
       } else {
         pip.textContent = String(i + 1);
         if (i === state.roundIdx && state.phase !== 'final') pip.classList.add('current');
+      }
+      if (isShared && window.TieItUpShare) {
+        pip.classList.add('replay-clickable');
+        pip.title = `Replay Round ${i + 1}`;
+        if (state.phase !== 'final' && i === state.roundIdx) {
+          pip.classList.add('replay-active');
+        }
+        pip.addEventListener('click', () => window.TieItUpShare.playReplayRound(i));
       }
       el.roundPips.appendChild(pip);
     }
@@ -1184,9 +1249,10 @@
       ctx.fill();
       ctx.stroke();
 
+      const actorLabel = (state.shared && state.shared.active) ? 'SHARED' : 'YOU';
       const yourText = r.type === 'catchup'
-        ? `YOU · ${Math.round(res.userMark)}m`
-        : (res.wrongFastMove ? `WRONG LANE · +${Math.round(res.userMark)}m` : `YOU · +${Math.round(res.userMark)}m`);
+        ? `${actorLabel} · ${Math.round(res.userMark)}m`
+        : (res.wrongFastMove ? `WRONG LANE · +${Math.round(res.userMark)}m` : `${actorLabel} · +${Math.round(res.userMark)}m`);
       ctx.font = '700 9.5px "IBM Plex Mono", monospace';
       const yw = ctx.measureText(yourText).width + 16;
       const yx = Math.max(8, Math.min(m.w - yw - 8, gx - yw / 2));
@@ -1513,13 +1579,12 @@
     return { b60, b75, b88, b96, b100, zoneUserMark, idealX, wrongFastMove, nextTier };
   }
 
-  function computeRoundResult() {
-    const r = state.rounds[state.roundIdx];
+  function computeRoundResultFrom(r, start1Val, start2Val, finishDistVal) {
     const L = r.trackLen;
-    const finishTarget = r.type === 'catchup' ? state.finishDist : L;
+    const finishTarget = r.type === 'catchup' ? finishDistVal : L;
 
-    const t1 = Math.max(0, (finishTarget - state.start1) / r.lane1.v);
-    const t2 = Math.max(0, (finishTarget - state.start2) / r.lane2.v);
+    const t1 = Math.max(0, (finishTarget - start1Val) / r.lane1.v);
+    const t2 = Math.max(0, (finishTarget - start2Val) / r.lane2.v);
     const tWin = Math.min(t1, t2);
     const tDiff = Math.abs(t1 - t2);
 
@@ -1529,8 +1594,8 @@
       const fastIs1 = r.lane1.v >= r.lane2.v;
       const vFast = fastIs1 ? r.lane1.v : r.lane2.v;
       const vSlow = fastIs1 ? r.lane2.v : r.lane1.v;
-      const sFast = fastIs1 ? state.start1 : state.start2;
-      const sSlow = fastIs1 ? state.start2 : state.start1;
+      const sFast = fastIs1 ? start1Val : start2Val;
+      const sSlow = fastIs1 ? start2Val : start1Val;
       const halfPos = Math.floor(L * 0.5);
       slowerLane = fastIs1 ? 2 : 1;
       slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
@@ -1552,7 +1617,7 @@
 
       idealLabel = `Ideal (${slowerShort}): +${Math.round(idealMark)} m`;
     } else {
-      userMark = state.finishDist;
+      userMark = finishDistVal;
       idealMark = r.idealFinish;
       slowerLane = r.slowerLane;
       slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
@@ -1563,7 +1628,7 @@
     const exactIntMatch = !wrongFastMove && Math.abs(userMark - idealMark) <= 0.55;
     const score = scoreFromError(rErr, exactIntMatch);
 
-    const loserPosAtWin = t1 < t2 ? state.start2 + r.lane2.v * tWin : state.start1 + r.lane1.v * tWin;
+    const loserPosAtWin = t1 < t2 ? start2Val + r.lane2.v * tWin : start1Val + r.lane1.v * tWin;
     const gapMeters = Math.max(0, finishTarget - loserPosAtWin);
 
     const signedDiff = userMark - idealMark;
@@ -1579,9 +1644,9 @@
     const resultObj = {
       type: r.type,
       score,
-      start1: state.start1,
-      start2: state.start2,
-      finishDist: state.finishDist,
+      start1: start1Val,
+      start2: start2Val,
+      finishDist: finishDistVal,
       wrongFastMove,
       t1,
       t2,
@@ -1601,16 +1666,21 @@
       lane1Name: r.lane1.name,
       lane2Name: r.lane2.name
     };
-    resultObj.zones = computeScoreZones(r, state.start1, state.start2, resultObj);
+    resultObj.zones = computeScoreZones(r, start1Val, start2Val, resultObj);
     return resultObj;
   }
 
-  function runRaceAnimation(isReplay) {
+  function computeRoundResult() {
+    return computeRoundResultFrom(state.rounds[state.roundIdx], state.start1, state.start2, state.finishDist);
+  }
+
+  function runRaceAnimation(isReplay, playSfxOverride) {
     cancelAnimationFrame(state.rafId);
+    const myToken = ++state.raceToken;
     const r = state.rounds[state.roundIdx];
     const res = isReplay ? state.results[state.roundIdx] : computeRoundResult();
 
-    if (!isReplay) {
+    if (!isReplay && !(state.shared && state.shared.active)) {
       state.results[state.roundIdx] = res;
       if (state.mode === 'daily') {
         store.daily[state.dateKey] = {
@@ -1633,13 +1703,13 @@
     drawTrack();
 
     setTimeout(() => {
-      if (state.phase !== 'countdown') return;
+      if (state.raceToken !== myToken || state.phase !== 'countdown') return;
       state.countdownText = 'GO!';
       playPistol();
       drawTrack();
 
       setTimeout(() => {
-        if (state.phase !== 'countdown') return;
+        if (state.raceToken !== myToken || state.phase !== 'countdown') return;
         state.countdownText = '';
         state.phase = 'racing';
 
@@ -1653,6 +1723,7 @@
         let freezeElapsed = 0;
 
         function step(now) {
+          if (state.raceToken !== myToken) return;
           const dtReal = Math.min(0.05, (now - lastNow) / 1000);
           lastNow = now;
 
@@ -1688,7 +1759,8 @@
             state.shutterAlpha = 0;
             state.laserAlpha = 0.85;
             drawTrack();
-            showRevealSlip(res, !isReplay);
+            const shouldSfx = typeof playSfxOverride === 'boolean' ? playSfxOverride : !isReplay;
+            showRevealSlip(res, shouldSfx);
           }
         }
 
@@ -1962,7 +2034,13 @@
     el.statTime2.textContent = `Finish time: ${res.t2.toFixed(2)} s`;
 
     el.funFact.textContent = r.fact;
-    el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT ROUND →' : 'VIEW FINAL SCORECARD →';
+    if (state.shared && state.shared.active) {
+      el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT REPLAY →' : 'BACK TO SCORECARD →';
+      if (el.btnSlipBackToCard) el.btnSlipBackToCard.style.display = 'inline-flex';
+    } else {
+      el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT ROUND →' : 'VIEW FINAL SCORECARD →';
+      if (el.btnSlipBackToCard) el.btnSlipBackToCard.style.display = 'none';
+    }
 
     if (playSfx) playTierChord(res.score);
     updateHeaderUI();
@@ -2012,9 +2090,16 @@
 
   function showFinalScreen() {
     cancelAnimationFrame(state.rafId);
+    state.raceToken++;
     state.phase = 'final';
     el.gameArea.style.display = 'none';
     el.finalPanel.classList.add('show');
+    if (el.replayBanner) el.replayBanner.style.display = 'none';
+    if (el.sharedRunBadge) el.sharedRunBadge.style.display = 'none';
+    if (el.sharedCompareBar) el.sharedCompareBar.style.display = 'none';
+    if (el.streakBar) el.streakBar.style.display = 'grid';
+    if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'flex';
+    if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
 
     const total = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
 
@@ -2263,16 +2348,32 @@
   });
 
   el.btnReplay.addEventListener('click', () => {
-    if (state.phase === 'reveal') runRaceAnimation(true);
+    if (state.phase !== 'reveal') return;
+    if (state.shared && state.shared.active && window.TieItUpShare) {
+      window.TieItUpShare.playReplayRound(state.roundIdx);
+    } else {
+      runRaceAnimation(true);
+    }
   });
 
   el.btnNext.addEventListener('click', () => {
     if (state.phase !== 'reveal') return;
-    if (state.roundIdx < 4) setupRound(state.roundIdx + 1);
-    else showFinalScreen();
+    if (state.shared && state.shared.active && window.TieItUpShare) {
+      window.TieItUpShare.nextReplayRound();
+    } else if (state.roundIdx < 4) {
+      setupRound(state.roundIdx + 1);
+    } else {
+      showFinalScreen();
+    }
   });
 
-  el.btnCopyShare.addEventListener('click', copyShareText);
+  el.btnCopyShare.addEventListener('click', () => {
+    if (window.TieItUpShare && window.TieItUpShare.shareCurrentRun) {
+      window.TieItUpShare.shareCurrentRun();
+    } else {
+      copyShareText();
+    }
+  });
   el.btnPlayPractice.addEventListener('click', startPractice);
   el.btnArchiveToPractice.addEventListener('click', () => {
     el.modalArchive.classList.remove('open');
@@ -2353,8 +2454,13 @@
       }
     } else if (state.phase === 'reveal' && (e.key === ' ' || e.key === 'Enter')) {
       e.preventDefault();
-      if (state.roundIdx < 4) setupRound(state.roundIdx + 1);
-      else showFinalScreen();
+      if (state.shared && state.shared.active && window.TieItUpShare) {
+        window.TieItUpShare.nextReplayRound();
+      } else if (state.roundIdx < 4) {
+        setupRound(state.roundIdx + 1);
+      } else {
+        showFinalScreen();
+      }
     }
   });
 
@@ -2369,8 +2475,45 @@
     if (!document.hidden) resizeAllCanvases(true);
   });
 
+  window.__TIE_IT_UP__ = {
+    state,
+    el,
+    getStore: () => store,
+    CONTENDERS,
+    EPOCH_UTC,
+    getDailyMatchups,
+    trackLenForPair,
+    buildComparisonFact,
+    dateKeyToIssue,
+    issueToDateKey,
+    formatIssueShort,
+    getTodayKey,
+    getTierMeta,
+    getContenderSVG,
+    showToast,
+    computeRoundResultFrom,
+    loadDaily,
+    startPractice,
+    startCustomPractice,
+    setupRound,
+    runRaceAnimation,
+    showRevealSlip,
+    showFinalScreen,
+    updateHeaderUI,
+    updateSelectionUI,
+    drawTrack,
+    resizeAllCanvases,
+    cancelAnimation: () => {
+      cancelAnimationFrame(state.rafId);
+      state.raceToken++;
+    }
+  };
+
   window.addEventListener('load', () => {
     preloadSVGs();
+    if (window.TieItUpShare && window.TieItUpShare.initFromURL()) {
+      return;
+    }
     loadDaily(getTodayKey());
   });
 })();

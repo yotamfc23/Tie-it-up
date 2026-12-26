@@ -75,6 +75,17 @@
 
     <!-- MAIN GAMEPLAY AREA -->
     <main id="gameArea">
+      <!-- Shared Run Replay Mode Banner -->
+      <div id="replayBanner" class="replay-banner" style="display:none;">
+        <div class="replay-banner-left">
+          <span class="replay-dot" aria-hidden="true"></span>
+          <span id="replayBannerText" class="replay-banner-text">REPLAYING SHARED RUN</span>
+        </div>
+        <div class="replay-banner-actions">
+          <button id="btnReplayToCard" class="btn btn-icon">← Scorecard</button>
+          <button id="btnReplayPlayOwn" class="btn btn-icon btn-dark">Play Yourself</button>
+        </div>
+      </div>
       <div class="instruction-strip">
         <p id="instructionText" class="instruction-text">Drag the slower contender forward so both tie at the finish line.</p>
         <span id="roundTag" class="round-tag">ROUND 1 / 5</span>
@@ -181,22 +192,26 @@
           <div id="funFact" class="fun-fact"></div>
 
           <div class="slip-actions">
-            <button id="btnReplay" class="btn">Replay Finish</button>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button id="btnReplay" class="btn">Replay Finish</button>
+              <button id="btnSlipBackToCard" class="btn" style="display:none;">← Back to Scorecard</button>
+            </div>
             <button id="btnNext" class="btn btn-primary">NEXT ROUND →</button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FINAL SCORECARD -->
+    <!-- FINAL SCORECARD (Personal & Shared Run Landing View) -->
     <section id="finalPanel" class="final-panel">
       <div class="final-header">
+        <div id="sharedRunBadge" class="shared-run-badge" style="display:none;">SHARED RUN · CHALLENGE CARD</div>
         <div id="finalIssue" class="final-issue">TIE IT UP #26 · DEC 26, 2026</div>
         <div id="finalScore" class="final-score">462 / 500</div>
         <div id="finalRank" class="final-rank">CHIEF STEWARD</div>
       </div>
 
-      <div class="streak-bar">
+      <div id="streakBar" class="streak-bar">
         <div class="streak-cell">
           <div id="statPlayed" class="streak-val">0</div>
           <div class="streak-lbl">Daily Played</div>
@@ -211,12 +226,23 @@
         </div>
       </div>
 
+      <div id="sharedCompareBar" class="shared-compare-bar" style="display:none;"></div>
+
       <div id="summaryList" class="summary-list"></div>
 
-      <div class="final-actions">
-        <button id="btnCopyShare" class="btn btn-primary">COPY SHARE CARD</button>
+      <div id="finalActionsNormal" class="final-actions">
+        <button id="btnCopyShare" class="btn btn-primary">SHARE RESULT</button>
         <button id="btnPlayArchive" class="btn">Play Archive</button>
         <button id="btnPlayPractice" class="btn btn-dark">Endless Practice</button>
+      </div>
+
+      <div id="finalActionsShared" class="shared-actions-wrap" style="display:none;">
+        <div class="final-actions">
+          <button id="btnSharedPlayOwn" class="btn btn-primary">PLAY THIS ISSUE YOURSELF</button>
+          <button id="btnWatchReplay" class="btn btn-dark">▶ WATCH REPLAY</button>
+          <button id="btnCopySharedLink" class="btn">Copy Link</button>
+        </div>
+        <div id="replaySpoilerNote" class="spoiler-hint" style="display:none;">Contains spoilers for today's game</div>
       </div>
     </section>
   </div>
@@ -301,5 +327,6 @@
   <!-- External 100-Contender Roster & Custom SVGs -->
   <script src="contenders.js"></script>
   <script src="game.js"></script>
+  <script src="share.js"></script>
 </body>
 </html>

@@ -1165,3 +1165,220 @@ body {
   .control-bar { justify-content: center; }
   .btn-primary { width: 100%; }
 }
+
+/* =====================================================================
+   SHARED SCORECARD & INTERACTIVE REPLAY MODE
+   ===================================================================== */
+.replay-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  background: var(--ink);
+  color: var(--card);
+  border: var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow-sm);
+}
+
+.replay-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.replay-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tier-gold);
+  border: 1.5px solid var(--card);
+  flex-shrink: 0;
+  animation: replayPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes replayPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+.replay-banner-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.replay-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.replay-banner .btn-dark {
+  background: var(--track);
+  color: var(--card);
+  border-color: var(--card);
+}
+
+.replay-banner .btn-dark:hover:not(:disabled) {
+  background: #B84729;
+}
+
+.shared-run-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--tier-gold);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.shared-compare-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.shared-mini-pips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.shared-mini-pip {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shared-mini-pip.tier-gold   { background: var(--tier-gold); color: var(--ink); }
+.shared-mini-pip.tier-purple { background: var(--tier-purple); color: #FFFDF9; }
+.shared-mini-pip.tier-red    { background: var(--tier-red); color: #FFFDF9; }
+.shared-mini-pip.tier-blue   { background: var(--tier-blue); color: #FFFDF9; }
+.shared-mini-pip.tier-miss   { background: var(--tier-miss); color: #FFFDF9; }
+
+.shared-compare-pill {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.shared-compare-pill.ahead {
+  background: var(--tier-gold-soft);
+  color: var(--tier-gold-ink);
+  border-color: var(--tier-gold-ink);
+}
+
+.shared-compare-pill.behind {
+  background: var(--tier-blue-soft);
+  color: var(--tier-blue-ink);
+  border-color: var(--tier-blue-ink);
+}
+
+.summary-row.clickable {
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.summary-row.clickable:hover {
+  background: #FBF7EE;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-row.clickable:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.summary-right-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.summary-replay-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.summary-row.clickable:hover .summary-replay-chip {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.summary-score.tier-gold   { background: var(--tier-gold); color: var(--ink); }
+.summary-score.tier-purple { background: var(--tier-purple); color: #FFFDF9; }
+.summary-score.tier-red    { background: var(--tier-red); color: #FFFDF9; }
+.summary-score.tier-blue   { background: var(--tier-blue); color: #FFFDF9; }
+.summary-score.tier-miss   { background: var(--tier-miss); color: #FFFDF9; }
+
+.shared-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.spoiler-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.pip.replay-clickable {
+  cursor: pointer;
+}
+
+.pip.replay-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pip.replay-active {
+  outline: 2.5px solid var(--track);
+  outline-offset: 1px;
+  transform: translateY(-2px);
+}
