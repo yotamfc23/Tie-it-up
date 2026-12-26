@@ -14,7 +14,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TIE IT UP — Daily Speed-Matching Racing Game</title>
   <meta name="description" content="Give the slower contender a head start and engineer an exact tie at the finish line. 5 absurd real-world speed matchups every day." />
-  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="color-scheme" content="light dark" />
+  <meta id="metaThemeColor" name="theme-color" content="#F4EFE6" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('tie_it_up_v2');
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#141311' : '#F4EFE6');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Open Graph / Social Share Metadata -->
   <meta property="og:title" content="TIE IT UP — Daily Speed-Matching Racing Game" />
@@ -37,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="wrap">
@@ -71,6 +85,7 @@
         <button id="btnStats" class="btn btn-icon">Stats</button>
         <button id="btnUnit" class="btn btn-icon font-mono">km/h</button>
         <button id="btnSound" class="btn btn-icon" title="Toggle Sound" aria-label="Toggle Sound">SFX: ON</button>
+        <button id="btnTheme" class="btn btn-icon btn-theme" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" aria-pressed="false"></button>
         <button id="btnHelp" class="btn btn-icon font-mono" title="How to Play" aria-label="How to Play">?</button>
       </nav>
     </header>
@@ -268,7 +283,7 @@
         <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
       </div>
       <div id="calGrid" class="cal-grid"></div>
-      <div style="margin-top:14px; padding-top:12px; border-top:2px dashed #CFC8BC; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div style="margin-top:14px; padding-top:12px; border-top:2px dashed var(--divider); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <span style="font-size:12px; font-weight:600; color:var(--ink-muted);">Want unlimited non-stop matchups?</span>
         <button id="btnArchiveToPractice" class="btn btn-dark">Endless Practice →</button>
       </div>
@@ -301,25 +316,25 @@
         <h2 id="helpTitle" class="modal-title">How to Play</h2>
         <button class="btn btn-icon" data-close="modalHelp">Close</button>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
-        <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
+      <div class="help-stack">
+        <div class="help-card">
           <strong>Rounds 1–4 · Head Start</strong><br />
           Drag either contender directly on the track to give the slower one a head start so both cross the finish line at the exact same millisecond. Both stay where you place them — just keep <strong>at least one racer behind the 50% line</strong>.
         </div>
-        <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
+        <div class="help-card">
           <strong>Round 5 · Catch-Up Finish</strong><br />
           Both starting positions are locked — the faster contender starts at 0m and the slower one gets a fixed head start. <strong>Drag the checkered finish line left</strong> to the exact distance where the faster contender catches up!
         </div>
-        <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
+        <div class="help-card">
           <strong>Scoring Zones</strong><br />
           After the photo-finish flashes, 4 uniform symmetric rarity bands appear directly on the track around the ideal mark:<br />
-          • <strong style="color:#8A5A00;">96–100 · Dead Heat (Gold)</strong><br />
-          • <strong style="color:#6B21A8;">88–95 · Photo Finish (Purple)</strong><br />
-          • <strong style="color:#B91C1C;">75–87 · Sharp (Racing Red)</strong><br />
-          • <strong style="color:#1D4ED8;">60–74 · Close (Cobalt Blue)</strong><br />
-          • <strong style="color:#44403C;">&lt;60 · Way Off (Grey)</strong>
+          • <strong class="help-tier-gold">96–100 · Dead Heat (Gold)</strong><br />
+          • <strong class="help-tier-purple">88–95 · Photo Finish (Purple)</strong><br />
+          • <strong class="help-tier-red">75–87 · Sharp (Racing Red)</strong><br />
+          • <strong class="help-tier-blue">60–74 · Close (Cobalt Blue)</strong><br />
+          • <strong class="help-tier-miss">&lt;60 · Way Off (Grey)</strong>
         </div>
-        <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
+        <div class="help-card">
           <strong>Keyboard Controls</strong><br />
           Drag directly on the track, tap a lane, or use <span class="font-mono">-10 / -1 / +1 / +10</span> (or <span class="font-mono">← →</span> arrows, <span class="font-mono">Shift+Arrow</span> for 10m, <span class="font-mono">Tab</span> to switch lanes, <span class="font-mono">Space</span> to race). Up to 100 pts per round (500 total).
         </div>
@@ -331,7 +346,7 @@
 
   <!-- External 150-Contender Roster & Custom SVGs -->
   <script src="contenders.js?v=2"></script>
-  <script src="game.js?v=3"></script>
-  <script src="share.js?v=3"></script>
+  <script src="game.js?v=4"></script>
+  <script src="share.js?v=4"></script>
 </body>
 </html>

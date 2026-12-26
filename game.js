@@ -452,7 +452,9 @@
     btnStats: document.getElementById('btnStats'),
     btnUnit: document.getElementById('btnUnit'),
     btnSound: document.getElementById('btnSound'),
+    btnTheme: document.getElementById('btnTheme'),
     btnHelp: document.getElementById('btnHelp'),
+    metaThemeColor: document.getElementById('metaThemeColor'),
     gameArea: document.getElementById('gameArea'),
     instructionText: document.getElementById('instructionText'),
     roundTag: document.getElementById('roundTag'),
@@ -603,6 +605,38 @@
     if (total >= 375) return 'TRACK VETERAN';
     if (total >= 290) return 'PACER';
     return 'ROOKIE TIMER';
+  }
+
+  const THEME_ICONS = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+
+  function getResolvedTheme() {
+    if (store.theme === 'dark' || store.theme === 'light') return store.theme;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function isDarkMode() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function applyTheme(redrawCanvases = true) {
+    const theme = getResolvedTheme();
+    document.documentElement.setAttribute('data-theme', theme);
+    if (el.metaThemeColor) {
+      el.metaThemeColor.setAttribute('content', theme === 'dark' ? '#141311' : '#F4EFE6');
+    }
+    if (el.btnTheme) {
+      const dark = theme === 'dark';
+      el.btnTheme.innerHTML = dark ? THEME_ICONS.sun : THEME_ICONS.moon;
+      el.btnTheme.title = dark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      el.btnTheme.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      el.btnTheme.setAttribute('aria-pressed', String(dark));
+    }
+    if (redrawCanvases && state.rounds.length) {
+      resizeAllCanvases(true);
+    }
   }
 
   function formatSpeed(vMs) {
@@ -953,7 +987,7 @@
 
     ctx.beginPath();
     ctx.arc(x, y, r - 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFFDF9';
+    ctx.fillStyle = isDarkMode() ? '#F4EFE6' : '#FFFDF9';
     ctx.fill();
 
     const img = svgImageCache[iconKey];
@@ -1008,22 +1042,24 @@
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // 1. Infield grass
-    ctx.fillStyle = '#3B6E4C';
+    const dark = isDarkMode();
+
+    // 1. Infield grass (Daylight vs Floodlit Night Stadium)
+    ctx.fillStyle = dark ? '#234730' : '#3B6E4C';
     ctx.fillRect(0, 0, m.w, m.h);
 
     // 2. White concrete curbs
-    ctx.fillStyle = '#FFFDF9';
+    ctx.fillStyle = dark ? '#EAE4D8' : '#FFFDF9';
     ctx.fillRect(0, m.trackTop - 5, m.w, 5);
     ctx.fillRect(0, m.trackBot, m.w, 5);
     ctx.fillStyle = '#181715';
     ctx.fillRect(0, m.trackTop - 6, m.w, 1.5);
     ctx.fillRect(0, m.trackBot + 5, m.w, 1.5);
 
-    // 3. Bright Mondo terracotta clay (stays 100% pure — no dark spotlight)
-    ctx.fillStyle = '#C95233';
+    // 3. Mondo terracotta clay (stays 100% pure — no dark spotlight)
+    ctx.fillStyle = dark ? '#B8472A' : '#C95233';
     ctx.fillRect(0, m.trackTop, m.w, m.trackBot - m.trackTop);
-    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillStyle = dark ? 'rgba(0,0,0,0.11)' : 'rgba(0,0,0,0.06)';
     ctx.fillRect(0, m.trackTop + m.laneH, m.w, m.laneH);
 
     // 4. Flat Krillion Rarity Zones painted directly onto the terracotta clay (Reveal only)
@@ -1860,17 +1896,20 @@
     let spanSec = niceSpans.find(s => s >= dt * 1.22);
     if (!spanSec) spanSec = Math.ceil((dt * 1.22) / 100) * 100;
 
-    // Warm film background + lane tints
-    ctx.fillStyle = '#F7F3EA';
+    const dark = isDarkMode();
+    const stripInk = dark ? '#F5F1E8' : '#181715';
+
+    // Film background + lane tints (Light paper vs Darkroom strip)
+    ctx.fillStyle = dark ? '#1A1816' : '#F7F3EA';
     ctx.fillRect(0, rulerH, w, bodyH);
-    ctx.fillStyle = 'rgba(29,78,216,0.08)';
+    ctx.fillStyle = dark ? 'rgba(59,130,246,0.13)' : 'rgba(29,78,216,0.08)';
     ctx.fillRect(0, rulerH, w, rowH);
-    ctx.fillStyle = 'rgba(217,119,6,0.09)';
+    ctx.fillStyle = dark ? 'rgba(245,158,11,0.13)' : 'rgba(217,119,6,0.09)';
     ctx.fillRect(0, rulerH + rowH, w, rowH);
-    ctx.fillStyle = 'rgba(24,23,21,0.04)';
+    ctx.fillStyle = dark ? 'rgba(255,253,249,0.04)' : 'rgba(24,23,21,0.04)';
     ctx.fillRect(wireX, rulerH, w - wireX, bodyH);
 
-    ctx.strokeStyle = 'rgba(24,23,21,0.18)';
+    ctx.strokeStyle = dark ? 'rgba(245,241,232,0.18)' : 'rgba(24,23,21,0.18)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(0, rulerH + rowH);
@@ -1878,7 +1917,7 @@
     ctx.stroke();
 
     // Top negative time ruler
-    ctx.fillStyle = '#181715';
+    ctx.fillStyle = dark ? '#0D0C0B' : '#181715';
     ctx.fillRect(0, 0, w, rulerH);
     ctx.font = '600 9.5px "IBM Plex Mono", monospace';
     ctx.textBaseline = 'middle';
@@ -1890,7 +1929,7 @@
       const frac = i / 4;
       const tVal = frac * spanSec;
       const gx = wireX - frac * usableW;
-      ctx.strokeStyle = 'rgba(24,23,21,0.12)';
+      ctx.strokeStyle = dark ? 'rgba(245,241,232,0.12)' : 'rgba(24,23,21,0.12)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(gx, rulerH);
@@ -1930,14 +1969,14 @@
       if (wireX - trailX > 26) {
         ctx.save();
         ctx.setLineDash([4, 3]);
-        ctx.strokeStyle = '#181715';
+        ctx.strokeStyle = stripInk;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(trailX + 18, trailY);
         ctx.lineTo(wireX - 6, trailY);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#181715';
+        ctx.fillStyle = stripInk;
         ctx.beginPath();
         ctx.moveTo(wireX - 5, trailY);
         ctx.lineTo(wireX - 11, trailY - 3.5);
@@ -1955,10 +1994,15 @@
       const gW = ctx.measureText(gapText).width + 14;
       const gX = Math.max(8, Math.min(wireX - gW - 6, (trailX + wireX) / 2 - gW / 2));
       const gY = trailY - 22;
-      ctx.fillStyle = '#181715';
+      ctx.fillStyle = dark ? '#0D0C0B' : '#181715';
       ctx.beginPath();
       ctx.roundRect(gX, gY, gW, 17, 4);
       ctx.fill();
+      if (dark) {
+        ctx.strokeStyle = '#454038';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
       ctx.fillStyle = '#FFFDF9';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1990,7 +2034,7 @@
       { px: x2, py: y2, col: '#D97706', icon: r.lane2.icon, label: r.lane2.short, isWin: res.winner === 'lane2' || isDeadHeat }
     ].forEach((rc) => {
       ctx.save();
-      ctx.strokeStyle = 'rgba(24,23,21,0.22)';
+      ctx.strokeStyle = dark ? 'rgba(245,241,232,0.28)' : 'rgba(24,23,21,0.22)';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(rc.px - 20, rc.py - 5); ctx.lineTo(rc.px - 36, rc.py - 5);
@@ -2007,7 +2051,7 @@
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(rc.px, rc.py, 11.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFDF9';
+      ctx.fillStyle = dark ? '#F4EFE6' : '#FFFDF9';
       ctx.fill();
       const img = svgImageCache[rc.icon];
       if (img && img.complete) ctx.drawImage(img, rc.px - 10, rc.py - 10, 20, 20);
@@ -2015,7 +2059,7 @@
       ctx.font = '700 10px "IBM Plex Mono", monospace';
       if (rc.isWin) {
         const tag = isDeadHeat ? `TIE · ${rc.label}` : `1ST · ${rc.label}`;
-        ctx.fillStyle = '#181715';
+        ctx.fillStyle = stripInk;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         const tx = Math.min(w - ctx.measureText(tag).width - 6, rc.px + 19);
@@ -2023,7 +2067,7 @@
       } else {
         const tw = ctx.measureText(rc.label).width;
         const lx = Math.max(8, Math.min(wireX - tw - 8, rc.px - tw / 2));
-        ctx.fillStyle = '#181715';
+        ctx.fillStyle = stripInk;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(rc.label, lx, rc.py + 21);
@@ -2195,7 +2239,7 @@
       const rLabel = idx === 4 ? 'R5 CATCH-UP' : `R${idx + 1}`;
       row.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-          <span class="font-mono" style="font-size:11px; font-weight:700; color:#5C5852; white-space:nowrap;">${rLabel}</span>
+          <span class="font-mono" style="font-size:11px; font-weight:700; color:var(--ink-muted); white-space:nowrap;">${rLabel}</span>
           <span>${badge}</span>
           <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${res.lane1Name} vs ${res.lane2Name}</span>
         </div>
@@ -2491,6 +2535,28 @@
     if (store.sound) playTick();
   });
 
+  if (el.btnTheme) {
+    el.btnTheme.addEventListener('click', () => {
+      const next = getResolvedTheme() === 'dark' ? 'light' : 'dark';
+      store.theme = next;
+      saveStore();
+      applyTheme(true);
+      playTick(next === 'dark' ? 520 : 720);
+      trackEvent('theme_toggled', { theme: next });
+    });
+  }
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemThemeChange = () => {
+      if (store.theme !== 'dark' && store.theme !== 'light') {
+        applyTheme(true);
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemThemeChange);
+    else if (mq.addListener) mq.addListener(onSystemThemeChange);
+  }
+
   el.btnHelp.addEventListener('click', () => el.modalHelp.classList.add('open'));
 
   document.querySelectorAll('[data-close]').forEach((btn) => {
@@ -2583,7 +2649,10 @@
     }
   };
 
+  applyTheme(false);
+
   window.addEventListener('load', () => {
+    applyTheme(false);
     preloadSVGs();
     if (window.TieItUpShare && window.TieItUpShare.initFromURL()) {
       return;

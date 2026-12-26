@@ -633,7 +633,7 @@
       row.title = `Watch Replay of Round ${idx + 1}`;
       row.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-          <span class="font-mono" style="font-size:11px; font-weight:700; color:#5C5852; white-space:nowrap;">${rLabel}</span>
+          <span class="font-mono" style="font-size:11px; font-weight:700; color:var(--ink-muted); white-space:nowrap;">${rLabel}</span>
           <span>${tier.emoji}</span>
           <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${res.lane1Name} vs ${res.lane2Name}</span>
         </div>
