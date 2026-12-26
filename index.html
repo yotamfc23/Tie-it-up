@@ -1300,7 +1300,7 @@
             <button id="btnSelectL1" type="button" class="lane-toggle-btn active-l1">LANE 1</button>
             <button id="btnSelectL2" type="button" class="lane-toggle-btn">LANE 2</button>
           </div>
-          <span id="finishTargetPill" class="finish-target-pill" style="display:none;">FINISH LINE · 50m</span>
+          <span id="finishTargetPill" class="finish-target-pill" style="display:none;">FINISH LINE · 100m</span>
           <button id="btnStepM10" class="btn btn-step">-10</button>
           <button id="btnStepM1" class="btn btn-step">-1</button>
           <button id="btnStepP1" class="btn btn-step">+1</button>
@@ -1445,11 +1445,11 @@
         </div>
         <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
           <strong>Round 5 · Catch-Up Finish</strong><br />
-          Both starting positions are locked — the faster contender starts at 0m and the slower one gets a fixed head start. <strong>Drag the checkered finish line</strong> to the exact distance where the faster contender catches up!
+          Both starting positions are locked — the faster contender starts at 0m and the slower one gets a fixed head start. <strong>Drag the checkered finish line left</strong> to the exact distance where the faster contender catches up!
         </div>
         <div style="padding:10px 12px; border:1.5px solid #181715; border-radius:8px; background:#F4EFE6;">
           <strong>Scoring Zones</strong><br />
-          After the photo-finish flashes, 4 symmetric rarity bands appear directly on the track around the ideal mark:<br />
+          After the photo-finish flashes, 4 uniform symmetric rarity bands appear directly on the track around the ideal mark:<br />
           • <strong style="color:#8A5A00;">96–100 · Dead Heat (Gold)</strong><br />
           • <strong style="color:#6B21A8;">88–95 · Photo Finish (Purple)</strong><br />
           • <strong style="color:#B91C1C;">75–87 · Sharp (Racing Red)</strong><br />
@@ -1609,7 +1609,7 @@
       }
 
       // Build Round 5 (Catch-Up Finish): Constant speed, locked starts, draggable finish line
-      function buildCatchUpRound(pair, flip) {
+      function buildCatchUpRound(pair, flip, randVal) {
         const lane1 = flip ? { ...pair.b } : { ...pair.a };
         const lane2 = flip ? { ...pair.a } : { ...pair.b };
         const vFast = Math.max(lane1.v, lane2.v);
@@ -1617,18 +1617,23 @@
         const fasterLane = lane1.v >= lane2.v ? 1 : 2;
         const trackLen = trackLenForPair(lane1, lane2);
 
-        const targetIdeal = trackLen * 0.66;
+        // Spread the ideal catch-up distance across 36%..82% of the track so Round 5 is never predictable
+        const tRand = typeof randVal === 'number' ? randVal : Math.random();
+        const targetIdeal = trackLen * (0.36 + tRand * 0.46);
         const rawHead = targetIdeal * (vFast - vSlow) / vFast;
         const step = trackLen >= 500 ? 25 : (trackLen >= 200 ? 10 : 5);
+        const minHead = Math.max(step, Math.round((trackLen * 0.10) / step) * step);
+        const maxHead = Math.round((trackLen * 0.52) / step) * step;
         let headStart = Math.round(rawHead / step) * step;
-        headStart = Math.max(Math.round(trackLen * 0.15), Math.min(Math.round(trackLen * 0.50), headStart));
+        headStart = Math.max(minHead, Math.min(maxHead, headStart));
         let idealFinish = headStart * vFast / (vFast - vSlow);
 
-        if (idealFinish > trackLen * 0.86) {
-          headStart = Math.max(step, Math.floor((trackLen * 0.78 * (vFast - vSlow) / vFast) / step) * step);
+        // Keep idealFinish strictly inside [34%, 82%] so leaving the finish at 100% never awards free points
+        if (idealFinish > trackLen * 0.82) {
+          headStart = Math.max(step, Math.floor((trackLen * 0.80 * (vFast - vSlow) / vFast) / step) * step);
           idealFinish = headStart * vFast / (vFast - vSlow);
-        } else if (idealFinish < trackLen * 0.42) {
-          headStart = Math.min(Math.round(trackLen * 0.50), Math.ceil((trackLen * 0.52 * (vFast - vSlow) / vFast) / step) * step);
+        } else if (idealFinish < trackLen * 0.34) {
+          headStart = Math.min(maxHead, Math.ceil((trackLen * 0.40 * (vFast - vSlow) / vFast) / step) * step);
           idealFinish = headStart * vFast / (vFast - vSlow);
         }
 
@@ -1665,6 +1670,7 @@
           const rng = mulberry32(0x1337BEEF + d * 104729);
           const dayUsedIds = new Set();
 
+          // 5 curated pacing slots (R1–R4 Head Start, R5 Catch-Up Finish)
           const slotPredicates = [
             (p) => p.maxTier <= 2 && p.ratio >= 1.35 && p.ratio <= 3.0,  // R1: Warm-Up
             (p) => p.crossCat && p.minTier >= 2 && p.maxTier <= 3,       // R2: Wildcard Clash
@@ -1726,7 +1732,7 @@
                 fact: buildComparisonFact(chosen.a, chosen.b)
               });
             } else {
-              pickedRounds.push(buildCatchUpRound(chosen, flip));
+              pickedRounds.push(buildCatchUpRound(chosen, flip, rng()));
             }
           }
 
@@ -1764,14 +1770,14 @@
               fact: buildComparisonFact(chosen.a, chosen.b)
             });
           } else {
-            rounds.push(buildCatchUpRound(chosen, flip));
+            rounds.push(buildCatchUpRound(chosen, flip, Math.random()));
           }
         }
         return rounds;
       }
 
       /* =====================================================================
-         3. WEB AUDIO API SFX + TIER-MATCHED CHORD STAMPS
+         3. WEB AUDIO API SYNTHESIZED SFX (Tactile Editorial Chimes)
          ===================================================================== */
       let audioCtx = null;
       let lastTickMs = 0;
@@ -1864,58 +1870,36 @@
         });
       }
 
-      function playTone(ctx, freq, startOffset, duration, type, volume) {
-        const now = ctx.currentTime + startOffset;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(volume, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
-
-      function playTierStamp(score) {
+      function playTierChord(score) {
         const ctx = ensureAudio();
         if (!ctx) return;
-
+        const now = ctx.currentTime;
+        let notes;
         if (score >= 96) {
-          // Bright celebratory major chord pop (Gold)
-          playTone(ctx, 523.25, 0.00, 0.24, 'triangle', 0.13);
-          playTone(ctx, 659.25, 0.05, 0.28, 'triangle', 0.12);
-          playTone(ctx, 783.99, 0.10, 0.34, 'triangle', 0.13);
-          playTone(ctx, 1046.5, 0.15, 0.42, 'sine',     0.09);
+          notes = [523.25, 659.25, 783.99, 1046.5]; // Bright Gold C-major arpeggio
         } else if (score >= 88) {
-          // Crisp rising chord pop (Purple)
-          playTone(ctx, 440.00, 0.00, 0.22, 'triangle', 0.12);
-          playTone(ctx, 554.37, 0.05, 0.26, 'triangle', 0.11);
-          playTone(ctx, 659.25, 0.10, 0.32, 'triangle', 0.12);
+          notes = [440, 554.37, 659.25];            // Crisp Purple A-major triad
         } else if (score >= 75) {
-          // Punchy two-note rise (Racing Red)
-          playTone(ctx, 392.00, 0.00, 0.18, 'triangle', 0.11);
-          playTone(ctx, 493.88, 0.05, 0.24, 'triangle', 0.11);
+          notes = [392, 493.88];                    // Sharp G-B chime
         } else if (score >= 60) {
-          // Clean solid chime (Cobalt Blue)
-          playTone(ctx, 329.63, 0.00, 0.18, 'triangle', 0.10);
+          notes = [329.63];                         // Clean Blue note
         } else {
-          // Soft low thud (Miss)
-          const now = ctx.currentTime;
+          notes = [185];                            // Neutral stamp thump
+        }
+        notes.forEach((freq, idx) => {
+          const start = now + idx * 0.055;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(175, now);
-          osc.frequency.exponentialRampToValueAtTime(72, now + 0.13);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.type = score >= 75 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          if (score < 60) osc.frequency.exponentialRampToValueAtTime(95, start + 0.14);
+          gain.gain.setValueAtTime(score >= 88 ? 0.13 : 0.11, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + (score >= 96 ? 0.28 : 0.18));
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.15);
-        }
+          osc.start(start);
+          osc.stop(start + 0.30);
+        });
       }
 
       /* =====================================================================
@@ -2035,6 +2019,14 @@
         calMonth: 11
       };
 
+      function getTierMeta(score) {
+        if (score >= 96) return { key: 'gold',   cls: 'tier-gold',   fill: '#F7CA44', ink: '#181715', label: 'DEAD HEAT!', emoji: score === 100 ? '🎯' : '🟨' };
+        if (score >= 88) return { key: 'purple', cls: 'tier-purple', fill: '#9333EA', ink: '#FFFDF9', label: 'PHOTO FINISH', emoji: '🟪' };
+        if (score >= 75) return { key: 'red',    cls: 'tier-red',    fill: '#DC2626', ink: '#FFFDF9', label: 'SHARP',        emoji: '🟥' };
+        if (score >= 60) return { key: 'blue',   cls: 'tier-blue',   fill: '#2563EB', ink: '#FFFDF9', label: 'CLOSE',        emoji: '🟦' };
+        return                 { key: 'miss',   cls: 'tier-miss',   fill: '#57534E', ink: '#FFFDF9', label: 'WAY OFF',      emoji: '⬛' };
+      }
+
       function formatSpeed(vMs) {
         if (store.unit === 'mph') {
           const mph = vMs * 2.23694;
@@ -2111,7 +2103,7 @@
           state.start2 = r.start2;
           state.pos1 = r.start1;
           state.pos2 = r.start2;
-          state.finishDist = Math.round(r.headStart + (r.trackLen - r.headStart) * 0.5);
+          state.finishDist = r.trackLen; // Neutral far-right start; player must drag finish left
           state.activeTarget = 'finish';
         } else {
           state.start1 = 0;
@@ -2130,7 +2122,7 @@
         el.btnRace.disabled = false;
 
         if (r.type === 'catchup') {
-          el.instructionText.textContent = 'FINAL ROUND: Starts are locked. Drag the finish line to where they tie.';
+          el.instructionText.textContent = 'FINAL ROUND: Starts are locked. Drag the finish line left to where they tie.';
           el.roundTag.textContent = 'FINAL ROUND · 5 / 5';
           el.roundTag.classList.add('final');
           el.laneToggleGroup.style.display = 'none';
@@ -2167,11 +2159,7 @@
           const res = state.results[i];
           if (res) {
             pip.textContent = res.score;
-            if (res.score >= 96) pip.classList.add('tier-gold');
-            else if (res.score >= 88) pip.classList.add('tier-purple');
-            else if (res.score >= 75) pip.classList.add('tier-red');
-            else if (res.score >= 60) pip.classList.add('tier-blue');
-            else pip.classList.add('tier-miss');
+            pip.classList.add(getTierMeta(res.score).cls);
           } else {
             pip.textContent = String(i + 1);
             if (i === state.roundIdx && state.phase !== 'final') pip.classList.add('current');
@@ -2264,7 +2252,7 @@
       }
 
       /* =====================================================================
-         7. CANVAS METRICS & ON-TRACK KRILLION RARITY ZONES RENDERER
+         7. CANVAS METRICS & FLAT ON-TRACK RARITY ZONES RENDERER
          ===================================================================== */
       function getTrackMetrics() {
         const rect = el.trackCanvas.getBoundingClientRect();
@@ -2273,7 +2261,7 @@
         const padL = 44;
         const padR = 34;
         const trackW = Math.max(100, w - padL - padR);
-        const grassH = 28;
+        const grassH = 30;
         const trackTop = grassH + 6;
         const trackBot = h - grassH - 6;
         const laneH = (trackBot - trackTop) / 2;
@@ -2327,7 +2315,7 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(x + (isDragging ? 4 : 2), y + (isDragging ? 5 : 2), r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(24,23,21,0.34)';
+        ctx.fillStyle = 'rgba(24,23,21,0.32)';
         ctx.fill();
 
         ctx.beginPath();
@@ -2391,8 +2379,6 @@
         if (!Number.isFinite(dpr) || dpr <= 0) return;
 
         const toX = (meters) => m.padL + (Math.max(0, Math.min(r.trackLen, meters)) / r.trackLen) * m.trackW;
-        const midY = m.trackTop + m.laneH;
-        const res = state.phase === 'reveal' ? state.results[state.roundIdx] : null;
 
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2409,73 +2395,68 @@
         ctx.fillRect(0, m.trackTop - 6, m.w, 1.5);
         ctx.fillRect(0, m.trackBot + 5, m.w, 1.5);
 
-        // 3. Mondo terracotta clay
+        // 3. Bright Mondo terracotta clay (stays 100% pure — no dark spotlight)
         ctx.fillStyle = '#C95233';
         ctx.fillRect(0, m.trackTop, m.w, m.trackBot - m.trackTop);
         ctx.fillStyle = 'rgba(0,0,0,0.06)';
-        ctx.fillRect(0, midY, m.w, m.laneH);
+        ctx.fillRect(0, m.trackTop + m.laneH, m.w, m.laneH);
 
-        // 4. KRILLION-STYLE FLAT RARITY TARGET ZONES DIRECTLY ON TRACK CLAY (Reveal only)
-        if (res) {
-          const zones = res.zones || computeScoreZones(r, res.start1 ?? state.start1, res.start2 ?? state.start2, res);
-          res.zones = zones;
-          if (zones && zones.b60) {
+        // 4. Flat Krillion Rarity Zones painted directly onto the terracotta clay (Reveal only)
+        const revealRes = state.phase === 'reveal' ? state.results[state.roundIdx] : null;
+        if (revealRes) {
+          const zones = revealRes.zones || computeScoreZones(r, revealRes.start1 ?? state.start1, revealRes.start2 ?? state.start2, revealRes);
+          revealRes.zones = zones;
+
+          if (zones) {
             const trackH = m.trackBot - m.trackTop;
-            const outerL = toX(zones.b60.left);
-            const outerR = toX(zones.b60.right);
+            const x60L = toX(zones.b60.left);
+            const x60R = toX(zones.b60.right);
+            const x75L = toX(zones.b75.left);
+            const x75R = toX(zones.b75.right);
+            const x88L = toX(zones.b88.left);
+            const x88R = toX(zones.b88.right);
+            const x96L = toX(zones.b96.left);
+            const x96R = toX(zones.b96.right);
 
             ctx.save();
+            ctx.beginPath();
+            ctx.rect(m.padL, m.trackTop, m.trackW, trackH);
+            ctx.clip();
 
-            // Crisp cream-white + ink outer buffer around the 60+ boundary so Cobalt Blue separates cleanly from terracotta
-            if (outerL > m.padL + 3) {
-              ctx.fillStyle = '#FFFDF9';
-              ctx.fillRect(outerL - 3.5, m.trackTop, 3.5, trackH);
-              ctx.fillStyle = '#181715';
-              ctx.fillRect(outerL - 4.5, m.trackTop, 1.2, trackH);
-            }
-            if (outerR < m.padL + m.trackW - 3) {
-              ctx.fillStyle = '#FFFDF9';
-              ctx.fillRect(outerR, m.trackTop, 3.5, trackH);
-              ctx.fillStyle = '#181715';
-              ctx.fillRect(outerR + 3.3, m.trackTop, 1.2, trackH);
-            }
+            // 3px cream-white outer buffer separating Cobalt Blue from terracotta clay
+            ctx.fillStyle = '#FFFDF9';
+            ctx.fillRect(x60L - 3, m.trackTop, (x60R - x60L) + 6, trackH);
 
-            const paintFlatBand = (band, fillCol) => {
-              if (!band) return;
-              const xL = toX(band.left);
-              const xR = toX(band.right);
+            // 4 Flat Solid Krillion Rarity Tiers (Outer -> Inner)
+            const paintFlatBand = (xL, xR, fillColor) => {
               const bw = Math.max(2, xR - xL);
-              ctx.fillStyle = fillCol;
+              ctx.fillStyle = fillColor;
               ctx.fillRect(xL, m.trackTop, bw, trackH);
-              ctx.fillStyle = '#181715';
-              if (xL > m.padL + 1 && xL < m.padL + m.trackW - 1) ctx.fillRect(xL - 0.75, m.trackTop, 1.5, trackH);
-              if (xR > m.padL + 1 && xR < m.padL + m.trackW - 1) ctx.fillRect(xR - 0.75, m.trackTop, 1.5, trackH);
             };
 
-            // Outer-to-inner flat Krillion rarity ladder: Cobalt Blue -> Racing Red -> Royal Purple -> Trophy Gold
-            paintFlatBand(zones.b60, '#2563EB');
-            paintFlatBand(zones.b75, '#DC2626');
-            paintFlatBand(zones.b88, '#9333EA');
-            paintFlatBand(zones.b96, '#F7CA44');
+            paintFlatBand(x60L, x60R, '#2563EB'); // Cobalt Blue (60–74 Close)
+            paintFlatBand(x75L, x75R, '#DC2626'); // Racing Red (75–87 Sharp)
+            paintFlatBand(x88L, x88R, '#9333EA'); // Royal Purple (88–95 Photo)
+            paintFlatBand(x96L, x96R, '#F7CA44'); // Trophy Gold (96–100 Dead Heat)
 
-            // Subtle Lane 2 shading across the painted zones so both lanes stay clearly defined
-            ctx.fillStyle = 'rgba(0,0,0,0.06)';
-            ctx.fillRect(outerL, midY, Math.max(0, outerR - outerL), m.laneH);
+            // Crisp 1.5px ink seam lines marking every exact tier cutoff
+            ctx.fillStyle = '#181715';
+            [x60L, x60R, x75L, x75R, x88L, x88R, x96L, x96R].forEach((bx) => {
+              if (bx > m.padL + 0.5 && bx < m.padL + m.trackW - 0.5) {
+                ctx.fillRect(bx - 0.75, m.trackTop, 1.5, trackH);
+              }
+            });
 
-            // Clean inline tier labels tucked near the top curb of each visible slice
+            // Clean top-edge slice labels (only drawn where slice width has breathing room)
             const drawSliceLabel = (xStart, xEnd, text, color) => {
-              if (xEnd - xStart < 20) return;
-              ctx.font = '700 9px "IBM Plex Mono", monospace';
+              const span = xEnd - xStart;
+              if (span < 21) return;
+              ctx.font = '700 8.5px "IBM Plex Mono", monospace';
               ctx.fillStyle = color;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText(text, (xStart + xEnd) * 0.5, m.trackTop + 11);
+              ctx.fillText(text, (xStart + xEnd) / 2, m.trackTop + 10);
             };
-
-            const x60L = toX(zones.b60.left), x60R = toX(zones.b60.right);
-            const x75L = toX(zones.b75.left), x75R = toX(zones.b75.right);
-            const x88L = toX(zones.b88.left), x88R = toX(zones.b88.right);
-            const x96L = toX(zones.b96.left), x96R = toX(zones.b96.right);
 
             drawSliceLabel(x60L, x75L, '60+', '#FFFDF9');
             drawSliceLabel(x75R, x60R, '60+', '#FFFDF9');
@@ -2489,12 +2470,12 @@
           }
         }
 
-        // 5. Lane divider, start line & lane numbers
-        ctx.strokeStyle = 'rgba(255,253,249,0.88)';
+        // 5. Crisp lane divider & white starting line (painted cleanly across the zones)
+        ctx.strokeStyle = 'rgba(255,253,249,0.92)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(0, midY);
-        ctx.lineTo(m.w, midY);
+        ctx.moveTo(0, m.trackTop + m.laneH);
+        ctx.lineTo(m.w, m.trackTop + m.laneH);
         ctx.stroke();
 
         ctx.strokeStyle = '#FFFDF9';
@@ -2505,7 +2486,7 @@
         ctx.stroke();
 
         ctx.font = '800 22px "Barlow Condensed", sans-serif';
-        ctx.fillStyle = 'rgba(255,253,249,0.45)';
+        ctx.fillStyle = 'rgba(255,253,249,0.52)';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('1', m.padL - 22, m.y1);
@@ -2521,16 +2502,16 @@
           ctx.fillStyle = state.phase === 'reveal' ? 'rgba(255,253,249,0.45)' : '#FFFDF9';
           ctx.fillRect(tx - 1, m.trackTop - 10, 2, 5);
           if (state.phase !== 'reveal') {
-            ctx.fillText(`${Math.round(frac * r.trackLen)}m`, tx, 12);
+            ctx.fillText(`${Math.round(frac * r.trackLen)}m`, tx, 13);
           }
         });
 
-        // 7. 50% Fair-Start Limit hairline (Setup R1-4) or Round 5 instruction
+        // 7. Setup guidance (50% Fair-Start Limit for R1–4, Drag Finish hint for R5)
         if (r.type === 'headstart' && state.phase === 'setup') {
           const halfX = m.padL + 0.5 * m.trackW;
           ctx.save();
           ctx.setLineDash([5, 4]);
-          ctx.strokeStyle = state.limitPulse > 0 ? '#FFFDF9' : 'rgba(255,253,249,0.45)';
+          ctx.strokeStyle = state.limitPulse > 0 ? '#FFFDF9' : 'rgba(255,253,249,0.48)';
           ctx.lineWidth = state.limitPulse > 0 ? 3 : 1.5;
           ctx.beginPath();
           ctx.moveTo(halfX, m.trackTop);
@@ -2539,14 +2520,14 @@
           ctx.restore();
 
           ctx.font = '700 9.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = 'rgba(255,253,249,0.9)';
+          ctx.fillStyle = 'rgba(255,253,249,0.92)';
           ctx.textAlign = 'center';
-          ctx.fillText('50% FAIR-START LIMIT', halfX, m.h - 12);
+          ctx.fillText('50% FAIR-START LIMIT', halfX, m.h - 13);
         } else if (r.type === 'catchup' && state.phase === 'setup') {
           ctx.font = '700 9.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = 'rgba(255,253,249,0.9)';
+          ctx.fillStyle = 'rgba(255,253,249,0.92)';
           ctx.textAlign = 'center';
-          ctx.fillText('DRAG THE CHECKERED FINISH LINE TO WHERE THEY TIE', m.padL + 0.5 * m.trackW, m.h - 12);
+          ctx.fillText('DRAG THE CHECKERED FINISH LINE LEFT TO WHERE THEY TIE', m.padL + 0.5 * m.trackW, m.h - 13);
         }
 
         // 8. Checkered Finish Gate
@@ -2555,47 +2536,46 @@
 
         if (r.type === 'catchup' && state.phase === 'setup') {
           ctx.save();
-          const pillText = `◂ FINISH · ${Math.round(state.finishDist)}m ▸`;
+          const pillText = state.finishDist >= r.trackLen
+            ? `◂ DRAG FINISH · ${Math.round(state.finishDist)}m`
+            : `◂ FINISH · ${Math.round(state.finishDist)}m ▸`;
           ctx.font = '700 10px "IBM Plex Mono", monospace';
           const pillW = ctx.measureText(pillText).width + 14;
           const handleX = Math.max(8, Math.min(m.w - pillW - 8, finishX - pillW / 2));
           ctx.fillStyle = '#181715';
           ctx.beginPath();
-          ctx.roundRect(handleX, m.trackTop - 27, pillW, 20, 5);
+          ctx.roundRect(handleX, m.trackTop - 28, pillW, 20, 5);
           ctx.fill();
           ctx.fillStyle = '#F7CA44';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(pillText, handleX + pillW / 2, m.trackTop - 17);
+          ctx.fillText(pillText, handleX + pillW / 2, m.trackTop - 18);
           ctx.restore();
         }
 
-        // 9. POST-RACE UNMISTAKABLE "IDEAL" vs. "YOU" MARKERS
-        if (res) {
+        // 9. Post-Race Unmistakable IDEAL (dashed ink + diamond + bottom cream pill) vs YOU (solid beam + top tier pill)
+        if (revealRes) {
+          const res = revealRes;
           const gx = toX(res.userMark);
           const ix = toX(res.idealMark);
+          const midY = m.trackTop + m.laneH;
+          const tier = getTierMeta(res.score);
 
-          // 9a. IDEAL: crisp dashed ink center line + gold bullseye diamond on lane divider
+          // 9a. IDEAL: thin dashed ink line + center gold diamond + bottom cream-white pill
           ctx.save();
           ctx.setLineDash([5, 4]);
-          ctx.strokeStyle = 'rgba(255,253,249,0.65)';
-          ctx.lineWidth = 3.2;
-          ctx.beginPath();
-          ctx.moveTo(ix, m.trackTop);
-          ctx.lineTo(ix, m.trackBot + 2);
-          ctx.stroke();
-
           ctx.strokeStyle = '#181715';
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.moveTo(ix, m.trackTop);
-          ctx.lineTo(ix, m.trackBot + 2);
+          ctx.lineTo(ix, m.trackBot + 4);
           ctx.stroke();
           ctx.setLineDash([]);
 
+          // Center gold diamond on lane divider
           ctx.fillStyle = '#F7CA44';
           ctx.strokeStyle = '#181715';
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(ix, midY - 7);
           ctx.lineTo(ix + 7, midY);
@@ -2605,56 +2585,51 @@
           ctx.fill();
           ctx.stroke();
 
-          // Bottom grass clean cream-white IDEAL pill with gold diamond + upward ▲ pointer
+          // Upward pointer into bottom cream IDEAL pill
+          ctx.fillStyle = '#FFFDF9';
+          ctx.strokeStyle = '#181715';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(ix, m.trackBot + 3);
+          ctx.lineTo(ix - 5, m.trackBot + 9);
+          ctx.lineTo(ix + 5, m.trackBot + 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
           const idealText = r.type === 'catchup'
             ? `◆ IDEAL · ${Math.round(res.idealMark)}m`
             : `◆ IDEAL · +${Math.round(res.idealMark)}m`;
           ctx.font = '700 9.5px "IBM Plex Mono", monospace';
           const iw = ctx.measureText(idealText).width + 14;
           const ixp = Math.max(8, Math.min(m.w - iw - 8, ix - iw / 2));
-          const iyPill = m.trackBot + 8;
-
           ctx.fillStyle = '#FFFDF9';
           ctx.beginPath();
-          ctx.roundRect(ixp, iyPill, iw, 18, 4);
+          ctx.roundRect(ixp, m.trackBot + 8, iw, 18, 4);
           ctx.fill();
           ctx.strokeStyle = '#181715';
           ctx.lineWidth = 1.6;
           ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(ix, m.trackBot + 2);
-          ctx.lineTo(ix - 5.5, iyPill + 1);
-          ctx.lineTo(ix + 5.5, iyPill + 1);
-          ctx.closePath();
-          ctx.fillStyle = '#FFFDF9';
-          ctx.fill();
-          ctx.strokeStyle = '#181715';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.fillStyle = '#FFFDF9';
-          ctx.fillRect(ix - 4, iyPill, 8, 2.5);
-
           ctx.fillStyle = '#181715';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(idealText, ixp + iw / 2, iyPill + 9.5);
+          ctx.fillText(idealText, ixp + iw / 2, m.trackBot + 17.5);
           ctx.restore();
 
-          // 9b. YOU: bold solid 5px #181715 post with crisp 2px #FFFDF9 core + top pill colored in your earned Krillion rarity
+          // 9b. YOU: bold 5px solid ink post with 2px cream core + top tier-colored pill
           ctx.save();
           ctx.strokeStyle = '#181715';
           ctx.lineWidth = 5;
           ctx.beginPath();
-          ctx.moveTo(gx, m.trackTop - 2);
-          ctx.lineTo(gx, m.trackBot);
+          ctx.moveTo(gx, m.trackTop - 3);
+          ctx.lineTo(gx, m.trackBot + 1);
           ctx.stroke();
 
           ctx.strokeStyle = '#FFFDF9';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(gx, m.trackTop - 2);
-          ctx.lineTo(gx, m.trackBot);
+          ctx.moveTo(gx, m.trackTop - 3);
+          ctx.lineTo(gx, m.trackBot + 1);
           ctx.stroke();
 
           if (r.type === 'headstart' && res.userMarkLane) {
@@ -2668,79 +2643,60 @@
             ctx.stroke();
           }
 
-          const youPillBg = res.score >= 96 ? '#F7CA44' : (res.score >= 88 ? '#9333EA' : (res.score >= 75 ? '#DC2626' : (res.score >= 60 ? '#2563EB' : '#181715')));
-          const youPillText = res.score >= 96 ? '#181715' : '#FFFDF9';
-          const youPillBorder = res.score >= 96 ? '#181715' : '#FFFDF9';
+          // Downward pointer from top pill
+          ctx.fillStyle = tier.fill;
+          ctx.strokeStyle = '#181715';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(gx, m.trackTop - 2);
+          ctx.lineTo(gx - 5, m.trackTop - 9);
+          ctx.lineTo(gx + 5, m.trackTop - 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
           const yourText = r.type === 'catchup'
             ? `YOU · ${Math.round(res.userMark)}m`
             : (res.wrongFastMove ? `WRONG LANE · +${Math.round(res.userMark)}m` : `YOU · +${Math.round(res.userMark)}m`);
           ctx.font = '700 9.5px "IBM Plex Mono", monospace';
           const yw = ctx.measureText(yourText).width + 16;
           const yx = Math.max(8, Math.min(m.w - yw - 8, gx - yw / 2));
-          const yyPill = 4;
-
-          ctx.fillStyle = youPillBg;
+          ctx.fillStyle = tier.fill;
           ctx.beginPath();
-          ctx.roundRect(yx, yyPill, yw, 18, 4);
+          ctx.roundRect(yx, 4, yw, 18, 4);
           ctx.fill();
-          ctx.strokeStyle = youPillBorder;
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#FFFDF9';
+          ctx.lineWidth = 1.5;
           ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(gx, m.trackTop - 2);
-          ctx.lineTo(gx - 5.5, yyPill + 17);
-          ctx.lineTo(gx + 5.5, yyPill + 17);
-          ctx.closePath();
-          ctx.fillStyle = youPillBg;
-          ctx.fill();
-          ctx.strokeStyle = youPillBorder;
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-          ctx.fillStyle = youPillBg;
-          ctx.fillRect(gx - 4, yyPill + 15.5, 8, 2.5);
-
-          ctx.fillStyle = youPillText;
+          ctx.fillStyle = tier.ink;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(yourText, yx + yw / 2, yyPill + 9.5);
+          ctx.fillText(yourText, yx + yw / 2, 13.5);
           ctx.restore();
 
-          // 9c. Gap pill along center lane divider (smart collision guard)
-          if (!res.wrongFastMove) {
-            const isExact = res.diffMeters <= 0.55;
-            const badgeText = isExact ? 'EXACT MATCH!' : res.diffLabel;
+          // 9c. Gap badge between YOU and IDEAL on lane divider (only when separated cleanly)
+          if (!res.wrongFastMove && Math.abs(ix - gx) > 26) {
+            const diffBadge = res.diffLabel;
             ctx.save();
             ctx.font = '700 9.5px "IBM Plex Mono", monospace';
-            const dw = ctx.measureText(badgeText).width + 14;
-            let badgeCenterX = (gx + ix) * 0.5;
-            const dy = midY - 9.5;
-
-            if (Math.abs(gx - ix) < dw + 20) {
-              const dir = gx >= ix ? 1 : -1;
-              badgeCenterX = gx + dir * (dw * 0.5 + 14);
-              if (badgeCenterX + dw * 0.5 > m.w - 8 || badgeCenterX - dw * 0.5 < 8) {
-                badgeCenterX = ix - dir * (dw * 0.5 + 14);
-              }
-            }
-            const dx = Math.max(8, Math.min(m.w - dw - 8, badgeCenterX - dw * 0.5));
-
-            ctx.fillStyle = isExact ? '#F7CA44' : '#181715';
+            const dw = ctx.measureText(diffBadge).width + 14;
+            const dx = Math.max(8, Math.min(m.w - dw - 8, (gx + ix) / 2 - dw / 2));
+            ctx.fillStyle = '#181715';
             ctx.beginPath();
-            ctx.roundRect(dx, dy, dw, 19, 5);
+            ctx.roundRect(dx, midY - 10, dw, 20, 5);
             ctx.fill();
-            ctx.strokeStyle = isExact ? '#181715' : '#FFFDF9';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#FFFDF9';
+            ctx.lineWidth = 1.4;
             ctx.stroke();
-            ctx.fillStyle = isExact ? '#181715' : '#FFFDF9';
+            ctx.fillStyle = '#FFFDF9';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(badgeText, dx + dw * 0.5, dy + 10);
+            ctx.fillText(diffBadge, dx + dw / 2, midY + 0.5);
             ctx.restore();
           }
         }
 
-        // 10. Motion streaks during racing
+        // 10. Motion streaks during racing (hidden once shutter fires)
         const x1 = toX(state.pos1);
         const x2 = toX(state.pos2);
 
@@ -2757,7 +2713,7 @@
           ctx.restore();
         }
 
-        // 11. Drag alignment hairline
+        // 11. Dragging alignment hairline
         if (state.dragging === 'lane1' || state.dragging === 'lane2') {
           const dx = state.dragging === 'lane1' ? x1 : x2;
           ctx.save();
@@ -2771,10 +2727,12 @@
           ctx.restore();
         }
 
-        // 12. Contender medallions (1 decimal on reveal when fractional so track & Photo Finish match to 0.1m)
+        // 12. Contender Medallions (exact decimal precision on reveal to match Photo Finish)
         const fmtPos = (p) => (state.phase === 'reveal' && Math.abs(p - Math.round(p)) >= 0.05) ? p.toFixed(1) : String(Math.round(p));
-        drawMedallion(ctx, x1, m.y1 - 4, '#1D4ED8', r.lane1.icon, `${r.lane1.short} · ${fmtPos(state.pos1)}m`, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w, r.type === 'catchup');
-        drawMedallion(ctx, x2, m.y2 - 4, '#D97706', r.lane2.icon, `${r.lane2.short} · ${fmtPos(state.pos2)}m`, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w, r.type === 'catchup');
+        const lbl1 = `${r.lane1.short} · ${fmtPos(state.pos1)}m`;
+        const lbl2 = `${r.lane2.short} · ${fmtPos(state.pos2)}m`;
+        drawMedallion(ctx, x1, m.y1 - 4, '#1D4ED8', r.lane1.icon, lbl1, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w, r.type === 'catchup');
+        drawMedallion(ctx, x2, m.y2 - 4, '#D97706', r.lane2.icon, lbl2, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w, r.type === 'catchup');
 
         // 13. Red Photo-Finish Laser Wire
         if (state.laserAlpha > 0) {
@@ -2829,7 +2787,8 @@
         const rect = el.trackCanvas.getBoundingClientRect();
         const m = getTrackMetrics();
         const r = state.rounds[state.roundIdx];
-        return ((clientX - rect.left - m.padL) / m.trackW) * r.trackLen;
+        const x = clientX - rect.left;
+        return ((x - m.padL) / m.trackW) * r.trackLen;
       }
 
       el.trackCanvas.addEventListener('pointerdown', (e) => {
@@ -2844,7 +2803,8 @@
           state.dragging = 'finish';
           state.activeTarget = 'finish';
         } else {
-          state.dragging = y < m.trackTop + m.laneH ? 'lane1' : 'lane2';
+          const midY = m.trackTop + m.laneH;
+          state.dragging = y < midY ? 'lane1' : 'lane2';
           state.activeTarget = state.dragging;
         }
         state.lastTickStep = null;
@@ -2870,8 +2830,10 @@
       el.trackCanvas.addEventListener('pointercancel', endDrag);
 
       /* =====================================================================
-         9. TRACK-NORMALIZED SYMMETRIC SCORING & 32-STEP RARITY ZONES
+         9. UNIFORM TRACK-NORMALIZED SYMMETRIC SCORING & RACE ANIMATION
          ===================================================================== */
+      // Uniform track-normalized curve:
+      // 96+ (Gold): ±2.6% | 88+ (Purple): ±6.0% | 75+ (Red): ±11.0% | 60+ (Blue): ±17.0%
       function scoreFromError(rErr, exactIntMatch) {
         if (exactIntMatch || rErr <= 0.005) return 100;
         return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-5.2 * Math.pow(rErr, 1.30)))));
@@ -2891,8 +2853,8 @@
 
           wrongFastMove = (sFastRaw > 0 && sSlowRaw === 0) || (sFastRaw > halfPos);
           const sFastRef = wrongFastMove ? 0 : sFastRaw;
-          const effectiveLen = Math.max(1, L - sFastRef);
-          idealX = L - effectiveLen * (vSlow / vFast);
+          const span = Math.max(1, L - sFastRef);
+          idealX = L - (L - sFastRef) * (vSlow / vFast);
           zoneUserMark = sSlowRaw;
           minPlay = 0;
           maxPlay = Math.round(L * 0.94);
@@ -2900,7 +2862,7 @@
           maxX = L;
 
           evalAt = (x) => {
-            const rErr = Math.abs(x - idealX) / effectiveLen;
+            const rErr = Math.abs(x - idealX) / span;
             return scoreFromError(rErr, Math.abs(x - idealX) <= 0.55);
           };
         } else {
@@ -2955,9 +2917,8 @@
           nextTier = {
             achievedMax: true,
             pillClass: 'next-gold',
-            targetScore: 100,
-            shortText: '★ BULLSEYE · 100!',
-            longText: 'Exact Bullseye — dead center of the Gold Dead Heat zone!'
+            shortText: '★ BULLSEYE · PERFECT 100!',
+            longText: 'Bullseye — dead center of the Gold Dead Heat zone!'
           };
         } else {
           let targetScore, targetName, targetShort, pillClass, targetBand;
@@ -2966,7 +2927,7 @@
           } else if (res.score >= 88) {
             targetScore = 96; targetName = 'DEAD HEAT (96+)'; targetShort = '96+'; pillClass = 'next-gold'; targetBand = b96;
           } else if (res.score >= 75) {
-            targetScore = 88; targetName = 'PHOTO (88+)'; targetShort = '88+'; pillClass = 'next-purple'; targetBand = b88;
+            targetScore = 88; targetName = 'PHOTO FINISH (88+)'; targetShort = '88+'; pillClass = 'next-purple'; targetBand = b88;
           } else if (res.score >= 60) {
             targetScore = 75; targetName = 'SHARP (75+)'; targetShort = '75+'; pillClass = 'next-red'; targetBand = b75;
           } else {
@@ -2974,7 +2935,7 @@
           }
 
           if (wrongFastMove) {
-            let targetM = Math.max(minPlay, Math.min(maxPlay, Math.round(idealX)));
+            let targetM = Math.round(idealX);
             const cands = [Math.floor(targetBand.left), Math.ceil(targetBand.left), Math.ceil(targetBand.left) + 1, Math.round(idealX)];
             for (const c of cands) {
               const cc = Math.max(minPlay, Math.min(maxPlay, c));
@@ -2983,17 +2944,14 @@
             nextTier = {
               achievedMax: false,
               wrongFastMove: true,
-              targetScore,
-              targetShort,
-              targetMeter: targetM,
               pillClass,
-              shortText: `Give ${res.slowerShort} +${targetM}m for ${targetShort}`,
-              longText: `Faster lane was moved — keep it at 0m and put ${res.slowerShort} at +${targetM}m for ${targetName}`
+              shortText: `Put ${res.slowerShort} at +${targetM}m for ${targetShort}`,
+              longText: `Faster lane moved forward — keep it at 0m & place ${res.slowerShort} at +${targetM}m for ${targetName}`
             };
           } else {
             const userInt = Math.round(zoneUserMark);
             let bestDist = Infinity;
-            let bestMeter = Math.max(minPlay, Math.min(maxPlay, Math.round(idealX)));
+            let bestMeter = Math.round(idealX);
             const candidates = [
               Math.floor(targetBand.left) - 1, Math.floor(targetBand.left), Math.ceil(targetBand.left), Math.ceil(targetBand.left) + 1,
               Math.floor(targetBand.right) - 1, Math.floor(targetBand.right), Math.ceil(targetBand.right), Math.ceil(targetBand.right) + 1,
@@ -3015,10 +2973,7 @@
               achievedMax: false,
               wrongFastMove: false,
               gapM,
-              targetScore,
-              targetShort,
               targetMeter: bestMeter,
-              targetName,
               pillClass,
               shortText: `${gapM}m to ${targetName}`,
               longText: `${gapM}m ${dirWord} (${r.type === 'catchup' ? '' : '+'}${bestMeter}m) would reach ${targetName}`
@@ -3036,6 +2991,8 @@
 
         const t1 = Math.max(0, (finishTarget - state.start1) / r.lane1.v);
         const t2 = Math.max(0, (finishTarget - state.start2) / r.lane2.v);
+        const tWin = Math.min(t1, t2);
+        const tDiff = Math.abs(t1 - t2);
 
         let rErr, userMark, idealMark, userMarkLane = null, slowerLane = null, slowerShort = null, idealLabel = '', wrongFastMove = false;
 
@@ -3049,36 +3006,34 @@
           slowerLane = fastIs1 ? 2 : 1;
           slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
 
-          const effectiveLen = Math.max(1, L - sFast);
-          const idealForActualFast = L - effectiveLen * (vSlow / vFast);
-
           if ((sFast > 0 && sSlow === 0) || sFast > halfPos) {
             wrongFastMove = true;
             userMark = sSlow === 0 ? sFast : sSlow;
             userMarkLane = sSlow === 0 ? (fastIs1 ? 1 : 2) : slowerLane;
             idealMark = L * (1 - vSlow / vFast);
+            // Penalize moving the faster contender forward directly
+            rErr = (Math.abs(sSlow - idealMark) + sFast) / L;
           } else {
             userMark = sSlow;
             userMarkLane = slowerLane;
-            idealMark = idealForActualFast;
+            idealMark = L - (L - sFast) * (vSlow / vFast);
+            // Normalize by (L - sFast): equals L for standard sFast=0, shrinks proportionally if sFast>0
+            rErr = Math.abs(userMark - idealMark) / Math.max(1, L - sFast);
           }
 
-          rErr = Math.abs(sSlow - idealForActualFast) / effectiveLen;
           idealLabel = `Ideal (${slowerShort}): +${Math.round(idealMark)} m`;
         } else {
           userMark = state.finishDist;
           idealMark = r.idealFinish;
           slowerLane = r.slowerLane;
           slowerShort = slowerLane === 1 ? r.lane1.short : r.lane2.short;
-          rErr = Math.abs(state.finishDist - r.idealFinish) / L;
+          rErr = Math.abs(userMark - idealMark) / L;
           idealLabel = `Ideal finish: ${Math.round(idealMark)} m`;
         }
 
         const exactIntMatch = !wrongFastMove && Math.abs(userMark - idealMark) <= 0.55;
         const score = scoreFromError(rErr, exactIntMatch);
 
-        const tWin = Math.min(t1, t2);
-        const tDiff = Math.abs(t1 - t2);
         const loserPosAtWin = t1 < t2 ? state.start2 + r.lane2.v * tWin : state.start1 + r.lane1.v * tWin;
         const gapMeters = Math.max(0, finishTarget - loserPosAtWin);
 
@@ -3092,11 +3047,12 @@
 
         const signedErr = (t1 - t2) / Math.max(t1, t2, 0.001);
 
-        const res = {
+        const resultObj = {
           type: r.type,
           score,
           start1: state.start1,
           start2: state.start2,
+          finishDist: state.finishDist,
           wrongFastMove,
           t1,
           t2,
@@ -3116,13 +3072,10 @@
           lane1Name: r.lane1.name,
           lane2Name: r.lane2.name
         };
-        res.zones = computeScoreZones(r, state.start1, state.start2, res);
-        return res;
+        resultObj.zones = computeScoreZones(r, state.start1, state.start2, resultObj);
+        return resultObj;
       }
 
-      /* =====================================================================
-         10. TRUE PHOTO-FINISH FREEZE-FRAME RACE ANIMATION
-         ===================================================================== */
       function runRaceAnimation(isReplay) {
         cancelAnimationFrame(state.rafId);
         const r = state.rounds[state.roundIdx];
@@ -3140,12 +3093,13 @@
         }
 
         el.btnRace.disabled = true;
-        el.tierStrip.classList.remove('show');
         state.phase = 'countdown';
         state.pos1 = state.start1;
         state.pos2 = state.start2;
         state.shutterAlpha = 0;
         state.laserAlpha = 0;
+
+        el.tierStrip.classList.remove('show');
         state.countdownText = 'SET';
         drawTrack();
 
@@ -3161,7 +3115,9 @@
             state.phase = 'racing';
 
             const finishTarget = r.type === 'catchup' ? state.finishDist : r.trackLen;
-            const simSpeed = Math.max(res.tWin, 0.001) / 2.15;
+            const tWinSafe = Math.max(res.tWin, 0.001);
+            const baseDurationMs = 2150;
+            const simSpeed = tWinSafe / (baseDurationMs / 1000);
             let simT = 0;
             let lastNow = performance.now();
             let shutterFired = false;
@@ -3172,7 +3128,8 @@
               lastNow = now;
 
               if (!shutterFired) {
-                const timeScale = simT >= res.tWin * 0.84 ? 0.22 : 1.0;
+                const nearFinish = simT >= res.tWin * 0.84;
+                const timeScale = nearFinish ? 0.22 : 1.0;
                 simT += dtReal * simSpeed * timeScale;
 
                 if (simT >= res.tWin) {
@@ -3212,7 +3169,7 @@
       }
 
       /* =====================================================================
-         11. PHOTO FINISH STRIP & REVEAL SLIP
+         10. PHOTO FINISH STRIP & JUDGE'S REVEAL SLIP
          ===================================================================== */
       function drawPhotoStrip(res) {
         if (!res) return;
@@ -3243,7 +3200,7 @@
         const dt = res.tDiff;
         const isDeadHeat = res.winner === 'tie' || dt < 0.02;
         const niceSpans = [0.2, 0.4, 0.5, 1, 2, 4, 5, 8, 10, 15, 20, 30, 60, 120, 300, 600];
-        let spanSec = niceSpans.find((s) => s >= dt * 1.22);
+        let spanSec = niceSpans.find(s => s >= dt * 1.22);
         if (!spanSec) spanSec = Math.ceil((dt * 1.22) / 100) * 100;
 
         // Warm film background + lane tints
@@ -3291,14 +3248,14 @@
           }
         }
 
-        // Gold IDEAL TIE · 0.00s tick on finish wire
-        ctx.fillStyle = '#F7CA44';
+        // Emerald IDEAL TIE · 0.00s tick on finish wire
+        ctx.fillStyle = '#6EE7B7';
         ctx.textAlign = 'center';
         ctx.fillText('IDEAL TIE · 0.00s', Math.min(w - 56, wireX), rulerH / 2 + 0.5);
 
         // Checkered band + Red laser wire
         drawCheckeredBar(ctx, wireX, rulerH, h, 8);
-        ctx.strokeStyle = '#DC2626';
+        ctx.strokeStyle = '#D92D20';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(wireX, rulerH);
@@ -3422,16 +3379,18 @@
       function showRevealSlip(res, playSfx) {
         const r = state.rounds[state.roundIdx];
         el.controlBar.style.display = 'none';
-        el.tierStrip.classList.add('show');
         el.revealPanel.classList.add('show');
         resizeAllCanvases(true);
 
         el.stripTitleLabel.textContent = (res.winner === 'tie' || res.tDiff < 0.02) ? 'PHOTO FINISH · DEAD HEAT!' : 'PHOTO FINISH · AT THE WIRE';
         el.stripClockLabel.textContent = `WINNING TIME · ${res.tWin.toFixed(2)} s`;
 
+        drawPhotoStrip(res);
+
+        // Compact Rarity Legend + Next Scoring Group Callout
         const zones = res.zones || computeScoreZones(r, res.start1 ?? state.start1, res.start2 ?? state.start2, res);
         res.zones = zones;
-
+        el.tierStrip.classList.add('show');
         el.legGold.classList.toggle('active-tier', res.score >= 96);
         el.legPurple.classList.toggle('active-tier', res.score >= 88 && res.score < 96);
         el.legRed.classList.toggle('active-tier', res.score >= 75 && res.score < 88);
@@ -3448,24 +3407,11 @@
           el.slipNextTier.style.display = 'none';
         }
 
-        // Solid tactile verdict stamp matching Krillion rarity ladder
+        // Solid tactile verdict stamp (Krillion rarity palette)
+        const tier = getTierMeta(res.score);
         el.stampScore.textContent = res.score;
-        if (res.score >= 96) {
-          el.stampVerdict.textContent = 'DEAD HEAT!';
-          el.stampBadge.className = 'stamp-badge tier-gold';
-        } else if (res.score >= 88) {
-          el.stampVerdict.textContent = 'PHOTO FINISH';
-          el.stampBadge.className = 'stamp-badge tier-purple';
-        } else if (res.score >= 75) {
-          el.stampVerdict.textContent = 'SHARP!';
-          el.stampBadge.className = 'stamp-badge tier-red';
-        } else if (res.score >= 60) {
-          el.stampVerdict.textContent = 'CLOSE';
-          el.stampBadge.className = 'stamp-badge tier-blue';
-        } else {
-          el.stampVerdict.textContent = 'WAY OFF';
-          el.stampBadge.className = 'stamp-badge tier-miss';
-        }
+        el.stampVerdict.textContent = tier.label;
+        el.stampBadge.className = `stamp-badge ${tier.cls}`;
 
         if (res.winner === 'tie' || res.tDiff < 0.02) {
           el.slipHeadline.textContent = `Exact tie between ${r.lane1.name} & ${r.lane2.name}!`;
@@ -3489,10 +3435,10 @@
         el.funFact.textContent = r.fact;
         el.btnNext.textContent = state.roundIdx < 4 ? 'NEXT ROUND →' : 'VIEW FINAL SCORECARD →';
 
-        if (playSfx) playTierStamp(res.score);
+        if (playSfx) playTierChord(res.score);
         updateHeaderUI();
 
-        // Double-frame redraw guard against browser layout/backing-store invalidation
+        // Double-frame redraw guard against Chrome layout/backing-store invalidation
         requestAnimationFrame(() => {
           resizeAllCanvases(true);
           requestAnimationFrame(() => {
@@ -3502,17 +3448,8 @@
       }
 
       /* =====================================================================
-         12. FINAL SCORECARD, STATS & SHARE CARD
+         11. FINAL SCORECARD, STATS & SHARE CARD
          ===================================================================== */
-      function tierEmoji(score) {
-        if (score === 100) return '🎯';
-        if (score >= 96) return '🟨';
-        if (score >= 88) return '🟪';
-        if (score >= 75) return '🟥';
-        if (score >= 60) return '🟦';
-        return '⬛';
-      }
-
       function recomputeDailyStats() {
         const completedKeys = Object.keys(store.daily).filter((k) => store.daily[k] && store.daily[k].completed);
         const played = completedKeys.length;
@@ -3585,7 +3522,7 @@
         state.results.forEach((res, idx) => {
           const row = document.createElement('div');
           row.className = 'summary-row';
-          const badge = tierEmoji(res.score);
+          const badge = getTierMeta(res.score).emoji;
           const rLabel = idx === 4 ? 'R5 CATCH-UP' : `R${idx + 1}`;
           row.innerHTML = `
             <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -3608,7 +3545,7 @@
           : `TIE IT UP (Practice) — ${total}/500`;
 
         const lines = state.results.map((res, idx) => {
-          const sq = tierEmoji(res.score);
+          const sq = getTierMeta(res.score).emoji;
           const slot = res.score >= 96
             ? 2
             : Math.max(0, Math.min(4, Math.round(2 + Math.max(-1, Math.min(1, res.signedErr || 0)) * 2)));
@@ -3623,30 +3560,29 @@
 
       function copyShareText() {
         const text = buildShareText();
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        if (ok) {
-          showToast('Share card copied!');
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast('Share card copied!'))
-            .catch(() => showToast('Copy failed.'));
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast(ok ? 'Share card copied!' : 'Copy failed.');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Share card copied!')).catch(fallbackCopy);
         } else {
-          showToast('Copy failed.');
+          fallbackCopy();
         }
       }
 
       /* =====================================================================
-         13. ARCHIVE CALENDAR & STATS MODALS
+         12. ARCHIVE CALENDAR & STATS MODALS
          ===================================================================== */
       function renderArchiveCalendar() {
         const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
@@ -3681,10 +3617,10 @@
             let meta = `#${issue}`;
             if (rec && rec.completed) {
               meta = `${rec.total}`;
-              if (rec.total >= 450) btn.classList.add('done-gold');
-              else if (rec.total >= 400) btn.classList.add('done-purple');
-              else if (rec.total >= 340) btn.classList.add('done-red');
-              else if (rec.total >= 260) btn.classList.add('done-blue');
+              if (rec.total >= 475) btn.classList.add('done-gold');
+              else if (rec.total >= 435) btn.classList.add('done-purple');
+              else if (rec.total >= 375) btn.classList.add('done-red');
+              else if (rec.total >= 300) btn.classList.add('done-blue');
               else btn.classList.add('done-miss');
             } else if (rec && rec.results && rec.results.length > 0) {
               meta = `${rec.results.length}/5`;
@@ -3715,11 +3651,11 @@
         el.mStatBest.textContent = store.stats.bestScore || 0;
 
         const buckets = [
-          { label: '450–500', min: 450, max: 500, count: 0, color: '#F7CA44', textCol: '#181715' },
-          { label: '400–449', min: 400, max: 449, count: 0, color: '#9333EA', textCol: '#FFFDF9' },
-          { label: '340–399', min: 340, max: 399, count: 0, color: '#DC2626', textCol: '#FFFDF9' },
-          { label: '260–339', min: 260, max: 339, count: 0, color: '#2563EB', textCol: '#FFFDF9' },
-          { label: '0–259',   min: 0,   max: 259, count: 0, color: '#57534E', textCol: '#FFFDF9' }
+          { label: '475–500', min: 475, max: 500, count: 0, color: '#F7CA44', text: '#181715' },
+          { label: '435–474', min: 435, max: 474, count: 0, color: '#9333EA', text: '#FFFDF9' },
+          { label: '375–434', min: 375, max: 434, count: 0, color: '#DC2626', text: '#FFFDF9' },
+          { label: '300–374', min: 300, max: 374, count: 0, color: '#2563EB', text: '#FFFDF9' },
+          { label: '0–299',   min: 0,   max: 299, count: 0, color: '#57534E', text: '#FFFDF9' }
         ];
 
         Object.values(store.daily).forEach((rec) => {
@@ -3736,7 +3672,7 @@
             <div class="dist-row">
               <span class="dist-label">${b.label}</span>
               <div class="dist-track">
-                <div class="dist-fill" style="width:${b.count ? pct : 8}%; background:${b.color}; color:${b.textCol};">${b.count}</div>
+                <div class="dist-fill" style="width:${b.count ? pct : 8}%; background:${b.color}; color:${b.text};">${b.count}</div>
               </div>
             </div>
           `;
@@ -3746,7 +3682,7 @@
       }
 
       /* =====================================================================
-         14. EVENT LISTENERS & KEYBOARD SHORTCUTS
+         13. EVENT LISTENERS & KEYBOARD SHORTCUTS
          ===================================================================== */
       function nudge(delta) {
         if (state.phase !== 'setup') return;
@@ -3783,7 +3719,7 @@
         if (state.phase !== 'setup') return;
         const r = state.rounds[state.roundIdx];
         if (r.type === 'catchup') {
-          state.finishDist = Math.round(r.headStart + (r.trackLen - r.headStart) * 0.5);
+          state.finishDist = r.trackLen;
         } else {
           state.start1 = 0; state.start2 = 0;
           state.pos1 = 0; state.pos2 = 0;
