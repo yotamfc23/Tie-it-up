@@ -1382,3 +1382,60 @@ body {
   outline-offset: 1px;
   transform: translateY(-2px);
 }
+
+/* Spoiler Shield on Unplayed Shared Links */
+.spoiler-shield {
+  text-align: center;
+  padding: 20px 16px;
+  margin-bottom: 12px;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.spoiler-shield-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.spoiler-shield-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.05;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.spoiler-shield-desc {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 440px;
+  margin: 0 auto 16px;
+}
+
+.spoiler-shield-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spoiler-shield-note {
+  margin-top: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}

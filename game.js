@@ -541,7 +541,9 @@
     btnSharedPlayOwn: document.getElementById('btnSharedPlayOwn'),
     btnWatchReplay: document.getElementById('btnWatchReplay'),
     btnCopySharedLink: document.getElementById('btnCopySharedLink'),
-    replaySpoilerNote: document.getElementById('replaySpoilerNote')
+    replaySpoilerNote: document.getElementById('replaySpoilerNote'),
+    spoilerShield: document.getElementById('spoilerShield'),
+    btnComparePending: document.getElementById('btnComparePending')
   };
 
   const state = {
@@ -738,25 +740,31 @@
     el.btnUnit.textContent = store.unit === 'mph' ? 'mph' : 'km/h';
     el.btnSound.textContent = store.sound ? 'SFX: ON' : 'SFX: OFF';
 
+    const isSpoilerLocked = Boolean(isShared && state.shared.spoilerHidden);
+
     el.roundPips.innerHTML = '';
     for (let i = 0; i < 5; i++) {
       const pip = document.createElement('div');
       pip.className = 'pip';
-      const res = state.results[i];
-      if (res) {
-        pip.textContent = res.score;
-        pip.classList.add(getTierMeta(res.score).cls);
-      } else {
+      if (isSpoilerLocked) {
         pip.textContent = String(i + 1);
-        if (i === state.roundIdx && state.phase !== 'final') pip.classList.add('current');
-      }
-      if (isShared && window.TieItUpShare) {
-        pip.classList.add('replay-clickable');
-        pip.title = `Replay Round ${i + 1}`;
-        if (state.phase !== 'final' && i === state.roundIdx) {
-          pip.classList.add('replay-active');
+      } else {
+        const res = state.results[i];
+        if (res) {
+          pip.textContent = res.score;
+          pip.classList.add(getTierMeta(res.score).cls);
+        } else {
+          pip.textContent = String(i + 1);
+          if (i === state.roundIdx && state.phase !== 'final') pip.classList.add('current');
         }
-        pip.addEventListener('click', () => window.TieItUpShare.playReplayRound(i));
+        if (isShared && window.TieItUpShare) {
+          pip.classList.add('replay-clickable');
+          pip.title = `Replay Round ${i + 1}`;
+          if (state.phase !== 'final' && i === state.roundIdx) {
+            pip.classList.add('replay-active');
+          }
+          pip.addEventListener('click', () => window.TieItUpShare.playReplayRound(i));
+        }
       }
       el.roundPips.appendChild(pip);
     }
@@ -2096,7 +2104,11 @@
     el.finalPanel.classList.add('show');
     if (el.replayBanner) el.replayBanner.style.display = 'none';
     if (el.sharedRunBadge) el.sharedRunBadge.style.display = 'none';
+    if (el.spoilerShield) el.spoilerShield.style.display = 'none';
     if (el.sharedCompareBar) el.sharedCompareBar.style.display = 'none';
+    if (el.finalScore) el.finalScore.style.display = 'block';
+    if (el.finalRank) el.finalRank.style.display = 'inline-block';
+    if (el.summaryList) el.summaryList.style.display = 'flex';
     if (el.streakBar) el.streakBar.style.display = 'grid';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'flex';
     if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
@@ -2148,6 +2160,10 @@
       `;
       el.summaryList.appendChild(row);
     });
+
+    if (window.TieItUpShare && window.TieItUpShare.updatePendingCompareButton) {
+      window.TieItUpShare.updatePendingCompareButton();
+    }
 
     updateHeaderUI();
   }

@@ -14,7 +14,6 @@
     buildComparisonFact,
     dateKeyToIssue,
     issueToDateKey,
-    formatIssueShort,
     getTodayKey,
     getTierMeta,
     getContenderSVG,
@@ -34,6 +33,7 @@
   const FALLBACK_ORIGIN = 'https://tieitup.fun/';
 
   let replayPreviewTimer = null;
+  let pendingSharedChallenge = null;
 
   /* =====================================================================
      1. BIT-PACKER, CRC-8, XOR SCRAMBLER & BASE64URL CODEC
@@ -388,7 +388,7 @@
   }
 
   /* =====================================================================
-     2. CLEAN SHARE MESSAGE, CLIPBOARD & NATIVE SHARE SHEET
+     2. LINK-ONLY SHARE COPY
      ===================================================================== */
   function buildShareUrl(code) {
     if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
@@ -396,17 +396,6 @@
       return `${base}?r=${code}`;
     }
     return `${FALLBACK_ORIGIN}?r=${code}`;
-  }
-
-  function buildShareMessage(mode, dateKey, results, code) {
-    const total = results.reduce((sum, res) => sum + (res ? res.score : 0), 0);
-    const rank = getRankMeta(total);
-    const header = mode === 'daily'
-      ? `TIE IT UP #${dateKeyToIssue(dateKey)} — ${total}/500 (${rank.title})`
-      : `TIE IT UP (Practice) — ${total}/500 (${rank.title})`;
-    const squares = results.map((res) => getTierMeta(res ? res.score : 0).emoji).join(' ');
-    const url = buildShareUrl(code);
-    return `${header}\n${squares}\n${url}`;
   }
 
   function copyToClipboard(text, toastMsg) {
@@ -432,36 +421,13 @@
     }
   }
 
-  function isMobileSharePreferred() {
-    if (!navigator.share) return false;
-    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const uaMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-    return coarse || uaMobile;
-  }
-
-  function triggerShare(mode, dateKey, rounds, results) {
-    const code = encodeRun(mode, dateKey, rounds, results);
+  function shareCurrentRun() {
+    const code = encodeRun(state.mode, state.dateKey, state.rounds, state.results);
     if (!code) {
       showToast('Could not generate share link.');
       return;
     }
-    const message = buildShareMessage(mode, dateKey, results, code);
-
-    if (isMobileSharePreferred()) {
-      navigator.share({
-        title: 'TIE IT UP',
-        text: message
-      }).catch((err) => {
-        if (err && err.name === 'AbortError') return;
-        copyToClipboard(message, 'Share link copied!');
-      });
-    } else {
-      copyToClipboard(message, 'Share link copied!');
-    }
-  }
-
-  function shareCurrentRun() {
-    triggerShare(state.mode, state.dateKey, state.rounds, state.results);
+    copyToClipboard(buildShareUrl(code), 'Link copied!');
   }
 
   function cleanShareParamFromURL() {
@@ -476,7 +442,7 @@
   }
 
   /* =====================================================================
-     3. SHARED SCORECARD LANDING VIEW
+     3. SHARED SCORECARD LANDING VIEW & SPOILER SHIELD
      ===================================================================== */
   function cancelReplayTimers() {
     if (replayPreviewTimer) {
@@ -489,6 +455,23 @@
   function formatIssueLong(dateKey) {
     const [y, m, d] = dateKey.split('-').map(Number);
     return `TIE IT UP #${dateKeyToIssue(dateKey)} · ${MONTHS[m - 1]} ${d}, ${y}`;
+  }
+
+  function roundsSignature(rounds) {
+    if (!Array.isArray(rounds) || rounds.length < 5) return '';
+    return rounds.map((r) => `${r.lane1?.id}:${r.lane2?.id}:${r.headStart || 0}`).join('|');
+  }
+
+  function hasViewerCompletedShared(shared) {
+    if (!shared) return false;
+    if (shared.mode === 'daily' && shared.dateKey) {
+      const rec = getStore().daily[shared.dateKey];
+      return Boolean(rec && rec.completed);
+    }
+    if (shared.mode === 'practice' && pendingSharedChallenge && pendingSharedChallenge.code === shared.code) {
+      return Boolean(pendingSharedChallenge.viewerCompletedPractice);
+    }
+    return false;
   }
 
   function showSharedScorecard() {
@@ -506,7 +489,7 @@
     if (el.replayBanner) el.replayBanner.style.display = 'none';
     el.finalPanel.classList.add('show');
 
-    // Toggle Shared vs Personal scorecard elements
+    // Toggle shared header badge & hide personal streak bar / normal actions
     if (el.sharedRunBadge) {
       el.sharedRunBadge.textContent = shared.mode === 'daily'
         ? 'SHARED RUN · CHALLENGE CARD'
@@ -515,20 +498,79 @@
     }
     if (el.streakBar) el.streakBar.style.display = 'none';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'none';
-    if (el.finalActionsShared) el.finalActionsShared.style.display = 'flex';
 
     el.finalIssue.textContent = shared.mode === 'daily'
       ? formatIssueLong(shared.dateKey)
       : 'TIE IT UP · ENDLESS PRACTICE';
-    el.finalScore.textContent = `${shared.total} / 500`;
-    el.finalRank.textContent = shared.rankUpper;
 
-    // Personal comparison / visual rarity bar
     const store = getStore();
     const ownDaily = (shared.mode === 'daily' && shared.dateKey) ? store.daily[shared.dateKey] : null;
-    const ownCompleted = Boolean(ownDaily && ownDaily.completed);
-    const ownInProgress = Boolean(ownDaily && !ownDaily.completed && Array.isArray(ownDaily.results) && ownDaily.results.length > 0);
+    const ownCompleted = hasViewerCompletedShared(shared);
+    const ownInProgress = Boolean(shared.mode === 'daily' && ownDaily && !ownDaily.completed && Array.isArray(ownDaily.results) && ownDaily.results.length > 0);
 
+    // If the viewer has NOT completed this issue/set yet and hasn't clicked Reveal, show the Spoiler Shield
+    if (shared.spoilerHidden && !ownCompleted) {
+      if (el.finalScore) el.finalScore.style.display = 'none';
+      if (el.finalRank) el.finalRank.style.display = 'none';
+      if (el.sharedCompareBar) el.sharedCompareBar.style.display = 'none';
+      if (el.summaryList) el.summaryList.style.display = 'none';
+      if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
+
+      if (el.spoilerShield) {
+        const isDaily = shared.mode === 'daily';
+        const isToday = isDaily && shared.dateKey === getTodayKey();
+        const titleText = isDaily
+          ? (isToday ? "PLAY TODAY'S GAME FIRST?" : `PLAY ISSUE #${shared.issueNum} FIRST?`)
+          : 'PLAY THIS PRACTICE SET FIRST?';
+        const descText = isDaily
+          ? `Someone shared their Issue #${shared.issueNum} run with you. Their score, matchups, and replay are hidden so you can play without spoilers.`
+          : 'Someone shared a 5-round practice run with you. Their score, matchups, and replay are hidden so you can play it spoiler-free first.';
+        const playBtnText = isDaily
+          ? (ownInProgress ? `CONTINUE ISSUE #${shared.issueNum}` : `PLAY ISSUE #${shared.issueNum} YOURSELF`)
+          : 'PLAY THIS SET YOURSELF';
+
+        el.spoilerShield.innerHTML = `
+          <div class="spoiler-shield-tag">SPOILER PROTECTION ACTIVE</div>
+          <h3 class="spoiler-shield-title">${titleText}</h3>
+          <p class="spoiler-shield-desc">${descText}</p>
+          <div class="spoiler-shield-actions">
+            <button id="btnShieldPlay" class="btn btn-primary">${playBtnText}</button>
+            <button id="btnShieldReveal" class="btn btn-dark">REVEAL RESULT &amp; REPLAY</button>
+          </div>
+          <div class="spoiler-shield-note">Revealing shows their score, all 5 matchups, and how they played.</div>
+        `;
+        el.spoilerShield.style.display = 'block';
+
+        const btnShieldPlay = document.getElementById('btnShieldPlay');
+        const btnShieldReveal = document.getElementById('btnShieldReveal');
+        if (btnShieldPlay) btnShieldPlay.addEventListener('click', playSharedIssueYourself);
+        if (btnShieldReveal) {
+          btnShieldReveal.addEventListener('click', () => {
+            state.shared.spoilerHidden = false;
+            showSharedScorecard();
+          });
+        }
+      }
+
+      updateHeaderUI();
+      return;
+    }
+
+    // Revealed state (either viewer already played it, or explicitly clicked Reveal)
+    shared.spoilerHidden = false;
+    if (el.spoilerShield) el.spoilerShield.style.display = 'none';
+    if (el.finalScore) {
+      el.finalScore.textContent = `${shared.total} / 500`;
+      el.finalScore.style.display = 'block';
+    }
+    if (el.finalRank) {
+      el.finalRank.textContent = shared.rankUpper;
+      el.finalRank.style.display = 'inline-block';
+    }
+    if (el.summaryList) el.summaryList.style.display = 'flex';
+    if (el.finalActionsShared) el.finalActionsShared.style.display = 'flex';
+
+    // Personal comparison / visual rarity bar
     if (el.sharedCompareBar) {
       const miniPipsHtml = shared.results.map((res, idx) => {
         const tier = getTierMeta(res.score);
@@ -551,6 +593,16 @@
           rightPillHtml = `<span class="shared-compare-pill">YOUR RUN: ${ownDaily.results.length}/5 DONE</span>`;
         } else {
           rightPillHtml = `<span class="shared-compare-pill">UNPLAYED BY YOU</span>`;
+        }
+      } else if (pendingSharedChallenge && pendingSharedChallenge.code === shared.code && typeof pendingSharedChallenge.viewerPracticeTotal === 'number') {
+        const ownTotal = pendingSharedChallenge.viewerPracticeTotal;
+        const diff = ownTotal - shared.total;
+        if (diff > 0) {
+          rightPillHtml = `<span class="shared-compare-pill ahead">YOUR SCORE: ${ownTotal} (+${diff} AHEAD)</span>`;
+        } else if (diff < 0) {
+          rightPillHtml = `<span class="shared-compare-pill behind">YOUR SCORE: ${ownTotal} (${Math.abs(diff)} BEHIND)</span>`;
+        } else {
+          rightPillHtml = `<span class="shared-compare-pill ahead">YOUR SCORE: ${ownTotal} (EXACT TIE!)</span>`;
         }
       } else {
         rightPillHtml = `<span class="shared-compare-pill">5-ROUND PRACTICE SET</span>`;
@@ -610,8 +662,8 @@
       if (shared.mode === 'daily' && !ownCompleted) {
         const isToday = shared.dateKey === getTodayKey();
         el.replaySpoilerNote.textContent = isToday
-          ? "Watch Replay contains spoilers for today's game."
-          : `Watch Replay contains spoilers for Issue #${shared.issueNum}.`;
+          ? "Watch Replay shows exact placements & answers for today's game."
+          : `Watch Replay shows exact placements & answers for Issue #${shared.issueNum}.`;
         el.replaySpoilerNote.style.display = 'block';
       } else {
         el.replaySpoilerNote.style.display = 'none';
@@ -646,6 +698,7 @@
     const shared = state.shared;
     if (!shared || !shared.active) return;
 
+    shared.spoilerHidden = false;
     cancelReplayTimers();
 
     const safeIdx = Math.max(0, Math.min(4, idx));
@@ -724,7 +777,11 @@
     if (el.replayBanner) el.replayBanner.style.display = 'none';
     if (el.btnSlipBackToCard) el.btnSlipBackToCard.style.display = 'none';
     if (el.sharedRunBadge) el.sharedRunBadge.style.display = 'none';
+    if (el.spoilerShield) el.spoilerShield.style.display = 'none';
     if (el.sharedCompareBar) el.sharedCompareBar.style.display = 'none';
+    if (el.finalScore) el.finalScore.style.display = 'block';
+    if (el.finalRank) el.finalRank.style.display = 'inline-block';
+    if (el.summaryList) el.summaryList.style.display = 'flex';
     if (el.streakBar) el.streakBar.style.display = 'grid';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'flex';
     if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
@@ -734,6 +791,15 @@
   function playSharedIssueYourself() {
     const shared = state.shared;
     if (!shared || !shared.active) return;
+    // Remember this shared challenge for the current session so the player can compare right after finishing
+    pendingSharedChallenge = {
+      ...shared,
+      active: false,
+      spoilerHidden: false,
+      sig: roundsSignature(shared.rounds),
+      viewerCompletedPractice: pendingSharedChallenge?.code === shared.code ? pendingSharedChallenge.viewerCompletedPractice : false,
+      viewerPracticeTotal: pendingSharedChallenge?.code === shared.code ? pendingSharedChallenge.viewerPracticeTotal : undefined
+    };
     const { mode, dateKey, rounds } = shared;
     exitSharedMode(true);
     if (mode === 'daily' && dateKey) {
@@ -741,6 +807,42 @@
     } else {
       startCustomPractice(rounds);
     }
+  }
+
+  function updatePendingCompareButton() {
+    if (!el.btnComparePending) return;
+    if (!pendingSharedChallenge || (state.shared && state.shared.active)) {
+      el.btnComparePending.style.display = 'none';
+      return;
+    }
+
+    const isMatchingDaily = pendingSharedChallenge.mode === 'daily'
+      && state.mode === 'daily'
+      && state.dateKey === pendingSharedChallenge.dateKey;
+    const isMatchingPractice = pendingSharedChallenge.mode === 'practice'
+      && state.mode === 'practice'
+      && roundsSignature(state.rounds) === pendingSharedChallenge.sig;
+
+    if (isMatchingDaily || isMatchingPractice) {
+      if (isMatchingPractice) {
+        pendingSharedChallenge.viewerCompletedPractice = true;
+        pendingSharedChallenge.viewerPracticeTotal = state.results.reduce((s, x) => s + (x ? x.score : 0), 0);
+      }
+      el.btnComparePending.textContent = `View Shared Run (${pendingSharedChallenge.total}/500)`;
+      el.btnComparePending.style.display = 'inline-flex';
+    } else {
+      el.btnComparePending.style.display = 'none';
+    }
+  }
+
+  function reopenPendingChallenge() {
+    if (!pendingSharedChallenge) return;
+    state.shared = {
+      ...pendingSharedChallenge,
+      active: true,
+      spoilerHidden: false
+    };
+    showSharedScorecard();
   }
 
   /* =====================================================================
@@ -762,9 +864,20 @@
       return false;
     }
 
+    const alreadyPlayedDaily = decoded.mode === 'daily'
+      && decoded.dateKey
+      && Boolean(getStore().daily[decoded.dateKey]?.completed);
+
     state.shared = {
       active: true,
+      spoilerHidden: !alreadyPlayedDaily,
       ...decoded
+    };
+    pendingSharedChallenge = {
+      ...decoded,
+      active: false,
+      spoilerHidden: false,
+      sig: roundsSignature(decoded.rounds)
     };
     showSharedScorecard();
     return true;
@@ -779,13 +892,7 @@
   if (el.btnCopySharedLink) {
     el.btnCopySharedLink.addEventListener('click', () => {
       if (!state.shared || !state.shared.active) return;
-      const msg = buildShareMessage(
-        state.shared.mode,
-        state.shared.dateKey,
-        state.shared.results,
-        state.shared.code
-      );
-      copyToClipboard(msg, 'Share link copied!');
+      copyToClipboard(buildShareUrl(state.shared.code), 'Link copied!');
     });
   }
   if (el.btnReplayToCard) {
@@ -797,6 +904,9 @@
   if (el.btnReplayPlayOwn) {
     el.btnReplayPlayOwn.addEventListener('click', playSharedIssueYourself);
   }
+  if (el.btnComparePending) {
+    el.btnComparePending.addEventListener('click', reopenPendingChallenge);
+  }
 
   window.TieItUpShare = {
     encodeRun,
@@ -807,6 +917,7 @@
     playReplayRound,
     nextReplayRound,
     playSharedIssueYourself,
-    exitSharedMode
+    exitSharedMode,
+    updatePendingCompareButton
   };
 })();
