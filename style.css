@@ -1559,3 +1559,174 @@ body {
 .help-tier-red    { color: var(--tier-red-ink); }
 .help-tier-blue   { color: var(--tier-blue-ink); }
 .help-tier-miss   { color: var(--tier-miss-ink); }
+
+/* =====================================================================
+   IMMERSION & JUICE UPDATE (Stamp Slam, Sheen, Sparks, Cascade, Confetti)
+   ===================================================================== */
+.stamp-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.stamp-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.stamp-badge.rolling {
+  border-color: var(--line);
+  color: var(--banner-ink);
+  background: var(--banner-bg);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-2deg);
+  animation: none;
+}
+
+.stamp-badge.rolling .stamp-verdict {
+  opacity: 0.72;
+}
+
+.stamp-badge.slam {
+  animation: stampSlam 0.36s cubic-bezier(0.2, 1.35, 0.36, 1) both;
+}
+
+@keyframes stampSlam {
+  0%   { transform: rotate(-5deg) scale(1.26); }
+  52%  { transform: rotate(-2.5deg) scale(0.94); }
+  78%  { transform: rotate(-3.2deg) scale(1.04); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+
+.stamp-badge.has-sheen::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -80%;
+  width: 55%;
+  height: 170%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 253, 249, 0.58) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: stampSheen 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+@keyframes stampSheen {
+  0%   { left: -80%; opacity: 0.95; }
+  100% { left: 145%; opacity: 0; }
+}
+
+.stamp-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1px solid #181715;
+  pointer-events: none;
+  z-index: 6;
+  animation: sparkFly 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0) scale(1.1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0.25) rotate(var(--sr));
+  }
+}
+
+.track-shell.impact-shake {
+  animation: trackImpact 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes trackImpact {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-2px, 1.5px); }
+  45%      { transform: translate(2px, -1.5px); }
+  70%      { transform: translate(-1.5px, 1px); }
+}
+
+/* Final Scorecard Cascade, Rank Slam & Personal Best */
+.final-rank-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.final-rank.rank-slam {
+  animation: rankSlam 0.36s cubic-bezier(0.2, 1.35, 0.36, 1) both;
+}
+
+@keyframes rankSlam {
+  0%   { opacity: 0; transform: scale(1.32) rotate(-2deg); }
+  60%  { opacity: 1; transform: scale(0.95) rotate(0.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.final-pb-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 2px solid var(--shadow-color);
+  background: var(--tier-gold);
+  color: var(--ink-on-gold);
+  box-shadow: var(--shadow-sm);
+  animation: pbPop 0.42s cubic-bezier(0.2, 1.35, 0.36, 1) both;
+}
+
+@keyframes pbPop {
+  0%   { opacity: 0; transform: scale(0.7) rotate(-4deg); }
+  65%  { opacity: 1; transform: scale(1.08) rotate(1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.summary-row.cascade-pending {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.summary-row.cascade-in {
+  animation: rowCascadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rowCascadeIn {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.celebrate-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-badge.slam,
+  .stamp-badge.has-sheen::after,
+  .stamp-spark,
+  .track-shell.impact-shake,
+  .final-rank.rank-slam,
+  .final-pb-badge,
+  .summary-row.cascade-in {
+    animation: none !important;
+  }
+  .summary-row.cascade-pending {
+    opacity: 1;
+    transform: none;
+  }
+}

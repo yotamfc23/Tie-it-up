@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div class="wrap">
@@ -138,7 +138,7 @@
       </section>
 
       <!-- Mondo Terracotta Track Canvas + Compact Flat Rarity Legend Strip -->
-      <section class="track-shell">
+      <section id="trackShell" class="track-shell">
         <div id="limitPill" class="limit-pill">Keep at least one racer behind 50%</div>
         <canvas id="trackCanvas"></canvas>
         <div id="tierStrip" class="tier-strip" aria-label="Rarity scoring zones legend">
@@ -182,9 +182,11 @@
 
         <div class="judge-slip">
           <div class="slip-top">
-            <div id="stampBadge" class="stamp-badge">
-              <span id="stampScore" class="stamp-score">98</span>
-              <span id="stampVerdict" class="stamp-verdict">DEAD HEAT!</span>
+            <div id="stampWrap" class="stamp-wrap">
+              <div id="stampBadge" class="stamp-badge">
+                <span id="stampScore" class="stamp-score">98</span>
+                <span id="stampVerdict" class="stamp-verdict">DEAD HEAT!</span>
+              </div>
             </div>
             <div class="slip-headline-box">
               <h3 id="slipHeadline" class="slip-headline">Hippo edged out Olympic Swimmer!</h3>
@@ -225,7 +227,10 @@
         <div id="sharedRunBadge" class="shared-run-badge" style="display:none;">SHARED RUN · CHALLENGE CARD</div>
         <div id="finalIssue" class="final-issue">TIE IT UP #26 · DEC 26, 2026</div>
         <div id="finalScore" class="final-score">462 / 500</div>
-        <div id="finalRank" class="final-rank">CHIEF STEWARD</div>
+        <div class="final-rank-row">
+          <div id="finalRank" class="final-rank">CHIEF STEWARD</div>
+          <div id="finalPbBadge" class="final-pb-badge" style="display:none;">★ NEW PERSONAL BEST!</div>
+        </div>
       </div>
 
       <div id="streakBar" class="streak-bar">
@@ -342,11 +347,12 @@
     </div>
   </div>
 
+  <canvas id="celebrateCanvas" class="celebrate-canvas" aria-hidden="true"></canvas>
   <div id="toast" class="toast">Share card copied!</div>
 
   <!-- External 150-Contender Roster & Custom SVGs -->
   <script src="contenders.js?v=2"></script>
-  <script src="game.js?v=4"></script>
-  <script src="share.js?v=4"></script>
+  <script src="game.js?v=5"></script>
+  <script src="share.js?v=5"></script>
 </body>
 </html>

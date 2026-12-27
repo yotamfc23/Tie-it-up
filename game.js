@@ -317,129 +317,275 @@
   }
 
   /* =====================================================================
-     3. WEB AUDIO API SYNTHESIZED SFX (Tactile Editorial Chimes)
+     3. WEB AUDIO API SYNTHESIZED SFX (Tactile Minimal Studio Audio)
      ===================================================================== */
   let audioCtx = null;
+  let audioOut = null;
   let lastTickMs = 0;
 
   function ensureAudio() {
     if (!store.sound) return null;
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+      if (AC) {
+        audioCtx = new AC();
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 12;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.14;
+        const master = audioCtx.createGain();
+        master.gain.value = 0.85;
+        master.connect(comp);
+        comp.connect(audioCtx.destination);
+        audioOut = master;
+      }
     }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
 
-  function playTick(pitch = 660) {
+  function triggerHaptic(pattern) {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(pattern); } catch (e) {}
+    }
+  }
+
+  function playWoodblock(freq, vol = 0.12, dur = 0.055, startOffset = 0) {
     const ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioOut) return;
+    const now = ctx.currentTime + startOffset;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(3400, freq * 3.8), now);
+    filter.connect(audioOut);
+
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.86, now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(filter);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+
+    // Subtle hollow wood overtone
+    const ov = ctx.createOscillator();
+    const og = ctx.createGain();
+    ov.type = 'triangle';
+    ov.frequency.setValueAtTime(freq * 2.55, now);
+    og.gain.setValueAtTime(0.0001, now);
+    og.gain.linearRampToValueAtTime(vol * 0.22, now + 0.002);
+    og.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.45);
+    ov.connect(og);
+    og.connect(filter);
+    ov.start(now);
+    ov.stop(now + dur * 0.55);
+  }
+
+  function playRhodesNote(freq, startOffset, vol, dur) {
+    const ctx = ensureAudio();
+    if (!ctx || !audioOut) return;
+    const now = ctx.currentTime + startOffset;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2400, now);
+    filter.frequency.exponentialRampToValueAtTime(950, now + dur);
+    filter.connect(audioOut);
+
+    const osc1 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(vol, now + 0.007);
+    g1.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc1.connect(g1);
+    g1.connect(filter);
+    osc1.start(now);
+    osc1.stop(now + dur + 0.02);
+
+    // Warm Rhodes tine harmonic
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2, now);
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(vol * 0.24, now + 0.004);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(0.14, dur * 0.45));
+    osc2.connect(g2);
+    g2.connect(filter);
+    osc2.start(now);
+    osc2.stop(now + Math.min(0.16, dur * 0.5));
+  }
+
+  function playTick(pitch = 640) {
     const nowMs = performance.now();
     if (nowMs - lastTickMs < 28) return;
     lastTickMs = nowMs;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(pitch, now);
-    osc.frequency.exponentialRampToValueAtTime(pitch * 0.52, now + 0.025);
-    gain.gain.setValueAtTime(0.055, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.03);
+    playWoodblock(pitch, 0.065, 0.032, 0);
   }
 
   function playBump() {
     const ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioOut) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const g = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(150, now);
-    osc.frequency.exponentialRampToValueAtTime(65, now + 0.09);
-    gain.gain.setValueAtTime(0.16, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(155, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + 0.085);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+    osc.connect(g);
+    g.connect(audioOut);
     osc.start(now);
     osc.stop(now + 0.1);
   }
 
+  function playCountdownSet() {
+    playWoodblock(523.25, 0.14, 0.065, 0);
+  }
+
   function playPistol() {
+    // Tactile Minimal: crisp higher hollow woodblock + warm low pulse (no harsh static)
+    playWoodblock(783.99, 0.18, 0.085, 0);
     const ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioOut) return;
     const now = ctx.currentTime;
-    const bufSize = Math.floor(ctx.sampleRate * 0.16);
-    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+    const sub = ctx.createOscillator();
+    const sg = ctx.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(135, now);
+    sub.frequency.exponentialRampToValueAtTime(56, now + 0.11);
+    sg.gain.setValueAtTime(0.16, now);
+    sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+    sub.connect(sg);
+    sg.connect(audioOut);
+    sub.start(now);
+    sub.stop(now + 0.13);
+    triggerHaptic(12);
+  }
+
+  function playSprintTick(progress, slowTension) {
+    const ctx = ensureAudio();
+    if (!ctx || !audioOut) return;
+    const now = ctx.currentTime;
+    if (slowTension) {
+      // Muffled felt-mallet heartbeat thud during close photo-finish slow-mo
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(84, now + 0.075);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+      osc.connect(g);
+      g.connect(audioOut);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } else {
+      // Soft felt-mallet rhythmic speed tick
+      const freq = 340 + progress * 155;
+      playWoodblock(freq, 0.052, 0.038, 0);
     }
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 1150;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.28, now);
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    src.start(now);
   }
 
   function playShutter() {
+    // Ultra-crisp 12ms mechanical DSLR shutter click-clack (zero hiss)
     const ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioOut) return;
     const now = ctx.currentTime;
-    [0, 0.05].forEach((d, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(idx === 0 ? 1250 : 840, now + d);
-      gain.gain.setValueAtTime(0.07, now + d);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + d + 0.032);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + d);
-      osc.stop(now + d + 0.036);
+    [0, 0.036].forEach((offset, idx) => {
+      const t0 = now + offset;
+      const len = Math.floor(ctx.sampleRate * 0.012);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.0028));
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = idx === 0 ? 2900 : 1950;
+      bp.Q.value = 1.6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(idx === 0 ? 0.24 : 0.17, t0);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(audioOut);
+      src.start(t0);
     });
+    triggerHaptic(10);
+  }
+
+  const PENTATONIC_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98];
+  function playRollTick(ratio) {
+    const idx = Math.max(0, Math.min(PENTATONIC_SCALE.length - 1, Math.floor(ratio * PENTATONIC_SCALE.length)));
+    playWoodblock(PENTATONIC_SCALE[idx], 0.062, 0.036, 0);
   }
 
   function playTierChord(score) {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    let notes;
-    if (score >= 96) {
-      notes = [523.25, 659.25, 783.99, 1046.5]; // Bright Gold C-major arpeggio
+    if (score >= 100) {
+      // Perfect 100: shimmering Rhodes major-9th stadium cascade
+      [261.63, 329.63, 392.0, 493.88, 587.33, 783.99, 1046.5].forEach((f, i) => {
+        playRhodesNote(f, i * 0.048, 0.13, 0.56);
+      });
+    } else if (score >= 96) {
+      // Gold Dead Heat: warm Rhodes major-9th arpeggio
+      [261.63, 329.63, 392.0, 493.88, 587.33].forEach((f, i) => {
+        playRhodesNote(f, i * 0.052, 0.13, 0.48);
+      });
     } else if (score >= 88) {
-      notes = [440, 554.37, 659.25];            // Crisp Purple A-major triad
+      // Purple Photo Finish: lush Rhodes major-7th triad
+      [329.63, 415.30, 493.88, 622.25].forEach((f, i) => {
+        playRhodesNote(f, i * 0.052, 0.12, 0.40);
+      });
     } else if (score >= 75) {
-      notes = [392, 493.88];                    // Sharp G-B chime
+      // Red Sharp: crisp warm triad
+      [293.66, 369.99, 440.0].forEach((f, i) => {
+        playRhodesNote(f, i * 0.05, 0.115, 0.30);
+      });
     } else if (score >= 60) {
-      notes = [329.63];                         // Clean Blue note
+      // Blue Close: clean two-note Rhodes interval
+      [261.63, 392.0].forEach((f, i) => {
+        playRhodesNote(f, i * 0.055, 0.11, 0.25);
+      });
     } else {
-      notes = [185];                            // Neutral stamp thump
+      // Way Off: dry comedic low woodblock thump
+      playWoodblock(185, 0.15, 0.08, 0);
+      playWoodblock(138, 0.13, 0.095, 0.065);
     }
-    notes.forEach((freq, idx) => {
-      const start = now + idx * 0.055;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = score >= 75 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-      if (score < 60) osc.frequency.exponentialRampToValueAtTime(95, start + 0.14);
-      gain.gain.setValueAtTime(score >= 88 ? 0.13 : 0.11, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + (score >= 96 ? 0.28 : 0.18));
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.30);
-    });
+  }
+
+  function playCascadeTick(idx) {
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+    playWoodblock(notes[idx % notes.length], 0.075, 0.042, 0);
+  }
+
+  function playFinalFanfare(total, isNewPB) {
+    if (isNewPB || total >= 475) {
+      [261.63, 329.63, 392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
+        playRhodesNote(f, i * 0.055, 0.125, 0.58);
+      });
+    } else if (total >= 435) {
+      [261.63, 329.63, 392.0, 523.25].forEach((f, i) => {
+        playRhodesNote(f, i * 0.055, 0.12, 0.44);
+      });
+    } else {
+      [261.63, 329.63, 392.0].forEach((f, i) => {
+        playRhodesNote(f, i * 0.05, 0.10, 0.32);
+      });
+    }
   }
 
   /* =====================================================================
@@ -469,6 +615,7 @@
     subLane1: document.getElementById('subLane1'),
     subLane2: document.getElementById('subLane2'),
     limitPill: document.getElementById('limitPill'),
+    trackShell: document.getElementById('trackShell'),
     trackCanvas: document.getElementById('trackCanvas'),
     tierStrip: document.getElementById('tierStrip'),
     legGold: document.getElementById('legGold'),
@@ -492,6 +639,7 @@
     stripTitleLabel: document.getElementById('stripTitleLabel'),
     stripClockLabel: document.getElementById('stripClockLabel'),
     photoCanvas: document.getElementById('photoCanvas'),
+    stampWrap: document.getElementById('stampWrap'),
     stampBadge: document.getElementById('stampBadge'),
     stampScore: document.getElementById('stampScore'),
     stampVerdict: document.getElementById('stampVerdict'),
@@ -511,6 +659,8 @@
     finalIssue: document.getElementById('finalIssue'),
     finalScore: document.getElementById('finalScore'),
     finalRank: document.getElementById('finalRank'),
+    finalPbBadge: document.getElementById('finalPbBadge'),
+    celebrateCanvas: document.getElementById('celebrateCanvas'),
     statPlayed: document.getElementById('statPlayed'),
     statStreak: document.getElementById('statStreak'),
     statBest: document.getElementById('statBest'),
@@ -576,7 +726,19 @@
     calYear: 2026,
     calMonth: 11,
     raceToken: 0,
-    shared: null
+    shared: null,
+    raceElapsed: 0,
+    inSlowMo: false,
+    dustPuffs: [],
+    confetti: [],
+    flashBulbs: [],
+    zoneUnfold: 1,
+    zoneFlashAlpha: 0,
+    revealRafId: null,
+    finalRafId: null,
+    finalTimers: [],
+    celebrateRafId: null,
+    celebrateParticles: []
   };
 
   function getTierMeta(score) {
@@ -667,11 +829,174 @@
   /* =====================================================================
      5. SESSION LOADING & ROUND SETUP
      ===================================================================== */
+  function stopAllAnimations() {
+    cancelAnimationFrame(state.rafId);
+    cancelAnimationFrame(state.revealRafId);
+    cancelAnimationFrame(state.finalRafId);
+    cancelAnimationFrame(state.celebrateRafId);
+    state.rafId = null;
+    state.revealRafId = null;
+    state.finalRafId = null;
+    state.celebrateRafId = null;
+    if (state.finalTimers.length) {
+      state.finalTimers.forEach((tid) => clearTimeout(tid));
+      state.finalTimers = [];
+    }
+    state.dustPuffs = [];
+    state.confetti = [];
+    state.flashBulbs = [];
+    state.celebrateParticles = [];
+    if (el.celebrateCanvas) el.celebrateCanvas.style.display = 'none';
+    if (el.trackShell) el.trackShell.classList.remove('impact-shake');
+    if (el.stampWrap) {
+      el.stampWrap.querySelectorAll('.stamp-spark').forEach((n) => n.remove());
+    }
+  }
+
+  function spawnStampSparks(score) {
+    if (!el.stampWrap || score < 88) return;
+    el.stampWrap.querySelectorAll('.stamp-spark').forEach((n) => n.remove());
+    const colors = score >= 96
+      ? ['#F7CA44', '#FFFDF9', '#FDE047', '#C95233']
+      : ['#9333EA', '#D8B4FE', '#FFFDF9', '#F7CA44'];
+    const count = score === 100 ? 14 : (score >= 96 ? 12 : 8);
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'stamp-spark';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 34 + Math.random() * 24;
+      sp.style.setProperty('--sx', `${Math.cos(angle) * dist}px`);
+      sp.style.setProperty('--sy', `${Math.sin(angle) * dist}px`);
+      sp.style.setProperty('--sr', `${Math.round((Math.random() - 0.5) * 220)}deg`);
+      sp.style.background = colors[i % colors.length];
+      el.stampWrap.appendChild(sp);
+      setTimeout(() => sp.remove(), 600);
+    }
+  }
+
+  function spawnTrackConfetti(finishX, trackTop, trackBot, isBullseye) {
+    const colors = isBullseye
+      ? ['#F7CA44', '#FFFDF9', '#FDE047', '#C95233', '#9333EA', '#2563EB']
+      : ['#F7CA44', '#FFFDF9', '#FDE047', '#D97706', '#C95233'];
+    const count = isBullseye ? 58 : 34;
+    const midY = (trackTop + trackBot) * 0.5;
+    for (let i = 0; i < count; i++) {
+      const ang = -Math.PI * 0.92 + Math.random() * (Math.PI * 0.84);
+      const spd = 115 + Math.random() * 210;
+      state.confetti.push({
+        x: finishX + (Math.random() - 0.5) * 14,
+        y: midY + (Math.random() - 0.5) * (trackBot - trackTop) * 0.65,
+        vx: Math.cos(ang) * spd - (Math.random() * 55),
+        vy: Math.sin(ang) * spd - 45,
+        w: 5 + Math.random() * 4,
+        h: 3 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 12,
+        color: colors[i % colors.length],
+        life: 1.0,
+        decay: 0.42 + Math.random() * 0.25
+      });
+    }
+  }
+
+  function spawnStadiumFlashBulbs(finishX, m) {
+    const spots = [
+      { x: finishX - 28, y: m.trackTop - 14, delay: 0 },
+      { x: finishX + 12, y: m.trackBot + 16, delay: 0.08 },
+      { x: finishX - 64, y: m.trackBot + 14, delay: 0.15 },
+      { x: finishX - 10, y: m.trackTop - 16, delay: 0.22 },
+      { x: finishX - 96, y: m.trackTop - 12, delay: 0.29 }
+    ];
+    spots.forEach((s) => {
+      state.flashBulbs.push({
+        x: Math.max(18, Math.min(m.w - 18, s.x)),
+        y: s.y,
+        delay: s.delay,
+        age: 0,
+        dur: 0.26
+      });
+    });
+  }
+
+  function launchScorecardConfetti(isBig) {
+    const cvs = el.celebrateCanvas;
+    if (!cvs) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cancelAnimationFrame(state.celebrateRafId);
+    cvs.style.display = 'block';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    cvs.width = Math.round(w * dpr);
+    cvs.height = Math.round(h * dpr);
+    const ctx = cvs.getContext('2d');
+
+    const colors = ['#F7CA44', '#FFFDF9', '#C95233', '#9333EA', '#2563EB', '#DC2626'];
+    const count = isBig ? 90 : 54;
+    state.celebrateParticles = [];
+    for (let i = 0; i < count; i++) {
+      const fromLeft = i % 2 === 0;
+      state.celebrateParticles.push({
+        x: fromLeft ? w * (0.15 + Math.random() * 0.25) : w * (0.6 + Math.random() * 0.25),
+        y: -10 - Math.random() * 60,
+        vx: (Math.random() - 0.5) * 210,
+        vy: 140 + Math.random() * 240,
+        w: 6 + Math.random() * 5,
+        h: 4 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[i % colors.length],
+        alpha: 1
+      });
+    }
+
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      let alive = 0;
+      for (const p of state.celebrateParticles) {
+        p.vy += 320 * dt;
+        p.vx *= (1 - 0.6 * dt);
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vrot * dt;
+        if (p.y > h * 0.72) p.alpha = Math.max(0, p.alpha - dt * 1.4);
+        if (p.y < h + 30 && p.alpha > 0.02) {
+          alive++;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.strokeStyle = '#181715';
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+
+      if (alive > 0) {
+        state.celebrateRafId = requestAnimationFrame(tick);
+      } else {
+        state.celebrateRafId = null;
+        cvs.style.display = 'none';
+      }
+    }
+    state.celebrateRafId = requestAnimationFrame(tick);
+  }
+
   function loadDaily(dateKey) {
     if (state.shared && state.shared.active && window.TieItUpShare) {
       window.TieItUpShare.exitSharedMode(true);
     }
-    cancelAnimationFrame(state.rafId);
+    stopAllAnimations();
     state.raceToken++;
     state.mode = 'daily';
     state.dateKey = dateKey;
@@ -697,7 +1022,7 @@
     if (state.shared && state.shared.active && window.TieItUpShare) {
       window.TieItUpShare.exitSharedMode(true);
     }
-    cancelAnimationFrame(state.rafId);
+    stopAllAnimations();
     state.raceToken++;
     state.mode = 'practice';
     state.rounds = getPracticeSet();
@@ -711,7 +1036,7 @@
     if (state.shared && state.shared.active && window.TieItUpShare) {
       window.TieItUpShare.exitSharedMode(true);
     }
-    cancelAnimationFrame(state.rafId);
+    stopAllAnimations();
     state.raceToken++;
     state.mode = 'practice';
     state.rounds = customRounds.map((r) => ({
@@ -726,7 +1051,11 @@
   }
 
   function setupRound(idx) {
-    cancelAnimationFrame(state.rafId);
+    stopAllAnimations();
+    state.zoneUnfold = 1;
+    state.zoneFlashAlpha = 0;
+    state.raceElapsed = 0;
+    state.inSlowMo = false;
     state.roundIdx = idx;
     state.phase = 'setup';
     state.dragging = null;
@@ -1079,55 +1408,82 @@
         const x96L = toX(zones.b96.left);
         const x96R = toX(zones.b96.right);
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(m.padL, m.trackTop, m.trackW, trackH);
-        ctx.clip();
+        const ixCenter = toX(revealRes.idealMark);
+        const unfold = Math.max(0, Math.min(1, state.zoneUnfold));
+        const halfSpan = Math.max(ixCenter - (x60L - 4), (x60R + 4) - ixCenter, 2);
+        const clipL = Math.max(m.padL, ixCenter - halfSpan * unfold);
+        const clipR = Math.min(m.padL + m.trackW, ixCenter + halfSpan * unfold);
 
-        // 3px cream-white outer buffer separating Cobalt Blue from terracotta clay
-        ctx.fillStyle = '#FFFDF9';
-        ctx.fillRect(x60L - 3, m.trackTop, (x60R - x60L) + 6, trackH);
+        if (clipR > clipL + 0.5) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(clipL, m.trackTop, clipR - clipL, trackH);
+          ctx.clip();
 
-        // 4 Flat Solid Krillion Rarity Tiers (Outer -> Inner)
-        const paintFlatBand = (xL, xR, fillColor) => {
-          const bw = Math.max(2, xR - xL);
-          ctx.fillStyle = fillColor;
-          ctx.fillRect(xL, m.trackTop, bw, trackH);
-        };
+          // 3px cream-white outer buffer separating Cobalt Blue from terracotta clay
+          ctx.fillStyle = '#FFFDF9';
+          ctx.fillRect(x60L - 3, m.trackTop, (x60R - x60L) + 6, trackH);
 
-        paintFlatBand(x60L, x60R, '#2563EB'); // Cobalt Blue (60–74 Close)
-        paintFlatBand(x75L, x75R, '#DC2626'); // Racing Red (75–87 Sharp)
-        paintFlatBand(x88L, x88R, '#9333EA'); // Royal Purple (88–95 Photo)
-        paintFlatBand(x96L, x96R, '#F7CA44'); // Trophy Gold (96–100 Dead Heat)
+          // 4 Flat Solid Krillion Rarity Tiers (Outer -> Inner, always painted unconditionally)
+          const paintFlatBand = (xL, xR, fillColor) => {
+            const bw = Math.max(2, xR - xL);
+            ctx.fillStyle = fillColor;
+            ctx.fillRect(xL, m.trackTop, bw, trackH);
+          };
 
-        // Crisp 1.5px ink seam lines marking every exact tier cutoff
-        ctx.fillStyle = '#181715';
-        [x60L, x60R, x75L, x75R, x88L, x88R, x96L, x96R].forEach((bx) => {
-          if (bx > m.padL + 0.5 && bx < m.padL + m.trackW - 0.5) {
-            ctx.fillRect(bx - 0.75, m.trackTop, 1.5, trackH);
+          paintFlatBand(x60L, x60R, '#2563EB'); // Cobalt Blue (60–74 Close)
+          paintFlatBand(x75L, x75R, '#DC2626'); // Racing Red (75–87 Sharp)
+          paintFlatBand(x88L, x88R, '#9333EA'); // Royal Purple (88–95 Photo)
+          paintFlatBand(x96L, x96R, '#F7CA44'); // Trophy Gold (96–100 Dead Heat)
+
+          // Crisp earned-slice highlight pulse right when the score slams
+          if (state.zoneFlashAlpha > 0 && revealRes.score >= 60 && !revealRes.wrongFastMove) {
+            const gxHit = toX(revealRes.userMark);
+            let hL = x96L, hR = x96R;
+            if (revealRes.score >= 96) {
+              hL = x96L; hR = x96R;
+            } else if (revealRes.score >= 88) {
+              if (gxHit <= ixCenter) { hL = x88L; hR = x96L; } else { hL = x96R; hR = x88R; }
+            } else if (revealRes.score >= 75) {
+              if (gxHit <= ixCenter) { hL = x75L; hR = x88L; } else { hL = x88R; hR = x75R; }
+            } else {
+              if (gxHit <= ixCenter) { hL = x60L; hR = x75L; } else { hL = x75R; hR = x60R; }
+            }
+            if (hR > hL) {
+              ctx.fillStyle = `rgba(255, 253, 249, ${(state.zoneFlashAlpha * 0.42).toFixed(3)})`;
+              ctx.fillRect(hL, m.trackTop, hR - hL, trackH);
+            }
           }
-        });
 
-        // Clean top-edge slice labels (only drawn where slice width has breathing room)
-        const drawSliceLabel = (xStart, xEnd, text, color) => {
-          const span = xEnd - xStart;
-          if (span < 21) return;
-          ctx.font = '700 8.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = color;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(text, (xStart + xEnd) / 2, m.trackTop + 10);
-        };
+          // Crisp 1.5px ink seam lines marking every exact tier cutoff
+          ctx.fillStyle = '#181715';
+          [x60L, x60R, x75L, x75R, x88L, x88R, x96L, x96R].forEach((bx) => {
+            if (bx > m.padL + 0.5 && bx < m.padL + m.trackW - 0.5) {
+              ctx.fillRect(bx - 0.75, m.trackTop, 1.5, trackH);
+            }
+          });
 
-        drawSliceLabel(x60L, x75L, '60+', '#FFFDF9');
-        drawSliceLabel(x75R, x60R, '60+', '#FFFDF9');
-        drawSliceLabel(x75L, x88L, '75+', '#FFFDF9');
-        drawSliceLabel(x88R, x75R, '75+', '#FFFDF9');
-        drawSliceLabel(x88L, x96L, '88+', '#FFFDF9');
-        drawSliceLabel(x96R, x88R, '88+', '#FFFDF9');
-        drawSliceLabel(x96L, x96R, '96+', '#181715');
+          // Clean top-edge slice labels (only drawn where slice width has breathing room)
+          const drawSliceLabel = (xStart, xEnd, text, color) => {
+            const span = xEnd - xStart;
+            if (span < 21) return;
+            ctx.font = '700 8.5px "IBM Plex Mono", monospace';
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, (xStart + xEnd) / 2, m.trackTop + 10);
+          };
 
-        ctx.restore();
+          drawSliceLabel(x60L, x75L, '60+', '#FFFDF9');
+          drawSliceLabel(x75R, x60R, '60+', '#FFFDF9');
+          drawSliceLabel(x75L, x88L, '75+', '#FFFDF9');
+          drawSliceLabel(x88R, x75R, '75+', '#FFFDF9');
+          drawSliceLabel(x88L, x96L, '88+', '#FFFDF9');
+          drawSliceLabel(x96R, x88R, '88+', '#FFFDF9');
+          drawSliceLabel(x96L, x96R, '96+', '#181715');
+
+          ctx.restore();
+        }
       }
     }
 
@@ -1358,9 +1714,21 @@
       }
     }
 
-    // 10. Motion streaks during racing (hidden once shutter fires)
+    // 10. Dust puffs & motion streaks during racing (hidden once shutter fires)
     const x1 = toX(state.pos1);
     const x2 = toX(state.pos2);
+
+    if (state.dustPuffs.length > 0) {
+      ctx.save();
+      for (const p of state.dustPuffs) {
+        ctx.globalAlpha = Math.max(0, p.life * 0.48);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
 
     if (state.phase === 'racing' && state.laserAlpha === 0) {
       ctx.save();
@@ -1389,12 +1757,16 @@
       ctx.restore();
     }
 
-    // 12. Contender Medallions (exact decimal precision on reveal to match Photo Finish)
+    // 12. Contender Medallions (subtle stride bob while racing, exact decimals on reveal)
+    const isMoving = state.phase === 'racing' && state.laserAlpha === 0;
+    const bobAmp = state.inSlowMo ? 1.2 : 2.5;
+    const bob1 = isMoving ? Math.sin(state.raceElapsed * 22) * bobAmp : 0;
+    const bob2 = isMoving ? Math.sin(state.raceElapsed * 22 + 1.8) * bobAmp : 0;
     const fmtPos = (p) => (state.phase === 'reveal' && Math.abs(p - Math.round(p)) >= 0.05) ? p.toFixed(1) : String(Math.round(p));
     const lbl1 = `${r.lane1.short} · ${fmtPos(state.pos1)}m`;
     const lbl2 = `${r.lane2.short} · ${fmtPos(state.pos2)}m`;
-    drawMedallion(ctx, x1, m.y1 - 4, '#1D4ED8', r.lane1.icon, lbl1, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w, r.type === 'catchup');
-    drawMedallion(ctx, x2, m.y2 - 4, '#D97706', r.lane2.icon, lbl2, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w, r.type === 'catchup');
+    drawMedallion(ctx, x1, m.y1 - 4 + bob1, '#1D4ED8', r.lane1.icon, lbl1, state.dragging === 'lane1', state.activeTarget === 'lane1', m.w, r.type === 'catchup');
+    drawMedallion(ctx, x2, m.y2 - 4 + bob2, '#D97706', r.lane2.icon, lbl2, state.dragging === 'lane2', state.activeTarget === 'lane2', m.w, r.type === 'catchup');
 
     // 13. Red Photo-Finish Laser Wire
     if (state.laserAlpha > 0) {
@@ -1426,7 +1798,45 @@
       ctx.restore();
     }
 
-    // 15. Shutter Flash
+    // 15. Editorial Confetti & Stadium Camera Flash Bulbs (Reveal celebrations)
+    if (state.confetti.length > 0) {
+      ctx.save();
+      for (const c of state.confetti) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, c.life));
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.strokeStyle = '#181715';
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    if (state.flashBulbs.length > 0) {
+      ctx.save();
+      for (const fb of state.flashBulbs) {
+        if (fb.age < fb.delay) continue;
+        const p = (fb.age - fb.delay) / fb.dur;
+        if (p < 0 || p > 1) continue;
+        const a = Math.sin(p * Math.PI);
+        const rad = 10 + a * 18;
+        const grad = ctx.createRadialGradient(fb.x, fb.y, 1, fb.x, fb.y, rad);
+        grad.addColorStop(0, `rgba(255, 253, 249, ${(a * 0.95).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(247, 202, 68, ${(a * 0.65).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 253, 249, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(fb.x, fb.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 16. Shutter Flash
     if (state.shutterAlpha > 0) {
       ctx.fillStyle = `rgba(255, 253, 249, ${state.shutterAlpha})`;
       ctx.fillRect(0, 0, m.w, m.h);
@@ -1783,15 +2193,21 @@
       }
     }
 
+    stopAllAnimations();
     el.btnRace.disabled = true;
     state.phase = 'countdown';
     state.pos1 = state.start1;
     state.pos2 = state.start2;
     state.shutterAlpha = 0;
     state.laserAlpha = 0;
+    state.raceElapsed = 0;
+    state.inSlowMo = false;
+    state.zoneUnfold = 0;
+    state.zoneFlashAlpha = 0;
 
     el.tierStrip.classList.remove('show');
     state.countdownText = 'SET';
+    playCountdownSet();
     drawTrack();
 
     setTimeout(() => {
@@ -1807,26 +2223,75 @@
 
         const finishTarget = r.type === 'catchup' ? state.finishDist : r.trackLen;
         const tWinSafe = Math.max(res.tWin, 0.001);
-        const baseDurationMs = 2150;
+        const baseDurationMs = 2050;
         const simSpeed = tWinSafe / (baseDurationMs / 1000);
+        const isCloseFinish = res.score >= 75 || res.tDiff <= tWinSafe * 0.14;
+        const slowMoThresh = isCloseFinish ? 0.84 : 0.90;
+        const slowMoScale = isCloseFinish ? 0.24 : 0.50;
+
         let simT = 0;
         let lastNow = performance.now();
         let shutterFired = false;
         let freezeElapsed = 0;
+        let dustAccum = 0;
+        let sprintTickAccum = 0;
 
         function step(now) {
           if (state.raceToken !== myToken) return;
           const dtReal = Math.min(0.05, (now - lastNow) / 1000);
           lastNow = now;
+          state.raceElapsed += dtReal;
+
+          // Update dust puffs
+          for (let i = state.dustPuffs.length - 1; i >= 0; i--) {
+            const p = state.dustPuffs[i];
+            p.x += p.vx * dtReal;
+            p.y += p.vy * dtReal;
+            p.r += 9 * dtReal;
+            p.life -= dtReal * 2.2;
+            if (p.life <= 0) state.dustPuffs.splice(i, 1);
+          }
 
           if (!shutterFired) {
-            const nearFinish = simT >= res.tWin * 0.84;
-            const timeScale = nearFinish ? 0.22 : 1.0;
+            const progress = Math.min(1, simT / tWinSafe);
+            const nearFinish = progress >= slowMoThresh;
+            state.inSlowMo = nearFinish;
+            const timeScale = nearFinish ? slowMoScale : 1.0;
             simT += dtReal * simSpeed * timeScale;
+
+            // Tactile Minimal rhythmic felt-mallet sprint ticks
+            sprintTickAccum += dtReal;
+            const tickInterval = nearFinish
+              ? (isCloseFinish ? 0.28 : 0.20)
+              : Math.max(0.115, 0.175 - progress * 0.055);
+            if (sprintTickAccum >= tickInterval) {
+              sprintTickAccum = 0;
+              playSprintTick(progress, nearFinish && isCloseFinish);
+            }
+
+            // Spawn subtle clay dust puffs behind running contenders
+            dustAccum += dtReal;
+            if (dustAccum >= (nearFinish ? 0.10 : 0.055)) {
+              dustAccum = 0;
+              const m = getTrackMetrics();
+              const toX = (meters) => m.padL + (Math.max(0, Math.min(r.trackLen, meters)) / r.trackLen) * m.trackW;
+              [[toX(state.pos1), m.y1 + 10], [toX(state.pos2), m.y2 + 10]].forEach(([px, py]) => {
+                state.dustPuffs.push({
+                  x: px - 18 - Math.random() * 5,
+                  y: py + (Math.random() - 0.5) * 6,
+                  vx: -28 - Math.random() * 18,
+                  vy: (Math.random() - 0.5) * 10,
+                  r: 3 + Math.random() * 2.5,
+                  life: 0.9,
+                  color: Math.random() < 0.55 ? '#F4EFE6' : '#E7C8B5'
+                });
+              });
+            }
 
             if (simT >= res.tWin) {
               simT = res.tWin;
               shutterFired = true;
+              state.inSlowMo = false;
               state.shutterAlpha = 0.85;
               state.laserAlpha = 1.0;
               playShutter();
@@ -1837,12 +2302,12 @@
           } else {
             // Hold exact photo-finish freeze-frame while camera flash fades
             freezeElapsed += dtReal;
-            if (state.shutterAlpha > 0) state.shutterAlpha = Math.max(0, state.shutterAlpha - dtReal * 2.6);
+            if (state.shutterAlpha > 0) state.shutterAlpha = Math.max(0, state.shutterAlpha - dtReal * 2.7);
           }
 
           drawTrack();
 
-          if (!shutterFired || freezeElapsed < 0.34) {
+          if (!shutterFired || freezeElapsed < 0.30) {
             state.rafId = requestAnimationFrame(step);
           } else {
             state.pos1 = Math.min(finishTarget, state.start1 + r.lane1.v * res.tWin);
@@ -1852,7 +2317,7 @@
             state.laserAlpha = 0.85;
             drawTrack();
             const shouldSfx = typeof playSfxOverride === 'boolean' ? playSfxOverride : !isReplay;
-            showRevealSlip(res, shouldSfx);
+            showRevealSlip(res, shouldSfx, true);
           }
         }
 
@@ -2077,8 +2542,12 @@
     ctx.restore();
   }
 
-  function showRevealSlip(res, playSfx) {
+  function showRevealSlip(res, playSfx, animateRollup = false) {
     const r = state.rounds[state.roundIdx];
+    const myToken = state.raceToken;
+    cancelAnimationFrame(state.revealRafId);
+    state.revealRafId = null;
+
     el.controlBar.style.display = 'none';
     el.revealPanel.classList.add('show');
     resizeAllCanvases(true);
@@ -2108,11 +2577,8 @@
       el.slipNextTier.style.display = 'none';
     }
 
-    // Solid tactile verdict stamp (Krillion rarity palette)
     const tier = getTierMeta(res.score);
-    el.stampScore.textContent = res.score;
-    el.stampVerdict.textContent = tier.label;
-    el.stampBadge.className = `stamp-badge ${tier.cls}`;
+    const finalVerdictText = res.score === 100 ? '🎯 PERFECT 100' : tier.label;
 
     if (res.winner === 'tie' || res.tDiff < 0.02) {
       el.slipHeadline.textContent = `Exact tie between ${r.lane1.name} & ${r.lane2.name}!`;
@@ -2142,16 +2608,144 @@
       if (el.btnSlipBackToCard) el.btnSlipBackToCard.style.display = 'none';
     }
 
-    if (playSfx) playTierChord(res.score);
     updateHeaderUI();
 
-    // Double-frame redraw guard against Chrome layout/backing-store invalidation
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animateRollup || reducedMotion) {
+      state.zoneUnfold = 1;
+      state.zoneFlashAlpha = 0;
+      el.stampScore.textContent = res.score;
+      el.stampVerdict.textContent = finalVerdictText;
+      el.stampBadge.className = `stamp-badge ${tier.cls}`;
+      if (playSfx) playTierChord(res.score);
+      requestAnimationFrame(() => {
+        resizeAllCanvases(true);
+        requestAnimationFrame(() => resizeAllCanvases(true));
+      });
+      return;
+    }
+
+    // Neutral-to-Slam Score Roll-Up + 4-Band Curtain Unfold
+    state.zoneUnfold = 0;
+    state.zoneFlashAlpha = 0;
+    state.confetti = [];
+    state.flashBulbs = [];
+
+    el.stampScore.textContent = '0';
+    el.stampVerdict.textContent = 'SCORING...';
+    el.stampBadge.className = 'stamp-badge rolling';
+
+    const rollDur = res.score >= 88 ? 0.84 : (res.score >= 60 ? 0.68 : 0.46);
+    const unfoldDur = 0.48;
+    const startTs = performance.now();
+    let lastTs = startTs;
+    let lastSoundStep = -1;
+    let slammed = false;
+
+    function tickReveal(now) {
+      if (state.raceToken !== myToken || state.phase !== 'reveal') {
+        state.revealRafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      const elapsed = (now - startTs) / 1000;
+
+      // 1. Smooth 4-band outward curtain unfold from IDEAL
+      const uProg = Math.min(1, elapsed / unfoldDur);
+      state.zoneUnfold = 1 - Math.pow(1 - uProg, 3);
+
+      // 2. Neutral editorial score roll-up (no jarring color cycling)
+      if (!slammed) {
+        const rProg = Math.min(1, elapsed / rollDur);
+        const eased = 1 - Math.pow(1 - rProg, 2.7);
+        const curVal = Math.min(res.score, Math.round(res.score * eased));
+        el.stampScore.textContent = curVal;
+
+        if (playSfx && res.score > 0) {
+          const tickBucket = Math.floor(rProg * (res.score >= 88 ? 14 : 10));
+          if (tickBucket > lastSoundStep && curVal < res.score) {
+            lastSoundStep = tickBucket;
+            playRollTick(curVal / 100);
+          }
+        }
+
+        if (rProg >= 1) {
+          slammed = true;
+          el.stampScore.textContent = res.score;
+          el.stampVerdict.textContent = finalVerdictText;
+          const sheenCls = res.score >= 88 ? ' has-sheen' : '';
+          el.stampBadge.className = `stamp-badge ${tier.cls} slam${sheenCls}`;
+          state.zoneFlashAlpha = 1.0;
+
+          if (playSfx) playTierChord(res.score);
+          triggerHaptic(res.score >= 96 ? [18, 30, 26] : (res.score >= 75 ? [14] : [8]));
+
+          if (res.score >= 88) {
+            spawnStampSparks(res.score);
+          }
+          if (res.score >= 96) {
+            const m = getTrackMetrics();
+            const toX = (meters) => m.padL + (Math.max(0, Math.min(r.trackLen, meters)) / r.trackLen) * m.trackW;
+            const fx = toX(state.finishDist);
+            spawnTrackConfetti(fx, m.trackTop, m.trackBot, res.score === 100);
+            if (res.score === 100) {
+              spawnStadiumFlashBulbs(fx, m);
+              if (el.trackShell) {
+                el.trackShell.classList.remove('impact-shake');
+                void el.trackShell.offsetWidth;
+                el.trackShell.classList.add('impact-shake');
+              }
+            }
+          }
+        }
+      }
+
+      // 3. Decay earned-slice flash, confetti & stadium flash bulbs
+      if (state.zoneFlashAlpha > 0) {
+        state.zoneFlashAlpha = Math.max(0, state.zoneFlashAlpha - dt * 2.1);
+      }
+
+      for (let i = state.confetti.length - 1; i >= 0; i--) {
+        const c = state.confetti[i];
+        c.vy += 380 * dt;
+        c.vx *= (1 - 1.1 * dt);
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.rot += c.vrot * dt;
+        c.life -= c.decay * dt;
+        if (c.life <= 0) state.confetti.splice(i, 1);
+      }
+
+      for (let i = state.flashBulbs.length - 1; i >= 0; i--) {
+        const fb = state.flashBulbs[i];
+        fb.age += dt;
+        if (fb.age > fb.delay + fb.dur) state.flashBulbs.splice(i, 1);
+      }
+
+      drawTrack();
+
+      const keepRunning = !slammed
+        || state.zoneUnfold < 1
+        || state.zoneFlashAlpha > 0
+        || state.confetti.length > 0
+        || state.flashBulbs.length > 0;
+
+      if (keepRunning) {
+        state.revealRafId = requestAnimationFrame(tickReveal);
+      } else {
+        state.revealRafId = null;
+      }
+    }
+
+    // Double-frame redraw guard for Photo Finish strip + start reveal loop
     requestAnimationFrame(() => {
       resizeAllCanvases(true);
       requestAnimationFrame(() => {
         resizeAllCanvases(true);
       });
     });
+    state.revealRafId = requestAnimationFrame(tickReveal);
   }
 
   /* =====================================================================
@@ -2188,9 +2782,9 @@
     };
   }
 
-  function showFinalScreen() {
-    cancelAnimationFrame(state.rafId);
-    state.raceToken++;
+  function showFinalScreen(justCompleted = false) {
+    stopAllAnimations();
+    const myToken = ++state.raceToken;
     state.phase = 'final';
     el.gameArea.style.display = 'none';
     el.finalPanel.classList.add('show');
@@ -2199,13 +2793,25 @@
     if (el.spoilerShield) el.spoilerShield.style.display = 'none';
     if (el.sharedCompareBar) el.sharedCompareBar.style.display = 'none';
     if (el.finalScore) el.finalScore.style.display = 'block';
-    if (el.finalRank) el.finalRank.style.display = 'inline-block';
+    if (el.finalRank) {
+      el.finalRank.style.display = 'inline-block';
+      el.finalRank.style.opacity = '1';
+      el.finalRank.classList.remove('rank-slam');
+    }
+    if (el.finalPbBadge) el.finalPbBadge.style.display = 'none';
     if (el.summaryList) el.summaryList.style.display = 'flex';
     if (el.streakBar) el.streakBar.style.display = 'grid';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'flex';
     if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
 
     const total = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
+
+    // Check Personal Best BEFORE saving this completion
+    recomputeDailyStats();
+    const prevPlayed = store.stats?.played || 0;
+    const prevBest = store.stats?.bestScore || 0;
+    const wasAlreadyCompleted = state.mode === 'daily' && Boolean(store.daily[state.dateKey]?.completed);
+    const isNewPB = Boolean(justCompleted && state.mode === 'daily' && !wasAlreadyCompleted && prevPlayed > 0 && total > prevBest);
 
     if (state.mode === 'daily') {
       store.daily[state.dateKey] = {
@@ -2223,36 +2829,86 @@
       el.finalIssue.textContent = 'TIE IT UP · ENDLESS PRACTICE';
     }
 
-    el.finalScore.textContent = `${total} / 500`;
-
     el.finalRank.textContent = getRankLabel(total);
-
     el.statPlayed.textContent = store.stats?.played || 0;
     el.statStreak.textContent = store.stats?.streak || 0;
     el.statBest.textContent = store.stats?.bestScore || total;
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shouldAnimate = Boolean(justCompleted && !reducedMotion);
+
     el.summaryList.innerHTML = '';
+    const rowNodes = [];
     state.results.forEach((res, idx) => {
       const row = document.createElement('div');
-      row.className = 'summary-row';
-      const badge = getTierMeta(res.score).emoji;
+      row.className = shouldAnimate ? 'summary-row cascade-pending' : 'summary-row';
+      const tier = getTierMeta(res.score);
       const rLabel = idx === 4 ? 'R5 CATCH-UP' : `R${idx + 1}`;
       row.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
           <span class="font-mono" style="font-size:11px; font-weight:700; color:var(--ink-muted); white-space:nowrap;">${rLabel}</span>
-          <span>${badge}</span>
+          <span>${tier.emoji}</span>
           <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${res.lane1Name} vs ${res.lane2Name}</span>
         </div>
-        <span class="summary-score">${res.score}</span>
+        <span class="summary-score ${tier.cls}">${res.score}</span>
       `;
       el.summaryList.appendChild(row);
+      rowNodes.push(row);
     });
 
     if (window.TieItUpShare && window.TieItUpShare.updatePendingCompareButton) {
       window.TieItUpShare.updatePendingCompareButton();
     }
-
     updateHeaderUI();
+
+    if (!shouldAnimate) {
+      el.finalScore.textContent = `${total} / 500`;
+      if (isNewPB && el.finalPbBadge) el.finalPbBadge.style.display = 'inline-block';
+      return;
+    }
+
+    // Climax animation: 5-row cascade + rolling 500-pt headline + rank slam
+    el.finalScore.textContent = '0 / 500';
+    el.finalRank.style.opacity = '0';
+
+    rowNodes.forEach((row, idx) => {
+      const tid = setTimeout(() => {
+        if (state.raceToken !== myToken || state.phase !== 'final') return;
+        row.classList.remove('cascade-pending');
+        row.classList.add('cascade-in');
+        playCascadeTick(idx);
+      }, 95 + idx * 105);
+      state.finalTimers.push(tid);
+    });
+
+    const rollStart = performance.now();
+    const rollDur = 780;
+    function tickFinalScore(now) {
+      if (state.raceToken !== myToken || state.phase !== 'final') {
+        state.finalRafId = null;
+        return;
+      }
+      const p = Math.min(1, (now - rollStart) / rollDur);
+      const eased = 1 - Math.pow(1 - p, 2.6);
+      el.finalScore.textContent = `${Math.round(total * eased)} / 500`;
+      if (p < 1) {
+        state.finalRafId = requestAnimationFrame(tickFinalScore);
+      } else {
+        state.finalRafId = null;
+        el.finalScore.textContent = `${total} / 500`;
+        el.finalRank.style.opacity = '1';
+        el.finalRank.classList.add('rank-slam');
+        if (isNewPB && el.finalPbBadge) {
+          el.finalPbBadge.style.display = 'inline-block';
+        }
+        playFinalFanfare(total, isNewPB);
+        if (isNewPB || total >= 435) {
+          triggerHaptic([16, 28, 22]);
+          launchScorecardConfetti(isNewPB || total >= 475);
+        }
+      }
+    }
+    state.finalRafId = requestAnimationFrame(tickFinalScore);
   }
 
   function buildShareText() {
@@ -2475,7 +3131,7 @@
     } else if (state.roundIdx < 4) {
       setupRound(state.roundIdx + 1);
     } else {
-      showFinalScreen();
+      showFinalScreen(true);
     }
   });
 
@@ -2525,7 +3181,7 @@
     store.unit = store.unit === 'kmh' ? 'mph' : 'kmh';
     saveStore();
     updateHeaderUI();
-    if (state.phase === 'reveal') showRevealSlip(state.results[state.roundIdx], false);
+    if (state.phase === 'reveal') showRevealSlip(state.results[state.roundIdx], false, false);
   });
 
   el.btnSound.addEventListener('click', () => {
@@ -2597,7 +3253,7 @@
       } else if (state.roundIdx < 4) {
         setupRound(state.roundIdx + 1);
       } else {
-        showFinalScreen();
+        showFinalScreen(true);
       }
     }
   });
@@ -2644,7 +3300,7 @@
     drawTrack,
     resizeAllCanvases,
     cancelAnimation: () => {
-      cancelAnimationFrame(state.rafId);
+      stopAllAnimations();
       state.raceToken++;
     }
   };
