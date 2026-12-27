@@ -660,6 +660,8 @@
     finalScore: document.getElementById('finalScore'),
     finalRank: document.getElementById('finalRank'),
     finalPbBadge: document.getElementById('finalPbBadge'),
+    nextIssueStrip: document.getElementById('nextIssueStrip'),
+    nextIssueClock: document.getElementById('nextIssueClock'),
     celebrateCanvas: document.getElementById('celebrateCanvas'),
     statPlayed: document.getElementById('statPlayed'),
     statStreak: document.getElementById('statStreak'),
@@ -738,7 +740,8 @@
     finalRafId: null,
     finalTimers: [],
     celebrateRafId: null,
-    celebrateParticles: []
+    celebrateParticles: [],
+    nextIssueInterval: null
   };
 
   function getTierMeta(score) {
@@ -841,6 +844,10 @@
     if (state.finalTimers.length) {
       state.finalTimers.forEach((tid) => clearTimeout(tid));
       state.finalTimers = [];
+    }
+    if (state.nextIssueInterval) {
+      clearInterval(state.nextIssueInterval);
+      state.nextIssueInterval = null;
     }
     state.dustPuffs = [];
     state.confetti = [];
@@ -2782,6 +2789,39 @@
     };
   }
 
+  function startNextIssueTimer() {
+    if (state.nextIssueInterval) {
+      clearInterval(state.nextIssueInterval);
+      state.nextIssueInterval = null;
+    }
+    if (!el.nextIssueStrip || !el.nextIssueClock) return;
+    el.nextIssueStrip.style.display = 'flex';
+
+    const updateClock = () => {
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((nextMidnight.getTime() - now.getTime()) / 1000));
+      if (diffSec <= 0) {
+        el.nextIssueClock.textContent = 'NEW ISSUE LIVE!';
+        return;
+      }
+      const hrs = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(diffSec % 60).padStart(2, '0');
+      el.nextIssueClock.textContent = `${hrs}:${mins}:${secs}`;
+    };
+
+    updateClock();
+    state.nextIssueInterval = setInterval(() => {
+      if (state.phase !== 'final' || (state.shared && state.shared.active)) {
+        clearInterval(state.nextIssueInterval);
+        state.nextIssueInterval = null;
+        return;
+      }
+      updateClock();
+    }, 1000);
+  }
+
   function showFinalScreen(justCompleted = false) {
     stopAllAnimations();
     const myToken = ++state.raceToken;
@@ -2803,6 +2843,7 @@
     if (el.streakBar) el.streakBar.style.display = 'grid';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'flex';
     if (el.finalActionsShared) el.finalActionsShared.style.display = 'none';
+    startNextIssueTimer();
 
     const total = state.results.reduce((sum, item) => sum + (item ? item.score : 0), 0);
 

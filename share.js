@@ -507,6 +507,7 @@
     }
     if (el.streakBar) el.streakBar.style.display = 'none';
     if (el.finalPbBadge) el.finalPbBadge.style.display = 'none';
+    if (el.nextIssueStrip) el.nextIssueStrip.style.display = 'none';
     if (el.finalActionsNormal) el.finalActionsNormal.style.display = 'none';
 
     el.finalIssue.textContent = shared.mode === 'daily'

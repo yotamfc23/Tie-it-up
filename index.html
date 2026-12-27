@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TIE IT UP — Daily Speed-Matching Racing Game</title>
   <meta name="description" content="Give the slower contender a head start and engineer an exact tie at the finish line. 5 absurd real-world speed matchups every day." />
-  <meta name="alldle-verify" content="QJrhUp0G0gbqQwQdmtjF18ki_vhHSPLl">
+  <meta name="alldle-verify" content="QJrhUp0G0gbqQwQdmtjF18ki_vhHSPL1">
   <meta name="color-scheme" content="light dark" />
   <meta id="metaThemeColor" name="theme-color" content="#F4EFE6" />
   <script>
@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="wrap">
@@ -262,6 +262,14 @@
         <button id="btnPlayPractice" class="btn btn-dark">Endless Practice</button>
       </div>
 
+      <div id="nextIssueStrip" class="next-issue-strip" style="display:none;">
+        <div class="next-issue-timer">
+          <span class="next-issue-label">NEXT ISSUE IN</span>
+          <span id="nextIssueClock" class="next-issue-clock font-mono">00:00:00</span>
+        </div>
+        <div class="next-issue-bookmark">Bookmark <strong>tieitup.fun</strong> for your daily run</div>
+      </div>
+
       <div id="finalActionsShared" class="shared-actions-wrap" style="display:none;">
         <div class="final-actions">
           <button id="btnSharedPlayOwn" class="btn btn-primary">PLAY THIS ISSUE YOURSELF</button>
@@ -353,7 +361,7 @@
 
   <!-- External 150-Contender Roster & Custom SVGs -->
   <script src="contenders.js?v=2"></script>
-  <script src="game.js?v=5"></script>
-  <script src="share.js?v=5"></script>
+  <script src="game.js?v=6"></script>
+  <script src="share.js?v=6"></script>
 </body>
 </html>
